@@ -2758,6 +2758,271 @@
   cursor: pointer;
 }
 
+/* ==================== V1.6 · 推荐人交流社群（仅 V3 专属）全离线样式 ==================== */
+.v16-phone-body {
+  background: linear-gradient(180deg, #FFEFE9 0%, #FFF7F4 16%, #F5F6FA 34%, #F5F6FA 100%);
+  min-height: 100%;
+  padding-bottom: 70px;
+  color: #1E293B;
+  position: relative;
+}
+.v16-top-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 6px 14px 4px;
+}
+.v16-tool-ico {
+  width: 26px; height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1E293B;
+  position: relative;
+  cursor: pointer;
+}
+.v16-tool-badge {
+  position: absolute;
+  top: -3px; right: -6px;
+  background: #E11D48;
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 0 4px;
+  height: 14px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+}
+.v16-user-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px 12px;
+}
+.v16-user-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.v16-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF9A76, #FF5A1F);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(255,90,31,0.18);
+  flex-shrink: 0;
+}
+.v16-main {
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v16-vip-bar {
+  background: linear-gradient(90deg, #E8F1FF 0%, #F4F7FF 100%);
+  border: 1px solid #DBEAFE;
+  border-radius: 14px 14px 0 0;
+  padding: 9px 14px 14px;
+  margin-bottom: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.v16-wallet-card {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FF7433 0%, #FF4D1A 55%, #FF6B3D 100%);
+  padding: 14px;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(255,90,31,0.32);
+  position: relative;
+  z-index: 2;
+}
+.v16-wallet-metrics {
+  margin-top: 12px;
+  background: rgba(255,255,255,0.94);
+  border-radius: 12px;
+  padding: 10px 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  color: #0F172A;
+}
+.v16-wallet-m-lbl { font-size: 10px; color: #64748B; }
+.v16-wallet-m-val { font-size: 14px; font-weight: 800; color: #FF5A1F; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.v16-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 13px 14px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.035);
+}
+.v16-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.v16-quick-ico {
+  width: 34px; height: 34px;
+  border-radius: 11px;
+  margin: 0 auto 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+/* 推荐人卡片 + 新增 V3 交流社群入口 */
+.v16-ref-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.035);
+}
+.v16-ref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F8FC;
+  border-radius: 11px;
+  padding: 9px 11px;
+}
+.v16-ref-tag {
+  background: linear-gradient(90deg, #3B82F6, #2563EB);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.v16-group-entry {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #FAF5FF 0%, #FFF7F2 100%);
+  border: 1px solid #EAD8FD;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.v16-group-entry:hover {
+  border-color: #D8B4FE;
+  box-shadow: 0 4px 12px -4px rgba(147,51,234,0.16);
+}
+.v16-group-badge {
+  background: #9333EA;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.v16-group-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1E293B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.v16-group-cta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FF5A1F;
+  background: #FFF4ED;
+  border: 1px solid #FFD6C2;
+  padding: 2px 8px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.v16-more-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 6px;
+  text-align: center;
+  margin-top: 10px;
+}
+.v16-more-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #334155;
+  cursor: pointer;
+}
+.v16-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 12;
+  background: rgba(255,255,255,0.96);
+  border-top: 1px solid #EEF2F6;
+  height: 52px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  text-align: center;
+  font-size: 10px;
+  color: #64748B;
+}
+/* V1.6 居中二维码弹窗 */
+.v16-qr-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15,23,42,0.52);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.v16-qr-mask.open { display: flex; }
+.v16-qr-card {
+  width: 100%;
+  max-width: 300px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15,23,42,0.24);
+  text-align: center;
+}
+.v16-qr-hd {
+  background: linear-gradient(135deg, #FAF5FF 0%, #FFF4ED 100%);
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid #F1F5F9;
+  position: relative;
+}
+.v16-qr-box {
+  width: 176px; height: 176px;
+  margin: 16px auto 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid #EAEEF4;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v16-qr-box img, .v16-qr-box svg {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
 </style>
 </head>
 <body class="hide-annotations">
@@ -4116,6 +4381,203 @@
       </section>
     </main>
 
+    <!-- ==================== V1.6 · 推荐人交流社群（仅 V3 专属）双端联动工作区 ==================== -->
+    <main class="workspace mode-split" id="v16Workspace" style="display:none;">
+      <div class="split-layout">
+        <!-- 左侧：PC 运营后台（标准 4 段式 · 仅对 V3 配置） -->
+        <section class="admin-pane">
+          <div class="admin-nav-card">
+            <div class="admin-mod-tabs">
+              <button class="admin-mod-btn active" type="button">
+                V3 推荐人交流社群配置 <span class="iter-tag">NEW · v3_referrer_group</span>
+              </button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="st-pill" style="background:#FAF5FF;color:#9333EA;font-weight:700;">权限限制：仅 V3 生态合伙人可配</span>
+              <button class="btn btn-primary" onclick="v16OpenGroupModal()">+ 配置 V3 社群</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="v16AdminKpis"></div>
+
+          <div class="toolbar">
+            <select class="ctl-sel" id="v16FilterStatus" onchange="v16RenderAdmin()">
+              <option value="all">全部配置状态</option>
+              <option value="1">已启用</option>
+              <option value="0">已停用</option>
+              <option value="none">未配置二维码</option>
+            </select>
+            <input class="ctl-inp" id="v16SearchInp" placeholder="搜索 V3 合伙人昵称 / UID / 社群名称" oninput="v16RenderAdmin()" style="min-width:230px;">
+            <button class="btn btn-default" style="margin-left:auto;" onclick="v16ResetFilter()">重置</button>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="admin-tbl">
+              <thead>
+                <tr>
+                  <th>V3 生态合伙人（仅 V3 可配置）</th>
+                  <th>交流社群名称</th>
+                  <th style="width:92px;">社群二维码</th>
+                  <th style="width:76px;">状态</th>
+                  <th style="width:128px;">更新时间</th>
+                  <th style="width:162px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="v16AdminTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 右侧：C 端真机预览（「我的」页）+ 痛点对比卡 -->
+        <section class="mobile-pane">
+          <div class="mobile-sim-bar">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-2);">模拟直属推荐人：</span>
+              <button class="sim-pill active" id="v16SimV3On" onclick="v16SetSimRef('v3_on')">V3 合伙人(已配群)</button>
+              <button class="sim-pill" id="v16SimV3Off" onclick="v16SetSimRef('v3_off')">V3 合伙人(未配群)</button>
+              <button class="sim-pill" id="v16SimV2" onclick="v16SetSimRef('v2')">V2 主理人</button>
+              <button class="sim-pill" id="v16SimV1" onclick="v16SetSimRef('v1')">V1 经营体</button>
+            </div>
+          </div>
+
+          <div class="phone-frame" id="v16PhoneFrame">
+            <div class="m-status-bar" style="background:#FFEFE9;color:#0F172A;">
+              <span>9:41</span>
+              <span style="font-size:10px;font-weight:600;opacity:0.75;">我的 · 推荐人交流社群 V1.6</span>
+              <span>5G 92%</span>
+            </div>
+            <div class="m-viewport">
+              <div class="m-page active" id="v16PageMe">
+                <div class="m-scroll" id="v16MobileScroll">
+                  <div id="v16MobileRoot"></div>
+                </div>
+              </div>
+              <!-- V1.6 交流社群二维码弹窗 -->
+              <div class="v16-qr-mask" id="v16QrModalMask" onclick="if(event.target===this)v16CloseQrModal()">
+                <div class="v16-qr-card" onclick="event.stopPropagation()" id="v16QrModalCard"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 解决痛点与改版收益 -->
+          <div class="v14-pain-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:13px;font-weight:800;color:var(--text-1);">V1.6 推荐人交流社群 · 解决痛点与价值</div>
+              <span style="font-size:10.5px;font-weight:700;color:#9333EA;background:#FAF5FF;padding:2px 8px;border-radius:99px;">V3 专属权益</span>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">痛点 1 · V3 团长建群承接断层</strong><br>达人通过推荐人入驻后，只能点「联系Ta」单聊，无法一键进入 V3 生态合伙人专属交流社群。</div>
+              <div><strong style="color:#059669;">解法 · 推荐人下方直出社群入口</strong><br>在「我的」页推荐人下方新增交流社群入口，点击弹窗查看群名与二维码，一键扫码进群。</div>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">痛点 2 · 权限边界与配置管控</strong><br>若全员开放易导致低质引流，需严格限定仅 V3 生态合伙人拥有社群展示与后台配置资格。</div>
+              <div><strong style="color:#059669;">解法 · 前后端双端 V3 强校验</strong><br>仅直属推荐人为 V3 且后台启用有效二维码时展示；非 V3 或停用/未配置自动隐藏不占位。</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 标准 4-Sheet 需求文档（100% 对齐全站 Excel A–F 规范） -->
+      <section class="excel-pane">
+        <div class="excel-card">
+          <div class="excel-toolbar" style="flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="v16SheetBtn1" onclick="v16SwitchDocSheet(1)">Sheet1 · 需求规则表 (A–F)</button>
+              <button class="btn btn-default" id="v16SheetBtn2" onclick="v16SwitchDocSheet(2)">Sheet2 · 数据表与接口设计</button>
+              <button class="btn btn-default" id="v16SheetBtn3" onclick="v16SwitchDocSheet(3)">Sheet3 · 跨端业务流程图</button>
+              <button class="btn btn-default" id="v16SheetBtn4" onclick="v16SwitchDocSheet(4)">Sheet4 · 视觉标注与切图交付</button>
+            </div>
+            <button class="btn btn-primary" onclick="exportV16Excel()">⬇ 导出 V1.6 规则表（UTF-8 BOM .xls）</button>
+          </div>
+          <div id="v16DocSheet1" class="excel-wrap">
+            <table class="excel-grid">
+              <thead>
+                <tr class="col-letters"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+                <tr class="col-headers">
+                  <th style="text-align:center;">#</th>
+                  <th style="width:12%;">所属模块</th>
+                  <th style="width:8%;">迭代类型</th>
+                  <th style="width:20%;">前端功能与展示字段</th>
+                  <th style="width:20%;">对应后台位置与接口字段</th>
+                  <th style="width:15%;">老数据兜底</th>
+                  <th style="width:25%;">具体需求规则与验收口径</th>
+                </tr>
+              </thead>
+              <tbody id="v16ExcelTbody"></tbody>
+            </table>
+          </div>
+          <div id="v16DocSheet2" style="display:none;padding:16px 18px;"></div>
+          <div id="v16DocSheet3" style="display:none;padding:16px 18px;"></div>
+          <div id="v16DocSheet4" style="display:none;padding:16px 18px;overflow-x:auto;"></div>
+        </div>
+      </section>
+
+      <!-- V1.6 新增/编辑 V3 推荐人交流社群弹窗 -->
+      <div class="modal-mask" id="v16GroupModal" onclick="if(event.target===this)v16CloseGroupModal()">
+        <div class="modal-box" style="width:500px;" onclick="event.stopPropagation()">
+          <div class="modal-hd">
+            <h3 style="margin:0;font-size:15px;font-weight:700;color:var(--text-1);" id="v16ModalTitle">配置 V3 推荐人交流社群</h3>
+            <button style="border:none;background:none;font-size:18px;cursor:pointer;color:var(--text-3);" onclick="v16CloseGroupModal()">×</button>
+          </div>
+          <div class="modal-bd" style="display:flex;flex-direction:column;gap:12px;">
+            <input type="hidden" id="v16EditUid">
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">选择 V3 生态合伙人 <span style="color:var(--danger);">*</span></label>
+              <select class="ctl-sel" id="v16UserSel" style="width:100%;"></select>
+              <div style="font-size:11px;color:#9333EA;margin-top:4px;">系统已自动过滤：仅支持 V3 OPC生态合伙人 配置交流社群，V1/V2 不可选。</div>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">交流社群名称 <span style="color:var(--danger);">*</span></label>
+              <input class="ctl-inp" id="v16GroupNameInp" maxlength="24" style="width:100%;" placeholder="如：星火V3合伙人实战交流群（最多24字）">
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">交流社群二维码 <span style="color:var(--danger);">*</span></label>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div id="v16QrPreviewBox" style="width:88px;height:88px;border-radius:10px;border:1px solid var(--border);background:#F8FAFC;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div>
+                <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                  <label class="btn btn-default" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;width:fit-content;">
+                    上传社群二维码图片
+                    <input type="file" accept="image/*" style="display:none;" onchange="v16HandleQrUpload(event)">
+                  </label>
+                  <button type="button" class="btn btn-default" style="width:fit-content;font-size:11.5px;" onclick="v16UseSampleQr()">使用默认示例二维码</button>
+                  <span style="font-size:11px;color:var(--text-3);">支持 JPG/PNG，建议 1:1 正方形，≤ 2MB</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">展示状态</label>
+              <select class="ctl-sel" id="v16StatusSel" style="width:100%;">
+                <option value="1">启用（直属下级「我的」页可见）</option>
+                <option value="0">停用（C 端立即隐藏入口）</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-ft">
+            <button class="btn btn-default" onclick="v16CloseGroupModal()">取消</button>
+            <button class="btn btn-primary" onclick="v16SaveGroup()">保存并同步 C 端</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- V1.6 删除二次确认弹窗（380px 规范居中确认） -->
+      <div class="modal-mask" id="v16DelModal" onclick="if(event.target===this)v16CloseDelModal()">
+        <div class="modal-box" style="width:380px;" onclick="event.stopPropagation()">
+          <div class="modal-hd">
+            <h3 style="margin:0;font-size:15px;font-weight:700;color:var(--text-1);">确认移除交流社群配置</h3>
+            <button style="border:none;background:none;font-size:18px;cursor:pointer;color:var(--text-3);" onclick="v16CloseDelModal()">×</button>
+          </div>
+          <div class="modal-bd">
+            <p style="margin:0;font-size:13px;color:var(--text-2);line-height:1.65;" id="v16DelMsg"></p>
+          </div>
+          <div class="modal-ft">
+            <button class="btn btn-default" onclick="v16CloseDelModal()">取消</button>
+            <button class="btn btn-primary" style="background:var(--danger);" onclick="v16ConfirmDelete()">确认移除</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
 
 
 <main class="workspace mode-split" id="workspace">
@@ -4907,6 +5369,16 @@ const VERSIONS_REGISTRY = [
     statusType: 'live',
     subtitle: '纯前端改版 · 达人详情信息卡去文本墙 · 右侧新增「达人社群」按钮 · 浮层展示社群列表及对应项目',
     type: 'v15'
+  },
+  {
+    id: 'v1.6',
+    label: 'V1.6',
+    title: '推荐人交流社群',
+    date: '2026-12',
+    status: '当前评审',
+    statusType: 'live',
+    subtitle: '双端联动（仅 V3 专属）· 推荐人下方新增交流社群入口 · 点击看群名与二维码 · 后台仅对 V3 配置',
+    type: 'v16'
   }
 ];
 
@@ -4929,7 +5401,8 @@ const REQUIREMENTS_CATALOG_SEED = [
   { id: 'REQ-05', ver: 'v1.2', verLabel: 'V1.2', mod: 'xx-番茄项目', scope: '双端新增', status: '当前评审', date: '2026-12-08', summary: '变现AI短漫剧入口（抖音×番茄Logo）+ 3列海报/单列列表Feed流（今日/累计预估）+ 紧凑详情页（剧/IP/累计预估柱状图与更新中态）+ 数据页端原生多版权预估更新条 + 订单页（项目收益/预估数据与日明细浮层，收益页隐藏漫剧ID）+ 后台3表（漫剧表含右豹ID导表/IP表/日收益表含漫剧ID）', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-06', ver: 'v1.3', verLabel: 'V1.3', mod: '身份权益体系优化', scope: '双端联动(1张表)', status: '当前评审', date: '2026-12-08', summary: '三档官方琉璃皮肤 + 菱形晶钻成长轨 + 滴滴V6风全屏晋升礼与双质感荣誉名片 + PC后台「身份专属权益配置(opc_identity_perk)」同源联动主页与晋升礼 + 搜项目查比例 + 完整10项全等级对比 + 私行收益测算 + X级真实态 + 24款真实Logo收拢2行与推广闭环', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-07', ver: 'v1.4', verLabel: 'V1.4', mod: '首页改版（效率与视觉升级）', scope: '仅前端', status: '当前评审', date: '2026-12-09', summary: '纯前端改版（线上通顶BN已实现，本次复用现有接口、0后台改动）：独立活动/公告1:1交替混排轮播(3.8s垂直滚动/0条隐藏/1条静止/按住暂停) + 商学院/活动中心环境光双卡5s错峰轮播 + 「常用」3态自适应工作台 + 探头双榜搜索实时过滤 + 找项目2列赛道收拢展开 + 右豹动态与OPC机构精简列表', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（达人社群浮层）', scope: '仅前端', status: '当前评审', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长的社群与项目多行文字墙，信息卡右侧新增「达人社群」品牌浅橙按钮；点击拉起底部浮层分卡展示社群列表及各社群项目标签流，支持单社群超10项收拢展开。', targetMode: 'split', targetMpage: 'tools' }
+  { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（达人社群浮层）', scope: '仅前端', status: '当前评审', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长的社群与项目多行文字墙，信息卡右侧新增「达人社群」品牌浅橙按钮；点击拉起底部浮层分卡展示社群列表及各社群项目标签流，支持单社群超10项收拢展开。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '当前评审', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' }
 ];
 
 let REQUIREMENTS_CATALOG = JSON.parse(JSON.stringify(REQUIREMENTS_CATALOG_SEED));
@@ -4985,7 +5458,7 @@ function resetCatalogStatuses() {
 }
 
 let activeSideSection = 'version'; // 'version' | 'catalog' | 'spec'
-let activeVersionId = 'v1.5';
+let activeVersionId = 'v1.6';
 let catalogStatusFilter = '全部';
 
 function toggleVersionSidebar() {
@@ -5021,6 +5494,7 @@ function openSidePanel(panel) {
   const v13 = document.getElementById('v13Workspace');
   const v14 = document.getElementById('v14Workspace');
   const v15 = document.getElementById('v15Workspace');
+  const v16 = document.getElementById('v16Workspace');
   const ph = document.getElementById('verPlaceholder');
   const cat = document.getElementById('reqCatalogView');
   const spec = document.getElementById('designSpecView');
@@ -5032,6 +5506,7 @@ function openSidePanel(panel) {
   if (v13) v13.style.display = 'none';
   if (v14) v14.style.display = 'none';
   if (v15) v15.style.display = 'none';
+  if (v16) v16.style.display = 'none';
   ph.style.display = 'none';
   cat.style.display = panel === 'catalog' ? 'block' : 'none';
   spec.style.display = panel === 'spec' ? 'block' : 'none';
@@ -5188,6 +5663,7 @@ function selectVersion(verId) {
   const v13 = document.getElementById('v13Workspace');
   const v14 = document.getElementById('v14Workspace');
   const v15 = document.getElementById('v15Workspace');
+  const v16 = document.getElementById('v16Workspace');
   const ph = document.getElementById('verPlaceholder');
   const cat = document.getElementById('reqCatalogView');
   const spec = document.getElementById('designSpecView');
@@ -5197,6 +5673,7 @@ function selectVersion(verId) {
   spec.style.display = 'none';
   if (v14) v14.style.display = 'none';
   if (v15) v15.style.display = 'none';
+  if (v16) v16.style.display = 'none';
 
   if (v.type === 'placeholder') {
     ws.style.display = 'none';
@@ -5269,6 +5746,21 @@ function selectVersion(verId) {
     switcher.style.opacity = '1';
     switcher.style.pointerEvents = 'auto';
     renderV15All();
+  } else if (v.type === 'v16') {
+    ph.style.display = 'none';
+    ws.style.display = 'none';
+    if (v11) v11.style.display = 'none';
+    if (v12) v12.style.display = 'none';
+    if (v13) v13.style.display = 'none';
+    if (v14) v14.style.display = 'none';
+    if (v15) v15.style.display = 'none';
+    if (v16) {
+      v16.style.display = 'block';
+      v16.className = 'workspace mode-' + ui.globalMode;
+    }
+    switcher.style.opacity = '1';
+    switcher.style.pointerEvents = 'auto';
+    renderV16All();
   } else {
     ph.style.display = 'none';
     if (v11) v11.style.display = 'none';
@@ -7694,13 +8186,15 @@ function setGlobalMode(mode, btn) {
   const v13 = document.getElementById('v13Workspace');
   const v14 = document.getElementById('v14Workspace');
   const v15 = document.getElementById('v15Workspace');
+  const v16 = document.getElementById('v16Workspace');
   ws.className = 'workspace mode-' + mode;
   if (v11) v11.className = 'workspace mode-' + mode;
   if (v12) v12.className = 'workspace mode-' + mode;
   if (v13) v13.className = 'workspace mode-' + mode;
   if (v14) v14.className = 'workspace mode-' + mode;
   if (v15) v15.className = 'workspace mode-' + mode;
-  if (mode === 'excel') { renderExcelTable(); renderV11Excel(); renderV12Excel(); renderV13Excel(); renderV14Excel(); renderV15Excel(); }
+  if (v16) v16.className = 'workspace mode-' + mode;
+  if (mode === 'excel') { renderExcelTable(); renderV11Excel(); renderV12Excel(); renderV13Excel(); renderV14Excel(); renderV15Excel(); renderV16Excel(); }
 }
 
 function toggleAnnotations(checked) {
@@ -11731,7 +12225,636 @@ function renderV15All() {
   renderV15Excel();
 }
 
-selectVersion('v1.5');
+// ==================== V1.6 · 推荐人交流社群（仅 V3 专属 · 双端实时联动） ====================
+function v16BuildQrSvg(seedColor) {
+  const c = seedColor || '#1E293B';
+  return `<svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="120" rx="8" fill="#FFFFFF"/>
+    <rect x="10" y="10" width="28" height="28" rx="4" fill="none" stroke="${c}" stroke-width="4.5"/>
+    <rect x="18" y="18" width="12" height="12" rx="2" fill="${c}"/>
+    <rect x="82" y="10" width="28" height="28" rx="4" fill="none" stroke="${c}" stroke-width="4.5"/>
+    <rect x="90" y="18" width="12" height="12" rx="2" fill="${c}"/>
+    <rect x="10" y="82" width="28" height="28" rx="4" fill="none" stroke="${c}" stroke-width="4.5"/>
+    <rect x="18" y="90" width="12" height="12" rx="2" fill="${c}"/>
+    <g fill="${c}">
+      <rect x="46" y="12" width="6" height="6"/><rect x="58" y="12" width="6" height="6"/><rect x="70" y="12" width="6" height="6"/>
+      <rect x="46" y="24" width="12" height="6"/><rect x="64" y="24" width="12" height="6"/>
+      <rect x="12" y="46" width="6" height="12"/><rect x="24" y="46" width="12" height="6"/><rect x="46" y="46" width="12" height="12"/>
+      <rect x="64" y="46" width="6" height="6"/><rect x="76" y="46" width="12" height="6"/><rect x="96" y="46" width="12" height="12"/>
+      <rect x="12" y="64" width="18" height="6"/><rect x="36" y="64" width="6" height="12"/><rect x="52" y="64" width="18" height="6"/>
+      <rect x="76" y="64" width="12" height="12"/><rect x="94" y="64" width="14" height="6"/>
+      <rect x="46" y="82" width="6" height="14"/><rect x="58" y="82" width="12" height="6"/><rect x="76" y="82" width="6" height="12"/>
+      <rect x="88" y="82" width="20" height="6"/><rect x="58" y="94" width="12" height="14"/><rect x="76" y="100" width="14" height="8"/><rect x="96" y="94" width="12" height="14"/>
+    </g>
+    <rect x="48" y="48" width="24" height="24" rx="6" fill="#FF5A1F"/>
+    <text x="60" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">V3</text>
+  </svg>`;
+}
+
+function v16SvgToDataUri(svg) {
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+const V16_DEFAULT_QR = v16SvgToDataUri(v16BuildQrSvg('#1E293B'));
+
+const V16_GROUP_ICON_SVG = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.5 16c.5-2.6 2.5-4 5-4s4.5 1.4 5 4"/><circle cx="14" cy="7.5" r="2.2"/><path d="M14.2 12.2c1.8.3 3.1 1.4 3.5 3.6"/></svg>';
+
+let V16_V3_PARTNERS = [
+  {
+    uid: '100801',
+    name: '客服小知',
+    level: 'V3',
+    groupName: '星火V3合伙人实战交流群',
+    qrUrl: v16SvgToDataUri(v16BuildQrSvg('#1E293B')),
+    status: 1,
+    updatedBy: '运营小豹',
+    updatedAt: '2026-12-21 13:45'
+  },
+  {
+    uid: '100816',
+    name: '林深见鹿',
+    level: 'V3',
+    groupName: '漫剧矩阵V3核心答疑群',
+    qrUrl: v16SvgToDataUri(v16BuildQrSvg('#4C1D95')),
+    status: 1,
+    updatedBy: '运营小豹',
+    updatedAt: '2026-12-20 18:10'
+  },
+  {
+    uid: '100839',
+    name: '北辰团长',
+    level: 'V3',
+    groupName: '',
+    qrUrl: '',
+    status: 0,
+    updatedBy: '-',
+    updatedAt: '-'
+  }
+];
+
+const V16_STATE = {
+  simRefMode: 'v3_on', // 'v3_on' | 'v3_off' | 'v2' | 'v1'
+  previewUid: '100801',
+  pendingQrData: '',
+  delUid: null,
+  docSheet: 1
+};
+
+function v16GetCurrentReferrer() {
+  if (V16_STATE.simRefMode === 'v2') {
+    return { uid: '200102', name: '阿杰主理人', level: 'V2', groupName: '', qrUrl: '', status: 0 };
+  }
+  if (V16_STATE.simRefMode === 'v1') {
+    return { uid: '300208', name: '小橘创作者', level: 'V1', groupName: '', qrUrl: '', status: 0 };
+  }
+  if (V16_STATE.simRefMode === 'v3_off') {
+    const emptyV3 = V16_V3_PARTNERS.find(p => !p.groupName || !p.qrUrl || p.status !== 1);
+    return emptyV3 || { uid: '100839', name: '北辰团长', level: 'V3', groupName: '', qrUrl: '', status: 0 };
+  }
+  return V16_V3_PARTNERS.find(p => p.uid === V16_STATE.previewUid) || V16_V3_PARTNERS[0];
+}
+
+function v16SetSimRef(mode, uid) {
+  V16_STATE.simRefMode = mode;
+  if (uid) V16_STATE.previewUid = uid;
+  document.getElementById('v16SimV3On')?.classList.toggle('active', mode === 'v3_on');
+  document.getElementById('v16SimV3Off')?.classList.toggle('active', mode === 'v3_off');
+  document.getElementById('v16SimV2')?.classList.toggle('active', mode === 'v2');
+  document.getElementById('v16SimV1')?.classList.toggle('active', mode === 'v1');
+  v16CloseQrModal();
+  v16RenderAdmin();
+  v16RenderMobile();
+}
+
+function v16ResetFilter() {
+  const s = document.getElementById('v16FilterStatus');
+  const q = document.getElementById('v16SearchInp');
+  if (s) s.value = 'all';
+  if (q) q.value = '';
+  v16RenderAdmin();
+}
+
+function v16RenderAdmin() {
+  const configured = V16_V3_PARTNERS.filter(p => p.groupName && p.qrUrl);
+  const enabled = configured.filter(p => p.status === 1);
+  const curRef = v16GetCurrentReferrer();
+  const kpiEl = document.getElementById('v16AdminKpis');
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-lbl">V3 生态合伙人总数</div><div class="kpi-val" style="color:#9333EA;">${V16_V3_PARTNERS.length} <span style="font-size:12px;color:var(--text-3);font-weight:500;">人</span></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">已配置交流社群</div><div class="kpi-val">${configured.length} <span style="font-size:12px;color:var(--text-3);font-weight:500;">/ ${V16_V3_PARTNERS.length}</span></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">C 端生效展示中</div><div class="kpi-val" style="color:#059669;">${enabled.length} <span style="font-size:12px;color:var(--text-3);font-weight:500;">个社群</span></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">右侧真机当前推荐人</div><div class="kpi-val" style="font-size:14.5px;color:${curRef.level === 'V3' ? '#9333EA' : '#64748B'};">${v14Esc(curRef.name)} (${curRef.level})</div></div>
+    `;
+  }
+
+  const stFilter = document.getElementById('v16FilterStatus')?.value || 'all';
+  const q = (document.getElementById('v16SearchInp')?.value || '').trim().toLowerCase();
+  const rows = V16_V3_PARTNERS.filter(p => {
+    const hasCfg = !!(p.groupName && p.qrUrl);
+    if (stFilter === '1' && !(hasCfg && p.status === 1)) return false;
+    if (stFilter === '0' && !(hasCfg && p.status === 0)) return false;
+    if (stFilter === 'none' && hasCfg) return false;
+    if (q && !(p.name + p.uid + p.groupName).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const tbody = document.getElementById('v16AdminTbody');
+  if (tbody) {
+    tbody.innerHTML = rows.map(p => {
+      const hasCfg = !!(p.groupName && p.qrUrl);
+      return `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:7px;">
+              <span class="st-pill" style="background:#FAF5FF;color:#9333EA;font-weight:800;">V3</span>
+              <div>
+                <div style="font-weight:700;color:var(--text-1);">${v14Esc(p.name)}</div>
+                <div style="font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;">UID: ${p.uid}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            ${hasCfg
+              ? `<div style="font-weight:700;color:var(--text-1);">${v14Esc(p.groupName)}</div>`
+              : `<span style="font-size:12px;color:var(--text-3);">未配置交流社群</span>`}
+          </td>
+          <td>
+            ${hasCfg
+              ? `<img src="${p.qrUrl}" alt="二维码" style="width:36px;height:36px;border-radius:6px;border:1px solid var(--border);object-fit:cover;cursor:pointer;" onclick="v16SetSimRef('v3_on','${p.uid}');v16OpenQrModal();" title="点击在右侧真机放大预览">`
+              : `<span style="font-size:11.5px;color:#CBD5E1;">-</span>`}
+          </td>
+          <td>
+            ${hasCfg
+              ? `<span class="st-pill ${p.status === 1 ? 'st-ok' : 'st-off'}" style="cursor:pointer;" onclick="v16ToggleStatus('${p.uid}')">${p.status === 1 ? '已启用' : '已停用'}</span>`
+              : `<span class="st-pill st-off">未配置</span>`}
+          </td>
+          <td style="font-size:11.5px;color:var(--text-3);font-variant-numeric:tabular-nums;">${v14Esc(p.updatedAt)}</td>
+          <td>
+            <button class="op-btn" onclick="v16SetSimRef('v3_on','${p.uid}');showToast('右侧真机已切换为：${v14Esc(p.name)}');">预览C端</button>
+            <button class="op-btn" onclick="v16OpenGroupModal('${p.uid}')">${hasCfg ? '编辑' : '配置'}</button>
+            ${hasCfg ? `<button class="op-btn danger" onclick="v16AskDelete('${p.uid}')">移除</button>` : ''}
+          </td>
+        </tr>
+      `;
+    }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:24px;">暂无匹配的 V3 生态合伙人记录</td></tr>';
+  }
+}
+
+function v16ToggleStatus(uid) {
+  const p = V16_V3_PARTNERS.find(x => x.uid === uid);
+  if (!p) return;
+  p.status = p.status === 1 ? 0 : 1;
+  p.updatedAt = '2026-12-21 13:55';
+  v16RenderAdmin();
+  v16RenderMobile();
+  showToast(p.status === 1 ? '已启用交流社群并同步 C 端' : '已停用，C 端入口已自动隐藏');
+}
+
+function v16OpenGroupModal(uid) {
+  const sel = document.getElementById('v16UserSel');
+  if (sel) {
+    sel.innerHTML = V16_V3_PARTNERS.map(p => `<option value="${p.uid}">[V3 生态合伙人] ${v14Esc(p.name)} (UID: ${p.uid})</option>`).join('');
+  }
+  const target = uid ? V16_V3_PARTNERS.find(x => x.uid === uid) : V16_V3_PARTNERS[0];
+  document.getElementById('v16ModalTitle').textContent = target && target.groupName ? '编辑 V3 推荐人交流社群' : '配置 V3 推荐人交流社群';
+  document.getElementById('v16EditUid').value = target ? target.uid : '';
+  if (sel && target) sel.value = target.uid;
+  document.getElementById('v16GroupNameInp').value = target ? (target.groupName || '') : '';
+  document.getElementById('v16StatusSel').value = target && target.groupName ? String(target.status) : '1';
+  V16_STATE.pendingQrData = target && target.qrUrl ? target.qrUrl : V16_DEFAULT_QR;
+  v16RenderQrPreview();
+  document.getElementById('v16GroupModal').classList.add('open');
+}
+
+function v16CloseGroupModal() {
+  document.getElementById('v16GroupModal').classList.remove('open');
+}
+
+function v16RenderQrPreview() {
+  const box = document.getElementById('v16QrPreviewBox');
+  if (!box) return;
+  box.innerHTML = V16_STATE.pendingQrData
+    ? `<img src="${V16_STATE.pendingQrData}" alt="预览" style="width:100%;height:100%;object-fit:contain;">`
+    : '<span style="font-size:11px;color:#94A3B8;">待上传</span>';
+}
+
+function v16HandleQrUpload(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    V16_STATE.pendingQrData = ev.target.result;
+    v16RenderQrPreview();
+    showToast('已读取本地二维码图片');
+  };
+  reader.readAsDataURL(file);
+}
+
+function v16UseSampleQr() {
+  V16_STATE.pendingQrData = v16SvgToDataUri(v16BuildQrSvg('#9333EA'));
+  v16RenderQrPreview();
+  showToast('已填充示例二维码');
+}
+
+function v16SaveGroup() {
+  const uid = document.getElementById('v16UserSel').value;
+  const groupName = document.getElementById('v16GroupNameInp').value.trim();
+  const status = Number(document.getElementById('v16StatusSel').value);
+  if (!groupName) { showToast('请填写交流社群名称'); return; }
+  if (!V16_STATE.pendingQrData) { showToast('请上传交流社群二维码'); return; }
+  const p = V16_V3_PARTNERS.find(x => x.uid === uid);
+  if (!p || p.level !== 'V3') { showToast('仅 V3 生态合伙人支持配置交流社群'); return; }
+  p.groupName = groupName;
+  p.qrUrl = V16_STATE.pendingQrData;
+  p.status = status;
+  p.updatedBy = '运营小豹';
+  p.updatedAt = '2026-12-21 13:58';
+  V16_STATE.simRefMode = 'v3_on';
+  V16_STATE.previewUid = p.uid;
+  v16CloseGroupModal();
+  v16RenderAdmin();
+  v16RenderMobile();
+  showToast('已保存 V3 交流社群配置并实时同步 C 端');
+}
+
+function v16AskDelete(uid) {
+  const p = V16_V3_PARTNERS.find(x => x.uid === uid);
+  if (!p) return;
+  V16_STATE.delUid = uid;
+  document.getElementById('v16DelMsg').innerHTML = `确定移除 V3 生态合伙人「<strong>${v14Esc(p.name)}</strong>」的交流社群「${v14Esc(p.groupName)}」吗？移除后后端执行软删除（<code>is_deleted=1</code>），其直属下级「我的」页将立即隐藏该入口。`;
+  document.getElementById('v16DelModal').classList.add('open');
+}
+
+function v16CloseDelModal() {
+  document.getElementById('v16DelModal').classList.remove('open');
+  V16_STATE.delUid = null;
+}
+
+function v16ConfirmDelete() {
+  const p = V16_V3_PARTNERS.find(x => x.uid === V16_STATE.delUid);
+  if (p) {
+    p.groupName = '';
+    p.qrUrl = '';
+    p.status = 0;
+    p.updatedAt = '2026-12-21 13:59';
+  }
+  v16CloseDelModal();
+  v16RenderAdmin();
+  v16RenderMobile();
+  showToast('已移除交流社群配置并同步 C 端隐藏');
+}
+
+function v16OpenQrModal() {
+  const ref = v16GetCurrentReferrer();
+  if (!(ref.level === 'V3' && ref.status === 1 && ref.groupName && ref.qrUrl)) return;
+  const card = document.getElementById('v16QrModalCard');
+  if (!card) return;
+  card.innerHTML = `
+    <div class="v16-qr-hd">
+      <button style="position:absolute;top:10px;right:10px;border:none;background:rgba(255,255,255,0.85);width:26px;height:26px;border-radius:50%;cursor:pointer;color:#64748B;font-size:15px;" onclick="v16CloseQrModal()">×</button>
+      <div style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#9333EA;background:#FFFFFF;border:1px solid #E9D5FF;padding:2px 9px;border-radius:99px;margin-bottom:6px;">V3 生态合伙人专属社群</div>
+      <div style="font-size:15.5px;font-weight:800;color:#0F172A;padding:0 12px;">${v14Esc(ref.groupName)}</div>
+      <div style="font-size:11px;color:#64748B;margin-top:3px;">推荐人：${v14Esc(ref.name)}</div>
+    </div>
+    <div style="padding:0 18px 18px;">
+      <div class="v16-qr-box"><img src="${ref.qrUrl}" alt="交流社群二维码"></div>
+      <div style="font-size:11.5px;color:#64748B;line-height:1.5;margin-bottom:12px;">长按识别二维码或保存图片至相册<br>使用微信扫码加入交流社群</div>
+      <button style="width:100%;height:38px;border:none;border-radius:99px;background:linear-gradient(90deg,#FF6A2B,#FF5A1F);color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer;" onclick="showToast('已保存社群二维码至相册');v16CloseQrModal();">保存群二维码</button>
+    </div>
+  `;
+  document.getElementById('v16QrModalMask')?.classList.add('open');
+}
+
+function v16CloseQrModal() {
+  document.getElementById('v16QrModalMask')?.classList.remove('open');
+}
+
+function v16RenderMobile() {
+  const root = document.getElementById('v16MobileRoot');
+  if (!root) return;
+  const ref = v16GetCurrentReferrer();
+  const showGroupEntry = ref.level === 'V3' && ref.status === 1 && !!ref.groupName && !!ref.qrUrl;
+
+  root.innerHTML = `
+    <div class="v16-phone-body">
+      <!-- 顶部工具图标 -->
+      <div class="v16-top-tools">
+        <span class="v16-tool-ico" title="扫一扫">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13M4 10h12"/></svg>
+        </span>
+        <span class="v16-tool-ico" title="消息">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M4 6l6 4.5L16 6"/></svg>
+          <span class="v16-tool-badge">99+</span>
+        </span>
+        <span class="v16-tool-ico" title="设置">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="2.8"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2M5 5l1.4 1.4M13.6 13.6L15 15M15 5l-1.4 1.4M6.4 13.6L5 15"/></svg>
+        </span>
+      </div>
+
+      <!-- 用户头像昵称区 -->
+      <div class="v16-user-hd">
+        <div class="v16-user-left">
+          <div class="v16-avatar">魔</div>
+          <div>
+            <div style="font-size:16px;font-weight:800;color:#0F172A;">魔鬼丸</div>
+            <div style="font-size:11.5px;color:#94A3B8;margin-top:2px;">ID·******* <span style="color:#FF5A1F;font-weight:600;margin-left:4px;cursor:pointer;" onclick="v14CopyToken('8801928')">复制</span></div>
+          </div>
+        </div>
+        <span style="color:#94A3B8;font-size:15px;">›</span>
+      </div>
+
+      <div class="v16-main">
+        <!-- 身份条 + 钱包卡 -->
+        <div>
+          <div class="v16-vip-bar">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#60A5FA,#2563EB);color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">V</span>
+              <span style="font-size:12.5px;font-weight:800;color:#1E3A8A;">OPC创作经营体</span>
+              <span style="font-size:10px;color:#94A3B8;">One Person Creator</span>
+            </div>
+            <span style="font-size:11px;color:#475569;font-weight:600;">去查看 ›</span>
+          </div>
+          <div class="v16-wallet-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-size:11px;opacity:0.9;">钱包总收入</div>
+                <div style="font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px;">0.00</div>
+              </div>
+              <span style="font-size:11.5px;font-weight:700;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:99px;">查看钱包 ▸</span>
+            </div>
+            <div class="v16-wallet-metrics">
+              <div><div class="v16-wallet-m-lbl">今日钱包入账</div><div class="v16-wallet-m-val">+0.00</div></div>
+              <div><div class="v16-wallet-m-lbl">已提现</div><div class="v16-wallet-m-val">0.00</div></div>
+              <div><div class="v16-wallet-m-lbl">可提现余额</div><div class="v16-wallet-m-val">0.00</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 列快捷区 -->
+        <div class="v16-card">
+          <div class="v16-quick-grid">
+            <div><div class="v16-quick-ico" style="background:linear-gradient(135deg,#FFB067,#FF6A2B);">★</div><div style="font-size:11px;font-weight:700;">我的词库</div><div style="font-size:10px;color:#94A3B8;">0</div></div>
+            <div><div class="v16-quick-ico" style="background:linear-gradient(135deg,#7C9CFF,#4F6BFF);">●</div><div style="font-size:11px;font-weight:700;">我的账号</div><div style="font-size:10px;color:#94A3B8;">0</div></div>
+            <div><div class="v16-quick-ico" style="background:linear-gradient(135deg,#FF748B,#F43F5E);">✦</div><div style="font-size:11px;font-weight:700;">邀请好友</div><div style="font-size:10px;color:#94A3B8;">邀友进队</div></div>
+            <div><div class="v16-quick-ico" style="background:linear-gradient(135deg,#FFA34F,#FF731D);">⚡</div><div style="font-size:11px;font-weight:700;">活动中心</div><div style="font-size:10px;color:#94A3B8;">热门活动</div></div>
+          </div>
+        </div>
+
+        <!-- 推荐人卡片 + 新增 V3 专属「交流社群」入口 -->
+        <div class="v16-ref-card">
+          <div class="v16-ref-row">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class="v16-ref-tag">推荐人</span>
+              <span style="font-size:13.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(ref.name)}</span>
+              ${ref.level === 'V3' ? '<span style="font-size:9.5px;font-weight:800;color:#9333EA;background:#FAF5FF;border:1px solid #E9D5FF;padding:1px 6px;border-radius:5px;">V3</span>' : `<span style="font-size:9.5px;font-weight:700;color:#64748B;background:#E2E8F0;padding:1px 6px;border-radius:5px;">${ref.level}</span>`}
+            </div>
+            <span style="font-size:11.5px;color:#64748B;font-weight:600;cursor:pointer;" onclick="showToast('查看推荐人「${v14Esc(ref.name)}」联系方式')">联系Ta ▸</span>
+          </div>
+
+          ${showGroupEntry ? `
+            <div class="v16-group-entry" onclick="v16OpenQrModal()">
+              <span class="v16-group-badge">交流社群</span>
+              <span class="v16-group-name">${v14Esc(ref.groupName)}</span>
+              <span class="v16-group-cta">进群扫码 ›</span>
+            </div>
+          ` : `
+            <div style="margin-top:6px;font-size:10px;color:#94A3B8;padding:0 4px;display:flex;align-items:center;justify-content:space-between;">
+              <span>${ref.level !== 'V3' ? '当前直属推荐人为 ' + ref.level + '（非 V3，已隐藏交流社群入口）' : '当前 V3 推荐人未配置/已停用社群二维码（已隐藏入口）'}</span>
+            </div>
+          `}
+        </div>
+
+        <!-- 更多功能 -->
+        <div class="v16-card">
+          <div style="font-size:13.5px;font-weight:800;color:#0F172A;">更多功能</div>
+          <div class="v16-more-grid">
+            ${['在线客服','联系方式','收益日历','收益分配','海外口令管理','一起追剧','一键代发','右豹PC版','推广素材','帮助中心','OPC协作结算','右豹动态'].map(n => `
+              <div class="v16-more-item" onclick="showToast('进入：${n}')">
+                <span style="width:26px;height:26px;border-radius:8px;background:#F8FAFC;border:1px solid #EEF2F6;display:inline-flex;align-items:center;justify-content:center;color:#475569;font-size:11px;">◦</span>
+                <span>${n}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部 5-Tab -->
+      <div class="v16-dock">
+        <span>首页</span><span>变现</span><span>工具</span><span>数据</span><span style="color:#FF5A1F;font-weight:800;">我的</span>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== V1.6 标准 4-Sheet 需求文档（双端联动 · 对齐 A–F 规范） ====================
+const V16_EXCEL_RULES = [
+  {
+    mod: '我的页 · 推荐人交流社群入口',
+    type: '新增',
+    front: '在「我的」页现有「推荐人」行正下方新增「交流社群」入口条：左「交流社群」尊享紫徽标 + 中间群名称（单行省略） + 右侧品牌浅橙「进群扫码 ›」胶囊。',
+    back: '新增后端配置表 v3_referrer_group；用户个人中心接口补充返回 direct_referrer_group 对象（仅当满足展示条件时下发 group_name、qr_code_url，否则返回 null）。',
+    fallback: '以下任一情况 C 端完全隐藏该入口且不留空白占位：① 无推荐人；② 直属推荐人非 V3（V1/V2 或降级）；③ V3 推荐人未配置二维码或后台已停用/软删除。',
+    rule: '强制权限口径：仅判断「直属推荐人」等级 === V3（不向上穿透间属或归集推荐人）；满足条件且后台启用有效二维码时展示入口。'
+  },
+  {
+    mod: 'C 端 · 交流社群二维码弹窗',
+    type: '新增',
+    front: '点击入口弹出居中弹窗（最大宽 300px）：顶部展示「V3 生态合伙人专属社群」徽标 + 群名称 + 推荐人昵称；中部 176×176 高清二维码；底部长按识别提示与「保存群二维码」品牌橙主按钮。',
+    back: '读取 direct_referrer_group.group_name 与 direct_referrer_group.qr_code_url 字段。',
+    fallback: '二维码图片加载失败时展示「二维码加载失败，请稍后重试或联系推荐人」占位提示与重试按钮。',
+    rule: '支持点击右上角「×」或遮罩层关闭；微信/小程序端支持长按二维码识别进群及一键保存图片至系统相册。'
+  },
+  {
+    mod: 'PC 运营后台 · V3 交流社群配置',
+    type: '新增',
+    front: '标准 4 段式运营后台页（轻量页头卡 + 4 张纯白 KPI 卡 + 状态/搜索工具栏 + 配置列表），支持新增/编辑、图片上传预览、一键启停开关与 380px 软删除二次确认弹窗。',
+    back: '新增表 v3_referrer_group（referrer_user_id 唯一索引、group_name、qr_code_url、status、is_deleted、updated_by、updated_at）；接口强制校验目标用户 level === V3。',
+    fallback: '若目标合伙人后续发生降级（V3 → V2/V1），保留历史配置记录但服务端下发时实时校验等级，C 端自动隐藏入口，后台列表标注「已非V3·不生效」。',
+    rule: '后台仅允许检索与选择「V3 OPC生态合伙人」进行配置，前端过滤 + 后端接口强校验拦截非 V3 提交（返回 403/业务错误码）；群名称必填（≤24字），二维码必填（JPG/PNG ≤2MB）。'
+  }
+];
+
+function v16SwitchDocSheet(n) {
+  V16_STATE.docSheet = n;
+  [1, 2, 3, 4].forEach(i => {
+    const p = document.getElementById('v16DocSheet' + i);
+    const b = document.getElementById('v16SheetBtn' + i);
+    if (p) p.style.display = i === n ? 'block' : 'none';
+    if (b) b.className = i === n ? 'btn btn-primary' : 'btn btn-default';
+  });
+}
+
+function v16DownloadIconSvg() {
+  const blob = new Blob([V16_GROUP_ICON_SVG], { type: 'image/svg+xml;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'v16_icon_v3_group.svg';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已下载切图：v16_icon_v3_group.svg');
+}
+
+function renderV16Excel() {
+  const tb = document.getElementById('v16ExcelTbody');
+  if (tb) {
+    tb.innerHTML = V16_EXCEL_RULES.map((r, i) => `
+      <tr>
+        <td class="row-num">${i + 1}</td>
+        <td style="font-weight:700;color:var(--text-1);">${r.mod}</td>
+        <td><span class="iter-tag ${r.type === '新增' ? '' : 'mod'}">${r.type}</span></td>
+        <td>${r.front}</td>
+        <td>${r.back}</td>
+        <td>${r.fallback}</td>
+        <td>${r.rule}</td>
+      </tr>
+    `).join('');
+  }
+
+  const s2 = document.getElementById('v16DocSheet2');
+  if (s2) {
+    s2.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 8px;">① 新增表：V3 推荐人交流社群配置表 <code>v3_referrer_group</code></h4>
+          <table class="admin-tbl">
+            <thead><tr><th>字段名</th><th>类型</th><th>说明与约束</th></tr></thead>
+            <tbody>
+              <tr><td><code>id</code></td><td>BIGINT PK</td><td>主键 ID</td></tr>
+              <tr><td><code>referrer_user_id</code></td><td>BIGINT UK</td><td>V3 生态合伙人用户 ID（唯一索引，1人1群）</td></tr>
+              <tr><td><code>group_name</code></td><td>VARCHAR(24)</td><td>交流社群名称（必填）</td></tr>
+              <tr><td><code>qr_code_url</code></td><td>VARCHAR(512)</td><td>社群二维码图片 OSS 地址（必填）</td></tr>
+              <tr><td><code>status</code></td><td>TINYINT</td><td>1=启用展示，0=停用隐藏</td></tr>
+              <tr><td><code>is_deleted</code></td><td>TINYINT</td><td>软删除标记（0=正常，1=已删除）</td></tr>
+              <tr><td><code>updated_by / updated_at</code></td><td>审计字段</td><td>最近操作人及更新时间</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 8px;">② 核心接口与 V3 强制校验规则</h4>
+          <table class="admin-tbl">
+            <thead><tr><th>接口路径</th><th>方法</th><th>校验与返回逻辑</th></tr></thead>
+            <tbody>
+              <tr><td><code>POST /admin/v3-group/save</code></td><td>POST</td><td>后端强校验 <code>user.level === 'V3'</code>，非 V3 拒绝写入</td></tr>
+              <tr><td><code>POST /admin/v3-group/status</code></td><td>POST</td><td>切换启用/停用状态并立即失效对应缓存</td></tr>
+              <tr><td><code>DELETE /admin/v3-group/{uid}</code></td><td>DELETE</td><td>软删除 <code>is_deleted=1</code>，C 端立即隐藏</td></tr>
+              <tr><td><code>GET /api/user/profile</code></td><td>GET</td><td>仅直属推荐人为 V3 且存在启用配置时返回 <code>direct_referrer_group</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  const s3 = document.getElementById('v16DocSheet3');
+  if (s3) {
+    s3.innerHTML = `
+      <div class="v13-spec-card" style="overflow-x:auto;">
+        <h4 style="margin:0 0 10px;">V1.6 推荐人交流社群（仅 V3 专属）· 跨端业务流程图</h4>
+        <svg viewBox="0 0 920 310" width="100%" style="min-width:760px;display:block;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0;" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="v16arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#FF5A1F"/></marker></defs>
+          <rect x="12" y="14" width="896" height="86" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <rect x="12" y="14" width="122" height="86" rx="10" fill="#FAF5FF" stroke="#E9D5FF"/>
+          <text x="73" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9333EA">PC 运营后台</text>
+          <text x="73" y="70" text-anchor="middle" font-size="10" fill="#7E22CE">仅 V3 可配置</text>
+          <rect x="160" y="34" width="190" height="46" rx="8" fill="#FAF5FF" stroke="#9333EA"/>
+          <text x="255" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">选择 V3 生态合伙人</text>
+          <text x="255" y="70" text-anchor="middle" font-size="10" fill="#64748B">自动过滤，拦截 V1/V2</text>
+          <rect x="396" y="34" width="200" height="46" rx="8" fill="#FFF4ED" stroke="#FF5A1F"/>
+          <text x="496" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">配置群名 + 上传二维码</text>
+          <text x="496" y="70" text-anchor="middle" font-size="10" fill="#64748B">落库 v3_referrer_group</text>
+
+          <rect x="12" y="112" width="896" height="86" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <rect x="12" y="112" width="122" height="86" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="73" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563EB">服务端校验层</text>
+          <rect x="240" y="132" width="230" height="46" rx="8" fill="#EFF6FF" stroke="#3B82F6"/>
+          <text x="355" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">校验直属推荐人 === V3</text>
+          <text x="355" y="168" text-anchor="middle" font-size="10" fill="#1D4ED8">且存在 status=1 的有效二维码</text>
+          <rect x="520" y="132" width="190" height="46" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+          <text x="615" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">满足：下发群名与二维码</text>
+          <text x="615" y="168" text-anchor="middle" font-size="10" fill="#047857">不满足：返回 null（隐藏）</text>
+
+          <rect x="12" y="210" width="896" height="86" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+          <rect x="12" y="210" width="122" height="86" rx="10" fill="#FFF4ED" stroke="#FFD6C2"/>
+          <text x="73" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FF5A1F">C 端「我的」页</text>
+          <rect x="160" y="230" width="210" height="46" rx="8" fill="#FFFFFF" stroke="#9333EA"/>
+          <text x="265" y="250" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">推荐人下方展示「交流社群」</text>
+          <text x="265" y="266" text-anchor="middle" font-size="10" fill="#64748B">非 V3 或未配置自动隐藏不占位</text>
+          <rect x="420" y="230" width="220" height="46" rx="8" fill="#FFFFFF" stroke="#FF5A1F"/>
+          <text x="530" y="250" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">点击弹出群名 &amp; 二维码弹窗</text>
+          <text x="530" y="266" text-anchor="middle" font-size="10" fill="#64748B">支持长按识别或一键保存相册</text>
+
+          <path d="M350 57 L396 57" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v16arr)"/>
+          <path d="M496 80 L496 112 L420 132" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v16arr)"/>
+          <path d="M470 155 L520 155" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v16arr)"/>
+          <path d="M615 178 L310 230" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v16arr)"/>
+          <path d="M370 253 L420 253" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v16arr)"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  const s4 = document.getElementById('v16DocSheet4');
+  if (s4) {
+    const tokens = [
+      { name: 'V3 尊享紫徽标', hex: '#9333EA', sub: '「交流社群」标签底色 + 白字' },
+      { name: '入口条浅紫暖橙渐变底', hex: '#FAF5FF', sub: 'linear-gradient(90deg,#FAF5FF,#FFF7F2)' },
+      { name: '入口条柔和描边', hex: '#EAD8FD', sub: '1px solid · 圆角 11px' },
+      { name: '进群扫码按钮', hex: '#FF5A1F', sub: '浅橙底 #FFF4ED · 边框 #FFD6C2' }
+    ];
+    s4.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 10px;">① V1.6 视觉色板令牌（点击复制 HEX）</h4>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;">
+            ${tokens.map(t => `
+              <div onclick="v14CopyToken('${t.hex}')" style="min-width:0;cursor:pointer;border:1px solid #E2E8F0;border-radius:10px;padding:10px;background:#FFFFFF;display:flex;align-items:center;gap:10px;">
+                <span style="width:36px;height:36px;border-radius:8px;background:${t.hex};border:1px solid rgba(15,23,42,0.12);flex-shrink:0;"></span>
+                <div style="min-width:0;">
+                  <div style="font-size:12px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.name}</div>
+                  <div style="font-size:11px;color:#FF5A1F;font-weight:700;">${t.hex}</div>
+                  <div style="font-size:10px;color:#64748B;">${t.sub}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 10px;">② 矢量图标切图（点击直接下载 .svg）</h4>
+          <div style="display:flex;align-items:center;gap:14px;border:1px solid #E2E8F0;border-radius:12px;padding:12px;background:#FFFFFF;max-width:320px;">
+            <span style="width:42px;height:42px;border-radius:11px;background:#FAF5FF;color:#9333EA;display:inline-flex;align-items:center;justify-content:center;">${V16_GROUP_ICON_SVG}</span>
+            <div style="flex:1;">
+              <div style="font-size:12.5px;font-weight:700;color:#0F172A;">V3 交流社群图标</div>
+              <div style="font-size:10.5px;color:#64748B;margin:2px 0 6px;">20 × 20 viewBox · stroke 1.8</div>
+              <button class="btn btn-default" style="font-size:11px;padding:4px 10px;" onclick="v16DownloadIconSvg()">↓ 下载 v16_icon_v3_group.svg</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function exportV16Excel() {
+  const htmlTable = `<html><head><meta charset="UTF-8" /></head><body><table border="1"><thead><tr style="background:#F1F5F9;font-weight:bold;"><th>所属模块</th><th>迭代类型</th><th>前端功能与展示字段</th><th>对应后台位置与接口字段</th><th>老数据兜底</th><th>具体需求规则与验收口径</th></tr></thead><tbody>${
+    V16_EXCEL_RULES.map(r => `<tr><td>${v14Esc(r.mod)}</td><td>${v14Esc(r.type)}</td><td>${v14Esc(r.front)}</td><td>${v14Esc(r.back)}</td><td>${v14Esc(r.fallback)}</td><td>${v14Esc(r.rule)}</td></tr>`).join('')
+  }</tbody></table></body></html>`;
+  const blob = new Blob(['\uFEFF' + htmlTable], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '右豹V1.6_推荐人交流社群_需求规则表.xls';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已导出 V1.6 需求规则表（UTF-8 BOM .xls）');
+}
+
+function renderV16All() {
+  v16RenderAdmin();
+  v16RenderMobile();
+  renderV16Excel();
+}
+
+selectVersion('v1.6');
 </script>
 </body>
 </html>
