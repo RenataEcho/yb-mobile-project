@@ -5389,7 +5389,7 @@ const VERSIONS_REGISTRY = [
 ];
 
 // ==================== 需求目录台账（跨版本需求记录，支持在线修改状态并本地持久化） ====================
-const CATALOG_STORAGE_KEY = 'youbao_mobile_req_catalog_status_v1';
+const CATALOG_STORAGE_KEY = 'youbao_mobile_req_catalog_status_v2';
 const CATALOG_STATUS_META = {
   '待开发': { cls: 's-review', badgeType: 'live' },
   '开发中':   { cls: 's-dev', badgeType: 'live' },
@@ -5400,13 +5400,13 @@ const CATALOG_STATUS_META = {
 };
 
 const REQUIREMENTS_CATALOG_SEED = [
-  { id: 'REQ-01', ver: 'v1.0', verLabel: 'V1.0', mod: 'OPC工具市场', scope: '仅前端', status: '待开发', date: '2026-12-07', summary: '纯净纯白画布、去框化常用区+管理浮层、列表/2列宫格切换、卡片点主体打开+「详情 ›」设常用浮层', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-02', ver: 'v1.0', verLabel: 'V1.0', mod: '工具共创许愿池', scope: '双端新增', status: '待开发', date: '2026-12-07', summary: '去工单化许愿广场、冷启动灵感胶囊、对标参考字段、无审核直发+自动违禁/引流风控、系统自动查重一键确认合并、转交现有开发者、软删除', targetMode: 'split', targetMpage: 'demands' },
-  { id: 'REQ-03', ver: 'v1.0', verLabel: 'V1.0', mod: '机构详情', scope: '仅前端', status: '待开发', date: '2026-12-07', summary: '保留线上弥散浅光高级材质与72px大Logo、去掉冗余双卡与导师团、双Tab（机构介绍|社群列表）、赛道筛选、服务承诺、底部联系机构二维码浮层', targetMode: 'mobile', targetMpage: 'org' },
+  { id: 'REQ-01', ver: 'v1.0', verLabel: 'V1.0', mod: 'OPC工具市场', scope: '仅前端', status: '已上线', date: '2026-12-07', summary: '纯净纯白画布、去框化常用区+管理浮层、列表/2列宫格切换、卡片点主体打开+「详情 ›」设常用浮层', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-02', ver: 'v1.0', verLabel: 'V1.0', mod: '工具共创许愿池', scope: '双端新增', status: '已上线', date: '2026-12-07', summary: '去工单化许愿广场、冷启动灵感胶囊、对标参考字段、无审核直发+自动违禁/引流风控、系统自动查重一键确认合并、转交现有开发者、软删除', targetMode: 'split', targetMpage: 'demands' },
+  { id: 'REQ-03', ver: 'v1.0', verLabel: 'V1.0', mod: '机构详情', scope: '仅前端', status: '已上线', date: '2026-12-07', summary: '保留线上弥散浅光高级材质与72px大Logo、去掉冗余双卡与导师团、双Tab（机构介绍|社群列表）、赛道筛选、服务承诺、底部联系机构二维码浮层', targetMode: 'mobile', targetMpage: 'org' },
   { id: 'REQ-04', ver: 'v1.1', verLabel: 'V1.1', mod: '合伙人总览与团队奖励', scope: 'C端+列表增量', status: '待开发', date: '2026-12-07', summary: '保留顶部团长荣誉区 + 7项收益折叠 + 吸顶双Tab（奖励排行/成员明细）与右侧直达现有「项目数据」独立页 + 成员卡片TOP5项目与等级标 + 3列流水项目分析浮层', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-05', ver: 'v1.2', verLabel: 'V1.2', mod: 'xx-番茄项目', scope: '双端新增', status: '待开发', date: '2026-12-08', summary: '变现AI短漫剧入口（抖音×番茄Logo）+ 3列海报/单列列表Feed流（今日/累计预估）+ 紧凑详情页（剧/IP/累计预估柱状图与更新中态）+ 数据页端原生多版权预估更新条 + 订单页（项目收益/预估数据与日明细浮层，收益页隐藏漫剧ID）+ 后台3表（漫剧表含右豹ID导表/IP表/日收益表含漫剧ID）', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-05', ver: 'v1.2', verLabel: 'V1.2', mod: 'xx-番茄项目', scope: '双端新增', status: '已上线', date: '2026-12-08', summary: '变现AI短漫剧入口（抖音×番茄Logo）+ 3列海报/单列列表Feed流（今日/累计预估）+ 紧凑详情页（剧/IP/累计预估柱状图与更新中态）+ 数据页端原生多版权预估更新条 + 订单页（项目收益/预估数据与日明细浮层，收益页隐藏漫剧ID）+ 后台3表（漫剧表含右豹ID导表/IP表/日收益表含漫剧ID）', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-06', ver: 'v1.3', verLabel: 'V1.3', mod: '身份权益体系优化', scope: '双端联动(1张表)', status: '待开发', date: '2026-12-08', summary: '三档官方琉璃皮肤 + 菱形晶钻成长轨 + 滴滴V6风全屏晋升礼与双质感荣誉名片 + PC后台「身份专属权益配置(opc_identity_perk)」同源联动主页与晋升礼 + 搜项目查比例 + 完整10项全等级对比 + 私行收益测算 + X级真实态 + 24款真实Logo收拢2行与推广闭环', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-07', ver: 'v1.4', verLabel: 'V1.4', mod: '首页改版（效率与视觉升级）', scope: '仅前端', status: '待开发', date: '2026-12-09', summary: '纯前端改版（线上通顶BN已实现，本次复用现有接口、0后台改动）：独立活动/公告1:1交替混排轮播(3.8s垂直滚动/0条隐藏/1条静止/按住暂停) + 商学院/活动中心环境光双卡5s错峰轮播 + 「常用」3态自适应工作台 + 探头双榜搜索实时过滤 + 找项目2列赛道收拢展开 + 右豹动态与OPC机构精简列表', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-07', ver: 'v1.4', verLabel: 'V1.4', mod: '首页改版（效率与视觉升级）', scope: '仅前端', status: '规划中', date: '2026-12-09', summary: '纯前端改版（线上通顶BN已实现，本次复用现有接口、0后台改动）：独立活动/公告1:1交替混排轮播(3.8s垂直滚动/0条隐藏/1条静止/按住暂停) + 商学院/活动中心环境光双卡5s错峰轮播 + 「常用」3态自适应工作台 + 探头双榜搜索实时过滤 + 找项目2列赛道收拢展开 + 右豹动态与OPC机构精简列表', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（达人社群浮层）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长的社群与项目多行文字墙，信息卡右侧新增「达人社群」品牌浅橙按钮；点击拉起底部浮层分卡展示社群列表及各社群项目标签流，支持单社群超10项收拢展开。', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '待开发', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' }
 ];
