@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64" fill="none" style="filter:drop-shadow(0 5px 10px rgba(182,32,224,0.34));display:block;">
+    <defs>
+      <linearGradient id="v13hex_V3_96_782_bg" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F5D0FE"/>
+        <stop offset="52%" stop-color="#E879F9"/>
+        <stop offset="100%" stop-color="#A21CAF"/>
+      </linearGradient>
+    </defs>
+    <path d="M32 4 L54 16.5 C56 17.6 57 19.5 57 21.7 V42.3 C57 44.5 56 46.4 54 47.5 L32 60 L10 47.5 C8 46.4 7 44.5 7 42.3 V21.7 C7 19.5 8 17.6 10 16.5 Z" fill="url(#v13hex_V3_96_782_bg)" stroke="#FDF4FF" stroke-width="2.2"/>
+    <path d="M32 4 L54 16.5 L32 28 L10 16.5 Z" fill="#FFFFFF" opacity="0.38"/>
+    <path d="M32 28 L57 21.7 V42.3 L32 60 Z" fill="#000000" opacity="0.08"/>
+    <path d="M32 10 L49 19.8 V44.2 L32 54 L15 44.2 V19.8 Z" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="27" y="42" text-anchor="middle" font-family="Arial Black, -apple-system, sans-serif" font-weight="900" font-size="25" fill="#FFFFFF">V</text>
+    <text x="41" y="43" text-anchor="middle" font-family="Arial Black, -apple-system, sans-serif" font-weight="900" font-size="16" fill="#FFFFFF">3</text>
+  </svg>
