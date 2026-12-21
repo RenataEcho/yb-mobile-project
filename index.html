@@ -1861,6 +1861,23 @@
   font-size: 13px;
   font-weight: 800;
   color: #0F172A;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.v14-new-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 15px;
+  padding: 0 5px;
+  border-radius: 6px 6px 6px 2px;
+  background: linear-gradient(90deg, #FF5A1F 0%, #F43F5E 100%);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 6px rgba(244,63,94,0.28);
 }
 .v14-glow-sub {
   font-size: 10px;
@@ -4067,6 +4084,11 @@
                 <button class="btn btn-default" onclick="v14NextTicker()">手动切下一条</button>
                 <button class="btn btn-default" id="v14TickerEmptyBtn" onclick="v14ToggleTickerEmpty()">空数据态：关</button>
                 <span id="v14TickerStateHint" style="font-size:11.5px;color:var(--text-3);"></span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:92px;color:var(--text-2);font-weight:700;flex-shrink:0;">活动中心上新</span>
+                <button class="btn btn-default" id="v14ActNewBtn" onclick="v14ToggleActivityNew()">上新标签：显示中</button>
+                <span style="font-size:11.5px;color:var(--text-3);">点击右侧真机「活动中心」卡片可模拟已读自动消除</span>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span style="width:92px;color:var(--text-2);font-weight:700;flex-shrink:0;">「常用」3 态</span>
@@ -10905,6 +10927,7 @@ const V14_STATE = {
   tickerIdx: 0,
   tickerPaused: false,
   tickerEmpty: false,
+  activityHasNew: true,
   subCardIdx: 0,
   maskOn: true,
   wbMode: 'pinned',
@@ -10949,6 +10972,23 @@ function v14NextTicker() {
   v14RenderMobile();
 }
 
+function v14ToggleActivityNew() {
+  V14_STATE.activityHasNew = !V14_STATE.activityHasNew;
+  v14RenderAdmin();
+  v14RenderMobile();
+  showToast(V14_STATE.activityHasNew ? '已开启活动中心「上新」标签' : '已隐藏活动中心「上新」标签');
+}
+
+function v14OpenActivityCenter() {
+  if (V14_STATE.activityHasNew) {
+    V14_STATE.activityHasNew = false;
+    v14RenderAdmin();
+    v14RenderMobile();
+  }
+  const cur = V14_ACTIVITY_SLIDES[V14_STATE.subCardIdx % 2];
+  v14OpenSheet('官方活动中心', '<p><strong>' + cur.sub + ' · ' + cur.title + '</strong></p><p>活动期间单价上浮，冲榜还可额外瓜分现金激励。</p><p style="font-size:11px;color:#059669;margin-top:8px;">✓ 已记录访问时间，返回首页后「上新」标签已自动消除。</p>');
+}
+
 function v14ToggleTickerEmpty() {
   V14_STATE.tickerEmpty = !V14_STATE.tickerEmpty;
   v14RenderAdmin();
@@ -10973,6 +11013,8 @@ function v14RenderAdmin() {
   if (playBtn) playBtn.textContent = V14_STATE.tickerPaused ? '继续轮播' : '暂停轮播';
   const emptyBtn = document.getElementById('v14TickerEmptyBtn');
   if (emptyBtn) emptyBtn.textContent = '空数据态：' + (V14_STATE.tickerEmpty ? '开（已隐藏）' : '关');
+  const actNewBtn = document.getElementById('v14ActNewBtn');
+  if (actNewBtn) actNewBtn.textContent = '上新标签：' + (V14_STATE.activityHasNew ? '显示中' : '已消除/无上新');
   const hint = document.getElementById('v14TickerStateHint');
   if (hint) {
     if (V14_STATE.tickerEmpty) hint.textContent = '队列为空 → 卡片自动隐藏';
@@ -11250,9 +11292,9 @@ function v14RenderMobile() {
             </div>
             <div class="v14-glow-title">${V14_SCHOOL_SLIDES[V14_STATE.subCardIdx % 2].title} ›</div>
           </div>
-          <div class="v14-glow-card cool" onclick="v14OpenSheet('官方活动中心','<p><strong>${V14_ACTIVITY_SLIDES[V14_STATE.subCardIdx % 2].sub} · ${V14_ACTIVITY_SLIDES[V14_STATE.subCardIdx % 2].title}</strong></p><p>活动期间单价上浮，冲榜还可额外瓜分现金激励。</p>')">
+          <div class="v14-glow-card cool" onclick="v14OpenActivityCenter()">
             <div class="v14-glow-hd">
-              <span class="v14-glow-name">活动中心</span>
+              <span class="v14-glow-name">活动中心${V14_STATE.activityHasNew ? '<span class="v14-new-tag">上新</span>' : ''}</span>
               <span class="v14-glow-sub">${V14_ACTIVITY_SLIDES[V14_STATE.subCardIdx % 2].sub}</span>
             </div>
             <div class="v14-glow-title">${V14_ACTIVITY_SLIDES[V14_STATE.subCardIdx % 2].title} ›</div>
@@ -11443,10 +11485,10 @@ const V14_EXCEL_RULES = [
   {
     mod: '商学院与活动中心双卡',
     type: '优化',
-    front: '双列等高陶瓷环境光卡片：左「商学院」暖杏环境光背景切图 + 橙标副题，右「活动中心」冰蓝环境光背景切图 + 蓝标副题；各自展示主标题与单行推荐文案。',
-    back: '纯前端改版（无后台改动）；复用现有商学院推荐课与活动中心推荐位接口，无新增配置表。',
-    fallback: '单卡仅返回 1 条推荐文案时静止展示不轮播；标题超出一行尾部省略号（...）截断，保证双卡始终等高。',
-    rule: '每张卡内支持多条推荐文案每 5 秒错峰切换，与上方 3.8 秒活动/公告条错开周期，避免视觉同频跳动；背景严格使用 Sheet4 交付的暖杏/冰蓝陶瓷环境光矢量切图。'
+    front: '双列等高陶瓷环境光卡片：左「商学院」暖杏环境光背景切图 + 橙标副题，右「活动中心」冰蓝环境光背景切图 + 蓝标副题；当活动中心有新上架活动时，在「活动中心」标题右侧展示品牌橙玫红渐变「上新」微标。',
+    back: '纯前端改版（无后台改动）；复用现有商学院推荐课与活动中心列表接口（前端比对最新活动上架时间 latest_activity_at 与本地已读时间戳），无新增配置表。',
+    fallback: '单卡仅返回 1 条推荐文案时静止展示不轮播；无新活动或用户已点击进入活动中心后自动隐藏「上新」微标；标题超出一行尾部省略号截断，保证双卡等高。',
+    rule: '① 错峰轮播：每张卡内支持多条推荐文案每 5 秒错峰切换，与上方 3.8 秒活动/公告条错开周期；② 活动中心上新规则：存在近 72 小时内新上架活动且晚于本地 last_visit_activity_at 时展示「上新」微标，用户点击进入活动中心后更新本地时间戳并立即消除标签；③ 背景严格使用 Sheet4 交付的暖杏/冰蓝陶瓷环境光矢量切图。'
   },
   {
     mod: '「常用」3态自适应工作台',
