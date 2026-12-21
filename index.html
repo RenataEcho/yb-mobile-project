@@ -3040,6 +3040,243 @@
   border-radius: 6px;
 }
 
+/* ==================== V1.7 · 导师首页优化（导师团 + 社群 Tag 双层联动）全离线样式 ==================== */
+.v17-phone-body {
+  background: #F4F6F9;
+  min-height: 100%;
+  padding-bottom: 66px;
+  color: #1E293B;
+  position: relative;
+}
+.v17-top-hd {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  padding: 8px 14px 10px;
+  border-bottom: 1px solid #EEF2F6;
+}
+.v17-mentor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v17-mentor-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.v17-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF9A76, #FF5A1F);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid #FFF4ED;
+}
+/* 一级：导师团显性切换栏 */
+.v17-team-bar {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.v17-team-bar::-webkit-scrollbar { display: none; }
+.v17-team-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.18s;
+}
+.v17-team-tab.active {
+  background: #FF5A1F;
+  border-color: #FF5A1F;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(255,90,31,0.4);
+}
+.v17-team-cnt {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: rgba(15,23,42,0.07);
+  color: #64748B;
+}
+.v17-team-tab.active .v17-team-cnt {
+  background: rgba(255,255,255,0.22);
+  color: #FFFFFF;
+}
+/* 二级：社群 Tag 横滑切换条 */
+.v17-group-bar {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.v17-group-bar::-webkit-scrollbar { display: none; }
+.v17-group-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #EAEEF4;
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.16s;
+}
+.v17-group-tag.active {
+  background: #FFF4ED;
+  border-color: #FFD6C2;
+  color: #FF5A1F;
+  font-weight: 700;
+}
+.v17-group-tag-num {
+  font-size: 10px;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+.v17-main {
+  padding: 10px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v17-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 13px 14px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.035);
+}
+.v17-hero-kpi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v17-recruit-btn {
+  width: 58px; height: 58px;
+  border-radius: 13px;
+  border: none;
+  background: linear-gradient(135deg, #FF7333, #FF5A1F);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -4px rgba(255,90,31,0.35);
+}
+.v17-search-inp {
+  width: 100%;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #EEF2F6;
+  background: #F8FAFC;
+  padding: 0 10px 0 30px;
+  font-size: 12px;
+  color: #1E293B;
+  outline: none;
+}
+.v17-search-inp:focus {
+  border-color: #FF5A1F;
+  background: #FFFFFF;
+}
+.v17-status-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.v17-status-row::-webkit-scrollbar { display: none; }
+.v17-st-chip {
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #EAEEF4;
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.v17-st-chip.active {
+  background: #FFF4ED;
+  border-color: #FFD6C2;
+  color: #FF5A1F;
+  font-weight: 700;
+}
+.v17-talent-item {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  cursor: pointer;
+}
+.v17-talent-av {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.v17-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 12;
+  background: rgba(255,255,255,0.96);
+  border-top: 1px solid #EEF2F6;
+  height: 52px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  text-align: center;
+  font-size: 10.5px;
+  color: #64748B;
+}
+
 </style>
 </head>
 <body class="hide-annotations">
@@ -4605,6 +4842,158 @@
       </div>
     </main>
 
+    <!-- ==================== V1.7 · 导师首页优化（导师团 + 社群 Tag 双层联动）工作区 ==================== -->
+    <main class="workspace mode-split" id="v17Workspace" style="display:none;">
+      <div class="split-layout">
+        <!-- 左侧：纯前端改版说明与交互模拟台 -->
+        <section class="admin-pane">
+          <div class="admin-nav-card">
+            <div class="admin-mod-tabs">
+              <button class="admin-mod-btn active" type="button">
+                导师首页优化 · 纯前端改版说明 <span class="iter-tag">仅前端 · 无后台改动</span>
+              </button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="st-pill" style="background:#ECFDF5;color:#059669;font-weight:700;">复用现有导师团与社群接口 · 0 后台开发</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="v17AdminKpis"></div>
+
+          <!-- 交互与边界态模拟器 -->
+          <div class="admin-card" style="padding:14px 16px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">方案对比与边界态模拟器（实时控制右侧真机）</div>
+              <span style="font-size:11.5px;color:var(--text-3);">直观对比旧版隐藏切换 vs V1.7 双层直出</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:92px;color:var(--text-2);font-weight:700;flex-shrink:0;">方案对比</span>
+                <button class="btn btn-primary" id="v17BtnNew" onclick="v17SetCompareMode('new')">V1.7 改版后（团+社群双层切换）</button>
+                <button class="btn btn-default" id="v17BtnOld" onclick="v17SetCompareMode('legacy')">线上旧版（隐藏小字 + ⇆）</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:92px;color:var(--text-2);font-weight:700;flex-shrink:0;">数据边界态</span>
+                <button class="btn btn-default" onclick="v17SetScenario('multi')">多团多群（2团 · 5群）</button>
+                <button class="btn btn-default" onclick="v17SetScenario('singleTeam')">单团多群（1团 · 3群）</button>
+                <button class="btn btn-default" onclick="v17SetScenario('singleBoth')">单团单群（1团 · 1群）</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 当前导师团与社群数据核对表 -->
+          <div class="admin-card">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">当前导师团与下属社群数据映射（点击行可直达预览）</div>
+              <button class="btn btn-default" style="font-size:11.5px;padding:4px 10px;" onclick="setGlobalMode('excel', document.querySelectorAll('.view-tab-btn')[2])">查看完整 A–F 规则表 ›</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-tbl">
+                <thead>
+                  <tr>
+                    <th>所属导师团</th>
+                    <th>社群名称</th>
+                    <th style="width:92px;">承接用户</th>
+                    <th style="width:118px;">近30天产出</th>
+                    <th style="width:86px;">出单中</th>
+                  </tr>
+                </thead>
+                <tbody id="v17SummaryTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右侧：C 端真机预览（导师首页）+ 痛点解决卡 -->
+        <section class="mobile-pane">
+          <div class="mobile-sim-bar">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-2);">视图对比：</span>
+              <button class="sim-pill active" id="v17SimNew" onclick="v17SetCompareMode('new')">V1.7 改版后</button>
+              <button class="sim-pill" id="v17SimOld" onclick="v17SetCompareMode('legacy')">线上旧版</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-2);">边界态：</span>
+              <button class="sim-pill active" id="v17SimMulti" onclick="v17SetScenario('multi')">2团·5群</button>
+              <button class="sim-pill" id="v17SimST" onclick="v17SetScenario('singleTeam')">1团·3群</button>
+              <button class="sim-pill" id="v17SimSB" onclick="v17SetScenario('singleBoth')">1团·1群</button>
+            </div>
+          </div>
+
+          <div class="phone-frame" id="v17PhoneFrame">
+            <div class="m-status-bar" style="background:#FFFFFF;color:#0F172A;">
+              <span>9:41</span>
+              <span style="font-size:10px;font-weight:600;opacity:0.75;">导师首页 · V1.7</span>
+              <span>5G 92%</span>
+            </div>
+            <div class="m-viewport">
+              <div class="m-page active" id="v17PageHome">
+                <div class="m-scroll" id="v17MobileScroll">
+                  <div id="v17MobileRoot"></div>
+                </div>
+              </div>
+              <!-- 招募二维码弹窗 -->
+              <div class="v16-qr-mask" id="v17RecruitMask" onclick="if(event.target===this)v17CloseRecruitModal()">
+                <div class="v16-qr-card" onclick="event.stopPropagation()" id="v17RecruitCard"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 解决痛点与改版收益 -->
+          <div class="v14-pain-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:13px;font-weight:800;color:var(--text-1);">V1.7 导师首页优化 · 解决痛点与收益</div>
+              <span style="font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:99px;">切换效率 +200%</span>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">痛点 1 · 导师团与社群藏得太深</strong><br>旧版在昵称下截断显示一句灰字，仅靠一个不起眼的 `⇆` 图标切换，导师不知道自己在哪几个团/群。</div>
+              <div><strong style="color:#059669;">解法 · 团与社群双层直出</strong><br>一级横向展示导师所在的「导师团」，选中后下方二级直接展开该团对应的「社群 Tag」横滑条。</div>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">痛点 2 · 跨社群看数据操作繁琐</strong><br>对比不同社群的承接人数、产出金额和出单达人需要反复点弹窗切换，效率低。</div>
+              <div><strong style="color:#059669;">解法 · 点选 Tag 全页实时联动</strong><br>点击任意社群 Tag，下方承接人数、30天产出、状态计数、达人列表与招募码 100% 同步刷新。</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 标准 4-Sheet 需求文档（100% 对齐全站 Excel A–F 规范） -->
+      <section class="excel-pane">
+        <div class="excel-card">
+          <div class="excel-toolbar" style="flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="v17SheetBtn1" onclick="v17SwitchDocSheet(1)">Sheet1 · 需求规则表 (A–F)</button>
+              <button class="btn btn-default" id="v17SheetBtn2" onclick="v17SwitchDocSheet(2)">Sheet2 · 接口复用与前端状态</button>
+              <button class="btn btn-default" id="v17SheetBtn3" onclick="v17SwitchDocSheet(3)">Sheet3 · 前端交互与数据流图</button>
+              <button class="btn btn-default" id="v17SheetBtn4" onclick="v17SwitchDocSheet(4)">Sheet4 · 视觉标注与切图交付</button>
+            </div>
+            <button class="btn btn-primary" onclick="exportV17Excel()">⬇ 导出 V1.7 规则表（UTF-8 BOM .xls）</button>
+          </div>
+          <div id="v17DocSheet1" class="excel-wrap">
+            <table class="excel-grid">
+              <thead>
+                <tr class="col-letters"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+                <tr class="col-headers">
+                  <th style="text-align:center;">#</th>
+                  <th style="width:12%;">所属模块</th>
+                  <th style="width:8%;">迭代类型</th>
+                  <th style="width:20%;">前端功能与展示字段</th>
+                  <th style="width:20%;">对应后台位置与接口字段</th>
+                  <th style="width:15%;">老数据兜底</th>
+                  <th style="width:25%;">具体需求规则与验收口径</th>
+                </tr>
+              </thead>
+              <tbody id="v17ExcelTbody"></tbody>
+            </table>
+          </div>
+          <div id="v17DocSheet2" style="display:none;padding:16px 18px;"></div>
+          <div id="v17DocSheet3" style="display:none;padding:16px 18px;"></div>
+          <div id="v17DocSheet4" style="display:none;padding:16px 18px;overflow-x:auto;"></div>
+        </div>
+      </section>
+    </main>
+
+
 
 
 
@@ -5407,6 +5796,16 @@ const VERSIONS_REGISTRY = [
     statusType: 'live',
     subtitle: '双端联动（仅 V3 专属）· 推荐人下方新增交流社群入口 · 点击看群名与二维码 · 后台仅对 V3 配置',
     type: 'v16'
+  },
+  {
+    id: 'v1.7',
+    label: 'V1.7',
+    title: '导师首页优化',
+    date: '2026-12',
+    status: '待开发',
+    statusType: 'live',
+    subtitle: '纯前端改版 · 顶部显性展示导师团 · 二级社群 Tag 横滑切换 · 下方承接用户/产出/列表实时同步',
+    type: 'v17'
   }
 ];
 
@@ -5430,7 +5829,8 @@ const REQUIREMENTS_CATALOG_SEED = [
   { id: 'REQ-06', ver: 'v1.3', verLabel: 'V1.3', mod: '身份权益体系优化', scope: '双端联动(1张表)', status: '待开发', date: '2026-12-08', summary: '三档官方琉璃皮肤 + 菱形晶钻成长轨 + 滴滴V6风全屏晋升礼与双质感荣誉名片 + PC后台「身份专属权益配置(opc_identity_perk)」同源联动主页与晋升礼 + 搜项目查比例 + 完整10项全等级对比 + 私行收益测算 + X级真实态 + 24款真实Logo收拢2行与推广闭环', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-07', ver: 'v1.4', verLabel: 'V1.4', mod: '首页改版（效率与视觉升级）', scope: '仅前端', status: '规划中', date: '2026-12-09', summary: '纯前端改版（线上通顶BN已实现，本次复用现有接口、0后台改动）：独立活动/公告1:1交替混排轮播(3.8s垂直滚动/0条隐藏/1条静止/按住暂停) + 商学院/活动中心环境光双卡5s错峰轮播 + 「常用」3态自适应工作台 + 探头双榜搜索实时过滤 + 找项目2列赛道收拢展开 + 右豹动态与OPC机构精简列表', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（达人社群浮层）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长的社群与项目多行文字墙，信息卡右侧新增「达人社群」品牌浅橙按钮；点击拉起底部浮层分卡展示社群列表及各社群项目标签流，支持单社群超10项收拢展开。', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '待开发', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' }
+  { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '待开发', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-10', ver: 'v1.7', verLabel: 'V1.7', mod: '导师首页优化（团与社群切换）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有导师团与社群接口，0后台改动）：移除顶部隐藏小字与⇆图标，显性展示导师所属「导师团」切换栏，选中后二级展示该团对应的「社群」Tag 横滑切换条，切换团或社群时下方承接人数、产出大卡、状态计数、达人列表与招募码实时同步切换。', targetMode: 'split', targetMpage: 'tools' }
 ];
 
 let REQUIREMENTS_CATALOG = JSON.parse(JSON.stringify(REQUIREMENTS_CATALOG_SEED));
@@ -5517,7 +5917,7 @@ function resetCatalogStatuses() {
 }
 
 let activeSideSection = 'version'; // 'version' | 'catalog' | 'spec'
-let activeVersionId = 'v1.6';
+let activeVersionId = 'v1.7';
 let catalogStatusFilter = '待开发';
 
 function toggleVersionSidebar() {
@@ -5562,6 +5962,7 @@ function openSidePanel(panel) {
   const v14 = document.getElementById('v14Workspace');
   const v15 = document.getElementById('v15Workspace');
   const v16 = document.getElementById('v16Workspace');
+  const v17 = document.getElementById('v17Workspace');
   const ph = document.getElementById('verPlaceholder');
   const cat = document.getElementById('reqCatalogView');
   const spec = document.getElementById('designSpecView');
@@ -5574,6 +5975,7 @@ function openSidePanel(panel) {
   if (v14) v14.style.display = 'none';
   if (v15) v15.style.display = 'none';
   if (v16) v16.style.display = 'none';
+  if (v17) v17.style.display = 'none';
   ph.style.display = 'none';
   cat.style.display = panel === 'catalog' ? 'block' : 'none';
   spec.style.display = panel === 'spec' ? 'block' : 'none';
@@ -5733,6 +6135,7 @@ function selectVersion(verId) {
   const v14 = document.getElementById('v14Workspace');
   const v15 = document.getElementById('v15Workspace');
   const v16 = document.getElementById('v16Workspace');
+  const v17 = document.getElementById('v17Workspace');
   const ph = document.getElementById('verPlaceholder');
   const cat = document.getElementById('reqCatalogView');
   const spec = document.getElementById('designSpecView');
@@ -5743,6 +6146,7 @@ function selectVersion(verId) {
   if (v14) v14.style.display = 'none';
   if (v15) v15.style.display = 'none';
   if (v16) v16.style.display = 'none';
+  if (v17) v17.style.display = 'none';
 
   if (v.type === 'placeholder') {
     ws.style.display = 'none';
@@ -5830,6 +6234,22 @@ function selectVersion(verId) {
     switcher.style.opacity = '1';
     switcher.style.pointerEvents = 'auto';
     renderV16All();
+  } else if (v.type === 'v17') {
+    ph.style.display = 'none';
+    ws.style.display = 'none';
+    if (v11) v11.style.display = 'none';
+    if (v12) v12.style.display = 'none';
+    if (v13) v13.style.display = 'none';
+    if (v14) v14.style.display = 'none';
+    if (v15) v15.style.display = 'none';
+    if (v16) v16.style.display = 'none';
+    if (v17) {
+      v17.style.display = 'block';
+      v17.className = 'workspace mode-' + ui.globalMode;
+    }
+    switcher.style.opacity = '1';
+    switcher.style.pointerEvents = 'auto';
+    renderV17All();
   } else {
     ph.style.display = 'none';
     if (v11) v11.style.display = 'none';
@@ -8256,6 +8676,7 @@ function setGlobalMode(mode, btn) {
   const v14 = document.getElementById('v14Workspace');
   const v15 = document.getElementById('v15Workspace');
   const v16 = document.getElementById('v16Workspace');
+  const v17 = document.getElementById('v17Workspace');
   ws.className = 'workspace mode-' + mode;
   if (v11) v11.className = 'workspace mode-' + mode;
   if (v12) v12.className = 'workspace mode-' + mode;
@@ -8263,7 +8684,8 @@ function setGlobalMode(mode, btn) {
   if (v14) v14.className = 'workspace mode-' + mode;
   if (v15) v15.className = 'workspace mode-' + mode;
   if (v16) v16.className = 'workspace mode-' + mode;
-  if (mode === 'excel') { renderExcelTable(); renderV11Excel(); renderV12Excel(); renderV13Excel(); renderV14Excel(); renderV15Excel(); renderV16Excel(); }
+  if (v17) v17.className = 'workspace mode-' + mode;
+  if (mode === 'excel') { renderExcelTable(); renderV11Excel(); renderV12Excel(); renderV13Excel(); renderV14Excel(); renderV15Excel(); renderV16Excel(); renderV17Excel(); }
 }
 
 function toggleAnnotations(checked) {
@@ -12966,7 +13388,542 @@ function renderV16All() {
   renderV16Excel();
 }
 
-selectVersion('v1.6');
+// ==================== V1.7 · 导师首页优化（导师团 + 社群 Tag 双层联动） ====================
+const V17_TEAMS_MASTER = [
+  {
+    id: 't_yuling',
+    name: '御灵AI导师团',
+    groups: [
+      {
+        id: 'g_fanqie',
+        name: '番茄小说核心群',
+        users: 1860,
+        output30: 492380.45,
+        ordering: 512,
+        rising: 318,
+        fresh: 14,
+        talents: [
+          { name: '稳重的电话', status: '出单中', active: '6天前', days: 69, fsId: 'f827827g', fsName: '不鸣-喜洋洋', out30: 40561.10, av: '稳', bg: '#FEF3C7', fg: '#B45309', tag: 'rising' },
+          { name: '持律', status: '出单中', active: '2026.12.11 23:38', days: 67, fsId: '7aa867f9', fsName: '不鸣-持律', out30: 35040.00, av: '持', bg: '#E2E8F0', fg: '#1E293B', tag: 'ordering' }
+        ]
+      },
+      {
+        id: 'g_manju',
+        name: '漫剧拉新项目组',
+        users: 1320,
+        output30: 348920.80,
+        ordering: 368,
+        rising: 224,
+        fresh: 9,
+        talents: [
+          { name: '聪慧的含羞草', status: '出单中', active: '2026.12.14 12:47', days: 67, fsId: 'eege7496', fsName: '不鸣-Shusan', out30: 31716.30, av: '聪', bg: '#FCE7F3', fg: '#BE185D', tag: 'rising' },
+          { name: '玄影', status: '出单中', active: '今天 10:20', days: 40, fsId: 'cdad3895', fsName: '无心', out30: 17216.20, av: '玄', bg: '#DCFCE7', fg: '#166534', tag: 'ordering' }
+        ]
+      },
+      {
+        id: 'g_pan',
+        name: '网盘实战陪跑群',
+        users: 830,
+        output30: 171548.44,
+        ordering: 181,
+        rising: 118,
+        fresh: 6,
+        talents: [
+          { name: '夕颜', status: '出单中', active: '5天前', days: 162, fsId: '586d2129', fsName: '不鸣-小鱼', out30: 22501.60, av: '夕', bg: '#E0F2FE', fg: '#0369A1', tag: 'ordering' },
+          { name: '阿川网盘', status: '新进', active: '今天 09:15', days: 5, fsId: '91ab4410', fsName: '不鸣-阿川', out30: 3820.50, av: '川', bg: '#FFF4ED', fg: '#EA580C', tag: 'fresh' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 't_diyiguan',
+    name: '第一馆实战团',
+    groups: [
+      {
+        id: 'g_duanju',
+        name: '红果短剧爆单群',
+        users: 640,
+        output30: 186420.50,
+        ordering: 205,
+        rising: 112,
+        fresh: 11,
+        talents: [
+          { name: '青禾短剧', status: '出单中', active: '2小时前', days: 88, fsId: '31cd8892', fsName: '第一馆-青禾', out30: 28940.00, av: '青', bg: '#ECFDF5', fg: '#047857', tag: 'rising' },
+          { name: '林深剪辑', status: '出单中', active: '昨天 21:05', days: 52, fsId: '44ef0912', fsName: '第一馆-林深', out30: 19450.20, av: '林', bg: '#EFF6FF', fg: '#1D4ED8', tag: 'ordering' }
+        ]
+      },
+      {
+        id: 'g_overseas',
+        name: '海外短剧起号营',
+        users: 295,
+        output30: 84210.30,
+        ordering: 94,
+        rising: 46,
+        fresh: 7,
+        talents: [
+          { name: '出海小风', status: '出单中', active: '今天 14:10', days: 31, fsId: '88fa7231', fsName: '第一馆-小风', out30: 15680.80, av: '风', bg: '#FAF5FF', fg: '#7E22CE', tag: 'rising' },
+          { name: '米粒出海', status: '新进', active: '今天 11:40', days: 3, fsId: '62de1049', fsName: '第一馆-米粒', out30: 2150.00, av: '米', bg: '#FFF1F2', fg: '#BE123C', tag: 'fresh' }
+        ]
+      }
+    ]
+  }
+];
+
+const V17_PERIOD_MULT = { '今日': 0.04, '昨日': 0.055, '近7天': 0.28, '近30天': 1, '自定义': 1 };
+
+const V17_STATE = {
+  compareMode: 'new', // 'new' | 'legacy'
+  scenario: 'multi',  // 'multi' | 'singleTeam' | 'singleBoth'
+  activeTeamId: 't_yuling',
+  activeGroupId: 'all', // 'all' or group.id
+  period: '近30天',
+  statusFilter: 'all', // 'all' | 'ordering' | 'rising' | 'fresh'
+  searchQuery: '',
+  docSheet: 1
+};
+
+function v17GetTeams() {
+  if (V17_STATE.scenario === 'singleTeam') return [V17_TEAMS_MASTER[0]];
+  if (V17_STATE.scenario === 'singleBoth') {
+    return [{ id: V17_TEAMS_MASTER[0].id, name: V17_TEAMS_MASTER[0].name, groups: [V17_TEAMS_MASTER[0].groups[0]] }];
+  }
+  return V17_TEAMS_MASTER;
+}
+
+function v17GetActiveTeam() {
+  const teams = v17GetTeams();
+  return teams.find(t => t.id === V17_STATE.activeTeamId) || teams[0];
+}
+
+function v17ComputeScopeData() {
+  const team = v17GetActiveTeam();
+  const mult = V17_PERIOD_MULT[V17_STATE.period] || 1;
+  const targetGroups = V17_STATE.activeGroupId === 'all'
+    ? team.groups
+    : team.groups.filter(g => g.id === V17_STATE.activeGroupId);
+  const activeGroups = targetGroups.length ? targetGroups : team.groups;
+  const users = activeGroups.reduce((s, g) => s + g.users, 0);
+  const output = activeGroups.reduce((s, g) => s + g.output30, 0) * mult;
+  const ordering = activeGroups.reduce((s, g) => s + g.ordering, 0);
+  const rising = activeGroups.reduce((s, g) => s + g.rising, 0);
+  const fresh = activeGroups.reduce((s, g) => s + g.fresh, 0);
+  const talents = activeGroups.flatMap(g => g.talents.map(t => Object.assign({}, t, { groupName: g.name, out: t.out30 * mult })))
+    .sort((a, b) => b.out - a.out);
+  const scopeLabel = V17_STATE.activeGroupId === 'all'
+    ? `${team.name} · 全部 ${team.groups.length} 个社群`
+    : `${team.name} · ${activeGroups[0].name}`;
+  return { team, activeGroups, users, output, ordering, rising, fresh, talents, scopeLabel };
+}
+
+function v17SetCompareMode(mode) {
+  V17_STATE.compareMode = mode;
+  document.getElementById('v17BtnNew')?.classList.toggle('btn-primary', mode === 'new');
+  document.getElementById('v17BtnNew')?.classList.toggle('btn-default', mode !== 'new');
+  document.getElementById('v17BtnOld')?.classList.toggle('btn-primary', mode === 'legacy');
+  document.getElementById('v17BtnOld')?.classList.toggle('btn-default', mode !== 'legacy');
+  document.getElementById('v17SimNew')?.classList.toggle('active', mode === 'new');
+  document.getElementById('v17SimOld')?.classList.toggle('active', mode === 'legacy');
+  v17RenderAdmin();
+  v17RenderMobile();
+}
+
+function v17SetScenario(sc) {
+  V17_STATE.scenario = sc;
+  const teams = v17GetTeams();
+  V17_STATE.activeTeamId = teams[0].id;
+  V17_STATE.activeGroupId = teams[0].groups.length > 1 ? 'all' : teams[0].groups[0].id;
+  document.getElementById('v17SimMulti')?.classList.toggle('active', sc === 'multi');
+  document.getElementById('v17SimST')?.classList.toggle('active', sc === 'singleTeam');
+  document.getElementById('v17SimSB')?.classList.toggle('active', sc === 'singleBoth');
+  v17RenderAdmin();
+  v17RenderMobile();
+}
+
+function v17SelectTeam(teamId) {
+  V17_STATE.activeTeamId = teamId;
+  const team = v17GetActiveTeam();
+  V17_STATE.activeGroupId = team.groups.length > 1 ? 'all' : team.groups[0].id;
+  V17_STATE.statusFilter = 'all';
+  v17RenderAdmin();
+  v17RenderMobile();
+}
+
+function v17SelectGroup(groupId) {
+  V17_STATE.activeGroupId = groupId;
+  V17_STATE.statusFilter = 'all';
+  v17RenderAdmin();
+  v17RenderMobile();
+}
+
+function v17OpenRecruitModal() {
+  const { scopeLabel } = v17ComputeScopeData();
+  const card = document.getElementById('v17RecruitCard');
+  if (!card) return;
+  card.innerHTML = `
+    <div class="v16-qr-hd">
+      <button style="position:absolute;top:10px;right:10px;border:none;background:rgba(255,255,255,0.85);width:26px;height:26px;border-radius:50%;cursor:pointer;color:#64748B;font-size:15px;" onclick="v17CloseRecruitModal()">×</button>
+      <div style="font-size:15px;font-weight:800;color:#0F172A;padding:0 16px;">社群专属招募码</div>
+      <div style="font-size:11.5px;color:#FF5A1F;font-weight:700;margin-top:4px;">${v14Esc(scopeLabel)}</div>
+    </div>
+    <div style="padding:0 18px 18px;">
+      <div class="v16-qr-box"><img src="${V16_DEFAULT_QR}" alt="招募二维码"></div>
+      <div style="font-size:11.5px;color:#64748B;line-height:1.5;margin-bottom:12px;">分享此专属招募码邀请达人入群<br>扫码后自动归属至当前选中的导师团与社群</div>
+      <button style="width:100%;height:38px;border:none;border-radius:99px;background:linear-gradient(90deg,#FF6A2B,#FF5A1F);color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer;" onclick="showToast('已保存当前社群招募码');v17CloseRecruitModal();">保存招募海报</button>
+    </div>
+  `;
+  document.getElementById('v17RecruitMask')?.classList.add('open');
+}
+
+function v17CloseRecruitModal() {
+  document.getElementById('v17RecruitMask')?.classList.remove('open');
+}
+
+function v17RenderAdmin() {
+  const teams = v17GetTeams();
+  const totalGroups = teams.reduce((s, t) => s + t.groups.length, 0);
+  const { users, output, scopeLabel } = v17ComputeScopeData();
+  const kpiEl = document.getElementById('v17AdminKpis');
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-lbl">需求改动范围</div><div class="kpi-val" style="color:var(--brand);font-size:17px;">仅前端</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">当前导师所属团/群</div><div class="kpi-val" style="font-size:16px;">${teams.length} 团 · ${totalGroups} 群</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">当前视角承接用户</div><div class="kpi-val" style="font-size:17px;">${users.toLocaleString()} <span style="font-size:11.5px;color:var(--text-3);font-weight:500;">位</span></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">当前视角产出 (${V17_STATE.period})</div><div class="kpi-val" style="color:#FF5A1F;font-size:16px;">¥${output.toFixed(2)}</div></div>
+    `;
+  }
+  const tbody = document.getElementById('v17SummaryTbody');
+  if (tbody) {
+    const rows = teams.flatMap(t => t.groups.map(g => ({ t, g })));
+    tbody.innerHTML = rows.map(({ t, g }) => {
+      const isHit = V17_STATE.activeTeamId === t.id && (V17_STATE.activeGroupId === g.id || V17_STATE.activeGroupId === 'all');
+      return `
+        <tr style="cursor:pointer;${isHit ? 'background:#FFF9F5;' : ''}" onclick="v17SelectTeam('${t.id}');v17SelectGroup('${g.id}');">
+          <td style="font-weight:700;color:var(--text-1);">${v14Esc(t.name)}</td>
+          <td><span class="st-pill" style="${V17_STATE.activeGroupId === g.id ? 'background:#FFF4ED;color:#FF5A1F;border:1px solid #FFD6C2;' : 'background:#F8FAFC;color:#475569;'}">${v14Esc(g.name)}</span></td>
+          <td style="font-variant-numeric:tabular-nums;font-weight:700;">${g.users} 位</td>
+          <td style="font-variant-numeric:tabular-nums;color:#FF5A1F;font-weight:700;">¥${g.output30.toFixed(2)}</td>
+          <td style="font-variant-numeric:tabular-nums;color:#059669;font-weight:600;">${g.ordering} 人</td>
+        </tr>
+      `;
+    }).join('');
+  }
+}
+
+function v17OnSearch(val) {
+  V17_STATE.searchQuery = val;
+  v17RenderMobile();
+  const inp = document.getElementById('v17SearchInput');
+  if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); }
+}
+
+function v17RenderMobile() {
+  const root = document.getElementById('v17MobileRoot');
+  if (!root) return;
+  const teams = v17GetTeams();
+  const totalGroups = teams.reduce((s, t) => s + t.groups.length, 0);
+  const { team, users, output, ordering, rising, fresh, talents, scopeLabel } = v17ComputeScopeData();
+  const isLegacy = V17_STATE.compareMode === 'legacy';
+
+  const q = V17_STATE.searchQuery.trim().toLowerCase();
+  const visibleTalents = talents.filter(t => {
+    if (V17_STATE.statusFilter === 'ordering' && t.status !== '出单中') return false;
+    if (V17_STATE.statusFilter === 'rising' && t.tag !== 'rising') return false;
+    if (V17_STATE.statusFilter === 'fresh' && t.tag !== 'fresh') return false;
+    if (q && !(t.name + t.fsId + t.fsName).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  root.innerHTML = `
+    <div class="v17-phone-body">
+      <!-- 顶部导师信息 + 双层显性切换（导师团 -> 社群 Tag） -->
+      <div class="v17-top-hd">
+        <div class="v17-mentor-row">
+          <div class="v17-mentor-left">
+            <div class="v17-avatar">老</div>
+            <div style="min-width:0;">
+              <div style="font-size:15.5px;font-weight:800;color:#0F172A;line-height:1.2;">老鬼</div>
+              ${isLegacy ? `
+                <div style="font-size:11px;color:#94A3B8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px;">我是导师团-御灵AI的番茄小说...</div>
+              ` : `
+                <div style="font-size:10.5px;color:#64748B;margin-top:2px;">已加入 <strong style="color:#FF5A1F;">${teams.length}</strong> 个导师团 · <strong>${totalGroups}</strong> 个社群</div>
+              `}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            ${isLegacy ? `<button style="border:1px dashed #FDA4AF;background:#FFF1F2;color:#E11D48;border-radius:8px;padding:3px 7px;font-size:12px;cursor:pointer;" onclick="showToast('旧版痛点：仅靠隐藏小图标弹窗切换')">⇆</button>` : ''}
+            <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
+          </div>
+        </div>
+
+        ${!isLegacy ? `
+          <!-- 一级：导师团切换栏 -->
+          <div class="v17-team-bar">
+            ${teams.map(t => `
+              <button class="v17-team-tab ${t.id === team.id ? 'active' : ''}" onclick="v17SelectTeam('${t.id}')">
+                <span>${v14Esc(t.name)}</span>
+                <span class="v17-team-cnt">${t.groups.length}群</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- 二级：对应导师团下的社群 Tag 横滑切换条 -->
+          <div class="v17-group-bar">
+            ${team.groups.length > 1 ? `
+              <button class="v17-group-tag ${V17_STATE.activeGroupId === 'all' ? 'active' : ''}" onclick="v17SelectGroup('all')">
+                <span>全部社群</span>
+                <span class="v17-group-tag-num">${team.groups.reduce((s, g) => s + g.users, 0)}</span>
+              </button>
+            ` : ''}
+            ${team.groups.map(g => `
+              <button class="v17-group-tag ${V17_STATE.activeGroupId === g.id ? 'active' : ''}" onclick="v17SelectGroup('${g.id}')">
+                <span>${v14Esc(g.name)}</span>
+                <span class="v17-group-tag-num">${g.users}</span>
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- 主体数据区（随导师团 + 社群 Tag 实时同步切换） -->
+      <div class="v17-main">
+        <div style="display:flex;align-items:baseline;gap:8px;padding:0 2px;">
+          <span style="font-size:15.5px;font-weight:800;color:#0F172A;">服务承接用户</span>
+          <span style="font-size:12.5px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums;">${users.toLocaleString()} 位</span>
+        </div>
+
+        <!-- 核心产出大卡 + 招募按钮 -->
+        <div class="v17-card v17-hero-kpi">
+          <div style="min-width:0;">
+            <div style="font-size:11.5px;color:#64748B;font-weight:600;">承接用户产出 · ${V17_STATE.period}</div>
+            <div style="font-size:23px;font-weight:800;color:#0F172A;margin:4px 0;font-variant-numeric:tabular-nums;letter-spacing:-0.5px;">¥${output.toFixed(2)}</div>
+            <div style="font-size:10.5px;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${users.toLocaleString()} 位用户合计，${v14Esc(scopeLabel)}</div>
+          </div>
+          <button class="v17-recruit-btn" onclick="v17OpenRecruitModal()">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><path d="M12 12h2v2h-2zM15 15h2v2h-2zM12 16h2"/></svg>
+            <span>招募</span>
+          </button>
+        </div>
+
+        <!-- 时间 + 搜索 + 状态筛选卡 -->
+        <div class="v17-card" style="padding:11px 12px;">
+          <div class="v15-time-tabs" style="margin-bottom:8px;">
+            ${['今日', '昨日', '近7天', '近30天', '自定义'].map(t => `
+              <button class="v15-time-btn ${V17_STATE.period === t ? 'active' : ''}" onclick="V17_STATE.period='${t}';v17RenderAdmin();v17RenderMobile();">${t}</button>
+            `).join('')}
+          </div>
+          <div style="position:relative;">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#94A3B8" stroke-width="2" style="position:absolute;left:10px;top:10px;"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+            <input class="v17-search-inp" id="v17SearchInput" value="${v14Esc(V17_STATE.searchQuery)}" placeholder="搜索达人昵称 / 飞书ID" oninput="v17OnSearch(this.value)">
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+            <div style="font-size:12.5px;color:#334155;">共 <strong style="font-size:15px;color:#0F172A;font-variant-numeric:tabular-nums;">${users.toLocaleString()}</strong> 位服务承接用户</div>
+            <span style="font-size:11px;color:#475569;background:#F1F5F9;padding:3px 9px;border-radius:8px;font-weight:600;">达人产出高→低 ▾</span>
+          </div>
+          <div class="v17-status-row">
+            <button class="v17-st-chip ${V17_STATE.statusFilter === 'all' ? 'active' : ''}" onclick="V17_STATE.statusFilter='all';v17RenderMobile();">全部 ${users}</button>
+            <button class="v17-st-chip ${V17_STATE.statusFilter === 'ordering' ? 'active' : ''}" onclick="V17_STATE.statusFilter='ordering';v17RenderMobile();">出单中 ${ordering}</button>
+            <button class="v17-st-chip ${V17_STATE.statusFilter === 'rising' ? 'active' : ''}" onclick="V17_STATE.statusFilter='rising';v17RenderMobile();">上升中 ${rising}</button>
+            <button class="v17-st-chip ${V17_STATE.statusFilter === 'fresh' ? 'active' : ''}" onclick="V17_STATE.statusFilter='fresh';v17RenderMobile();">新进 ${fresh}</button>
+          </div>
+        </div>
+
+        <!-- 达人列表 -->
+        ${visibleTalents.map(t => `
+          <div class="v17-talent-item" onclick="showToast('进入达人「${v14Esc(t.name)}」详情（所属：${v14Esc(t.groupName)}）')">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <span class="v17-talent-av" style="background:${t.bg};color:${t.fg};">${t.av}</span>
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:13.5px;font-weight:800;color:#0F172A;">${v14Esc(t.name)}</span>
+                  <span class="v15-status-pill" style="${t.status === '新进' ? 'background:#FFF4ED;color:#FF5A1F;' : ''}">${t.status}</span>
+                </div>
+                <div style="font-size:10.5px;color:#64748B;margin-top:2px;">活跃 ${t.active} · 绑定 ${t.days} 天</div>
+                <div style="font-size:10px;color:#94A3B8;margin-top:1px;">飞书ID: ${t.fsId} · ${v14Esc(t.fsName)}</div>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:10px;color:#94A3B8;">${V17_STATE.period}产出</div>
+              <div style="font-size:14px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;margin-top:2px;">¥${t.out.toFixed(2)}</div>
+            </div>
+          </div>
+        `).join('') || '<div class="v17-card" style="text-align:center;color:#94A3B8;font-size:12px;padding:24px;">当前筛选条件下暂无达人</div>'}
+      </div>
+
+      <!-- 底部 3-Tab -->
+      <div class="v17-dock">
+        <span style="color:#FF5A1F;font-weight:800;">达人</span>
+        <span>收益</span>
+        <span>我的</span>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== V1.7 标准 4-Sheet 需求文档（纯前端 · 对齐 A–F 规范） ====================
+const V17_EXCEL_RULES = [
+  {
+    mod: '导师首页 · 顶部导师团显性切换',
+    type: '优化',
+    front: '移除旧版昵称下截断小字及隐蔽的「⇆」图标；在顶部导师信息下方显性展示导师所属的「导师团」横向切换栏（每项展示团名称 + 群数量角标，选中态品牌橙 #FF5A1F 白字）。',
+    back: '纯前端改版（无后台改动）；复用现有导师所属团队列表接口（teams[].team_id / team_name / groups[]）。',
+    fallback: '导师仅归属 1 个导师团时，仍清晰展示当前团名与群数，不支持多余切换动效；超过 3 个导师团时支持横向平滑滚动。',
+    rule: '默认选中上次访问的导师团（首次进入默认选中第一个导师团）；切换导师团时，下方二级社群 Tag 栏立即刷新为该团对应的社群列表，并默认重置选中「全部社群」（单群时直接选中该社群）。'
+  },
+  {
+    mod: '导师首页 · 二级社群 Tag/Tab 切换',
+    type: '新增',
+    front: '紧贴导师团栏下方展示当前团对应的「社群」Tag 横向切换条：多社群时首位固定「全部社群」，后续依次平铺各社群名称 + 承接人数；选中态为品牌浅橙胶囊（#FFF4ED / #FFD6C2 / #FF5A1F）。',
+    back: '纯前端改版（无后台改动）；复用当前选中导师团下的社群数组字段。',
+    fallback: '若某导师团下仅有 1 个社群，隐藏「全部社群」汇总项，直接高亮展示该单一社群 Tag；若无社群则展示轻量空态提示。',
+    rule: '点击任意社群 Tag 即刻触发全页数据联动：同步切换筛选上下文为当前（team_id + group_id），并重置状态筛选为「全部」。'
+  },
+  {
+    mod: '导师首页 · 下方数据与列表同步联动',
+    type: '优化',
+    front: '下方「服务承接用户数」、「承接用户产出大字卡片（含所属团/群副说明）」、「招募二维码按钮」、「全部/出单中/上升中/新进状态计数」及「达人列表」随团与社群切换实时刷新。',
+    back: '纯前端改版（无后台改动）；请求现有统计与达人列表接口时传入当前选中的 team_id 与 group_id（全部社群时 group_id 传空或 all）。',
+    fallback: '接口切换加载期间保留顶部团/社群选中态，下方数据区展示轻量骨架屏或加载提示，避免页面整体闪白；无达人时展示空态引导。',
+    rule: '所有产出金额与承接人数强制启用 tabular-nums 等宽对齐；点击右侧「招募」按钮弹出的招募码须动态对应当前选中的导师团/社群。'
+  }
+];
+
+function v17SwitchDocSheet(n) {
+  V17_STATE.docSheet = n;
+  [1, 2, 3, 4].forEach(i => {
+    const p = document.getElementById('v17DocSheet' + i);
+    const b = document.getElementById('v17SheetBtn' + i);
+    if (p) p.style.display = i === n ? 'block' : 'none';
+    if (b) b.className = i === n ? 'btn btn-primary' : 'btn btn-default';
+  });
+}
+
+function renderV17Excel() {
+  const tb = document.getElementById('v17ExcelTbody');
+  if (tb) {
+    tb.innerHTML = V17_EXCEL_RULES.map((r, i) => `
+      <tr>
+        <td class="row-num">${i + 1}</td>
+        <td style="font-weight:700;color:var(--text-1);">${r.mod}</td>
+        <td><span class="iter-tag ${r.type === '新增' ? '' : 'mod'}">${r.type}</span></td>
+        <td>${r.front}</td>
+        <td>${r.back}</td>
+        <td>${r.fallback}</td>
+        <td>${r.rule}</td>
+      </tr>
+    `).join('');
+  }
+
+  const s2 = document.getElementById('v17DocSheet2');
+  if (s2) {
+    s2.innerHTML = `
+      <div style="background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;">
+        说明：V1.7 导师首页优化为 <strong>纯前端改版</strong>，复用现有导师团列表、社群列表及达人统计/明细接口，无需新增后台页面或数据库表。
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 8px;">① 复用接口入参联动（后端 0 改动）</h4>
+          <table class="admin-tbl">
+            <thead><tr><th>业务动作</th><th>入参变化</th><th>联动刷新区域</th></tr></thead>
+            <tbody>
+              <tr><td><strong>切换导师团</strong></td><td><code>team_id = 选中团ID</code>, <code>group_id = all</code></td><td>刷新二级社群 Tag + 全页产出/计数/达人列表</td></tr>
+              <tr><td><strong>切换社群 Tag</strong></td><td><code>team_id + group_id</code></td><td>刷新承接用户数 + 产出大卡 + 状态计数 + 达人列表 + 招募码</td></tr>
+              <tr><td><strong>切换时间 / 搜索</strong></td><td>叠加 <code>period / keyword / status</code></td><td>在当前团+社群维度内二次过滤</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 8px;">② 前端状态记忆与竞态防抖</h4>
+          <table class="admin-tbl">
+            <thead><tr><th>状态字段</th><th>处理策略</th></tr></thead>
+            <tbody>
+              <tr><td><code>activeTeamId / activeGroupId</code></td><td>本地持久化记住上次选中的团与社群，再次进入自动恢复</td></tr>
+              <tr><td>快速连续点击 Tag</td><td>使用请求序号/AbortController 丢弃过期响应，确保数据与当前高亮 Tag 严格一致</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  const s3 = document.getElementById('v17DocSheet3');
+  if (s3) {
+    s3.innerHTML = `
+      <div class="v13-spec-card" style="overflow-x:auto;">
+        <h4 style="margin:0 0 10px;">V1.7 导师首页（团 → 社群 Tag 双层联动）· 前端交互流程图</h4>
+        <svg viewBox="0 0 900 220" width="100%" style="min-width:740px;display:block;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0;" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="v17arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#FF5A1F"/></marker></defs>
+          <rect x="20" y="70" width="175" height="66" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="107" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">进入导师首页</text>
+          <text x="107" y="116" text-anchor="middle" font-size="10.5" fill="#64748B">拉取导师所属团与社群树</text>
+
+          <rect x="240" y="70" width="185" height="66" rx="10" fill="#FFF4ED" stroke="#FF5A1F"/>
+          <text x="332" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#FF5A1F">一级：选择导师团</text>
+          <text x="332" y="116" text-anchor="middle" font-size="10.5" fill="#9A3412">显性 Tab 展示 + 群数角标</text>
+
+          <rect x="470" y="70" width="185" height="66" rx="10" fill="#EFF6FF" stroke="#3B82F6"/>
+          <text x="562" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">二级：切换社群 Tag</text>
+          <text x="562" y="116" text-anchor="middle" font-size="10.5" fill="#3B82F6">全部社群 / 具体社群横滑条</text>
+
+          <rect x="700" y="70" width="180" height="66" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+          <text x="790" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">全页数据实时同步</text>
+          <text x="790" y="116" text-anchor="middle" font-size="10.5" fill="#059669">人数/产出/状态/列表/招募码</text>
+
+          <path d="M195 103 L240 103" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v17arr)"/>
+          <path d="M425 103 L470 103" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v17arr)"/>
+          <path d="M655 103 L700 103" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v17arr)"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  const s4 = document.getElementById('v17DocSheet4');
+  if (s4) {
+    const tokens = [
+      { name: '一级导师团选中态', hex: '#FF5A1F', sub: '高 32px · 圆角 10px · 白字 700' },
+      { name: '二级社群 Tag 选中底', hex: '#FFF4ED', sub: '高 28px · 圆角 8px · 边框 #FFD6C2' },
+      { name: '二级社群 Tag 未选中底', hex: '#F8FAFC', sub: '边框 #EAEEF4 · 文字 #475569' },
+      { name: '招募按钮主渐变', hex: '#FF7333', sub: 'linear-gradient(135deg,#FF7333,#FF5A1F)' }
+    ];
+    s4.innerHTML = `
+      <div class="v13-spec-card">
+        <h4 style="margin:0 0 10px;">V1.7 导师首页双层切换 · 视觉色板令牌（点击复制 HEX）</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;">
+          ${tokens.map(t => `
+            <div onclick="v14CopyToken('${t.hex}')" style="min-width:0;cursor:pointer;border:1px solid #E2E8F0;border-radius:10px;padding:10px;background:#FFFFFF;display:flex;align-items:center;gap:10px;">
+              <span style="width:36px;height:36px;border-radius:8px;background:${t.hex};border:1px solid rgba(15,23,42,0.12);flex-shrink:0;"></span>
+              <div style="min-width:0;">
+                <div style="font-size:12px;font-weight:700;color:#0F172A;">${t.name}</div>
+                <div style="font-size:11px;color:#FF5A1F;font-weight:700;">${t.hex}</div>
+                <div style="font-size:10px;color:#64748B;">${t.sub}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function exportV17Excel() {
+  const htmlTable = `<html><head><meta charset="UTF-8" /></head><body><table border="1"><thead><tr style="background:#F1F5F9;font-weight:bold;"><th>所属模块</th><th>迭代类型</th><th>前端功能与展示字段</th><th>对应后台位置与接口字段</th><th>老数据兜底</th><th>具体需求规则与验收口径</th></tr></thead><tbody>${
+    V17_EXCEL_RULES.map(r => `<tr><td>${v14Esc(r.mod)}</td><td>${v14Esc(r.type)}</td><td>${v14Esc(r.front)}</td><td>${v14Esc(r.back)}</td><td>${v14Esc(r.fallback)}</td><td>${v14Esc(r.rule)}</td></tr>`).join('')
+  }</tbody></table></body></html>`;
+  const blob = new Blob(['\uFEFF' + htmlTable], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '右豹V1.7_导师首页优化_需求规则表.xls';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已导出 V1.7 需求规则表（UTF-8 BOM .xls）');
+}
+
+function renderV17All() {
+  v17RenderAdmin();
+  v17RenderMobile();
+  renderV17Excel();
+}
+
+selectVersion('v1.7');
 </script>
 </body>
 </html>
