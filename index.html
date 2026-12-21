@@ -3049,7 +3049,7 @@
   position: relative;
 }
 .v17-top-hd {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  background: #FFFFFF;
   padding: 8px 14px 10px;
   border-bottom: 1px solid #EEF2F6;
 }
@@ -3062,15 +3062,15 @@
 .v17-mentor-left {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   min-width: 0;
 }
 .v17-avatar {
-  width: 38px; height: 38px;
+  width: 34px; height: 34px;
   border-radius: 50%;
   background: linear-gradient(135deg, #FF9A76, #FF5A1F);
   color: #FFFFFF;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -3078,58 +3078,66 @@
   flex-shrink: 0;
   border: 2px solid #FFF4ED;
 }
-/* 一级：导师团显性切换栏 */
+/* 一级：导师团标准下划线切换条（居中 24px 品牌橙短条） */
 .v17-team-bar {
-  margin-top: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 2px;
-}
-.v17-team-bar::-webkit-scrollbar { display: none; }
-.v17-team-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 10px;
-  border: 1px solid #E2E8F0;
-  background: #F8FAFC;
-  color: #475569;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: all 0.18s;
-}
-.v17-team-tab.active {
-  background: #FF5A1F;
-  border-color: #FF5A1F;
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px -4px rgba(255,90,31,0.4);
-}
-.v17-team-cnt {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 99px;
-  background: rgba(15,23,42,0.07);
-  color: #64748B;
-}
-.v17-team-tab.active .v17-team-cnt {
-  background: rgba(255,255,255,0.22);
-  color: #FFFFFF;
-}
-/* 二级：社群 Tag 横滑切换条 */
-.v17-group-bar {
   margin-top: 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid #EEF2F6;
+  padding: 0 2px;
+}
+.v17-team-bar::-webkit-scrollbar { display: none; }
+.v17-team-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.18s;
+}
+.v17-team-tab.active {
+  color: #FF5A1F;
+  font-weight: 700;
+}
+.v17-team-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #FF5A1F;
+}
+.v17-team-cnt {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  font-variant-numeric: tabular-nums;
+}
+.v17-team-tab.active .v17-team-cnt {
+  color: #FF5A1F;
+  opacity: 0.82;
+}
+/* 二级：社群轻量 Tag 胶囊条 */
+.v17-group-bar {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
   overflow-x: auto;
   scrollbar-width: none;
   padding-bottom: 2px;
@@ -3140,10 +3148,10 @@
   align-items: center;
   gap: 4px;
   height: 28px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 1px solid #EAEEF4;
-  background: #F8FAFC;
+  padding: 0 11px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  background: #F4F6F9;
   color: #475569;
   font-size: 11.5px;
   font-weight: 600;
@@ -13641,12 +13649,13 @@ function v17RenderMobile() {
           <div class="v17-mentor-left">
             <div class="v17-avatar">老</div>
             <div style="min-width:0;">
-              <div style="font-size:15.5px;font-weight:800;color:#0F172A;line-height:1.2;">老鬼</div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:15.5px;font-weight:800;color:#0F172A;line-height:1.2;">老鬼</span>
+                ${!isLegacy ? '<span style="font-size:9.5px;font-weight:700;color:#FF5A1F;background:#FFF4ED;border:1px solid #FFD6C2;padding:1px 6px;border-radius:99px;">认证导师</span>' : ''}
+              </div>
               ${isLegacy ? `
                 <div style="font-size:11px;color:#94A3B8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px;">我是导师团-御灵AI的番茄小说...</div>
-              ` : `
-                <div style="font-size:10.5px;color:#64748B;margin-top:2px;">已加入 <strong style="color:#FF5A1F;">${teams.length}</strong> 个导师团 · <strong>${totalGroups}</strong> 个社群</div>
-              `}
+              ` : ''}
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
@@ -13764,7 +13773,7 @@ const V17_EXCEL_RULES = [
   {
     mod: '导师首页 · 顶部导师团显性切换',
     type: '优化',
-    front: '移除旧版昵称下截断小字及隐蔽的「⇆」图标；在顶部导师信息下方显性展示导师所属的「导师团」横向切换栏（每项展示团名称 + 群数量角标，选中态品牌橙 #FF5A1F 白字）。',
+    front: '移除旧版昵称下截断小字及隐蔽的「⇆」图标；在顶部导师信息下方以标准下划线切换条（高 38px、底边 1px #EEF2F6、选中态 #FF5A1F + 居中 24px 短圆角指示条）展示导师所属的「导师团」。',
     back: '纯前端改版（无后台改动）；复用现有导师所属团队列表接口（teams[].team_id / team_name / groups[]）。',
     fallback: '导师仅归属 1 个导师团时，仍清晰展示当前团名与群数，不支持多余切换动效；超过 3 个导师团时支持横向平滑滚动。',
     rule: '默认选中上次访问的导师团（首次进入默认选中第一个导师团）；切换导师团时，下方二级社群 Tag 栏立即刷新为该团对应的社群列表，并默认重置选中「全部社群」（单群时直接选中该社群）。'
@@ -13879,9 +13888,9 @@ function renderV17Excel() {
   const s4 = document.getElementById('v17DocSheet4');
   if (s4) {
     const tokens = [
-      { name: '一级导师团选中态', hex: '#FF5A1F', sub: '高 32px · 圆角 10px · 白字 700' },
-      { name: '二级社群 Tag 选中底', hex: '#FFF4ED', sub: '高 28px · 圆角 8px · 边框 #FFD6C2' },
-      { name: '二级社群 Tag 未选中底', hex: '#F8FAFC', sub: '边框 #EAEEF4 · 文字 #475569' },
+      { name: '一级导师团下划线指示条', hex: '#FF5A1F', sub: '高 38px · 居中 24×2.5px 短圆角橙条' },
+      { name: '二级社群 Tag 选中底', hex: '#FFF4ED', sub: '高 28px · 圆角 99px · 边框 #FFD6C2' },
+      { name: '二级社群 Tag 未选中底', hex: '#F4F6F9', sub: '无重边框 · 文字 #475569' },
       { name: '招募按钮主渐变', hex: '#FF7333', sub: 'linear-gradient(135deg,#FF7333,#FF5A1F)' }
     ];
     s4.innerHTML = `
