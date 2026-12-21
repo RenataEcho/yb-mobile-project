@@ -14664,9 +14664,17 @@ const V18_MONTHLY_2025 = [
   2890.60, 3410.00, 3860.50, 4120.80, 4690.20, 5180.60
 ];
 
+const V18_CONTRIB_CLIENTS = [
+  { name: '罚玲', ch: '罚', status: '跟进中', out30: 115437.77, perf30: 6349.08 },
+  { name: '星辰矩阵', ch: '星', status: '跟进中', out30: 84210.50, perf30: 4631.58 },
+  { name: '青禾短剧', ch: '青', status: '已首单', out30: 52680.20, perf30: 2897.41 }
+];
+const V18_CLIENT_PERIOD_MULT = { '今天': 0.045, '昨天': 0.062, '近7天': 0.28, '近30天': 1, '累计': 2.65 };
+
 const V18_STATE = {
   page: 'home',       // 'home' | 'calendar'
   calMode: 'day',     // 'day' | 'month' | 'year'
+  clientPeriod: '今天',
   year: 2026,
   month: 12,          // 1..12
   selectedDay: 21,
@@ -14827,28 +14835,37 @@ function v18RenderHomeMobile() {
           </div>
         </div>
 
-        <!-- 本月绩效贡献客户 -->
+        <!-- 本月绩效贡献客户（时间筛选置于标题下方，默认选中「今天」） -->
         <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <span style="font-size:14.5px;font-weight:800;color:#0F172A;">本月绩效贡献客户</span>
-            <div style="display:flex;gap:5px;">
-              <span style="font-size:10.5px;padding:2px 8px;border-radius:99px;background:#F1F5F9;color:#64748B;">近7天</span>
-              <span style="font-size:10.5px;padding:2px 8px;border-radius:99px;background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;">近30天</span>
-            </div>
+          <div style="font-size:14.5px;font-weight:800;color:#0F172A;margin-bottom:8px;">本月绩效贡献客户</div>
+          <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:9px;">
+            ${['今天', '昨天', '近7天', '近30天', '累计'].map(p => {
+              const active = V18_STATE.clientPeriod === p;
+              return `<button onclick="V18_STATE.clientPeriod='${p}';v18RenderMobile();" style="height:26px;padding:0 11px;border-radius:99px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;${active ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${p}</button>`;
+            }).join('')}
           </div>
-          <div class="v18-card" style="display:flex;align-items:center;justify-content:space-between;">
-            <div style="display:flex;align-items:center;gap:9px;">
-              <span style="font-size:12px;font-weight:800;color:#94A3B8;">1</span>
-              <span style="width:32px;height:32px;border-radius:8px;background:#E2E8F0;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#475569;">罚</span>
-              <div>
-                <div style="display:flex;align-items:center;gap:5px;"><span style="font-size:13px;font-weight:800;">罚玲</span><span class="v15-status-pill">跟进中</span></div>
-                <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">近30天有效产出 ¥115437.77</div>
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:10px;color:#94A3B8;">预计绩效</div>
-              <div style="font-size:13.5px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥6349.08</div>
-            </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${V18_CONTRIB_CLIENTS.map((c, idx) => {
+              const mult = V18_CLIENT_PERIOD_MULT[V18_STATE.clientPeriod] || 1;
+              const outVal = (c.out30 * mult).toFixed(2);
+              const perfVal = (c.perf30 * mult).toFixed(2);
+              return `
+                <div class="v18-card" style="display:flex;align-items:center;justify-content:space-between;">
+                  <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                    <span style="font-size:12px;font-weight:800;color:${idx === 0 ? '#FF5A1F' : '#94A3B8'};width:14px;">${idx + 1}</span>
+                    <span style="width:32px;height:32px;border-radius:8px;background:#F1F5F9;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#475569;flex-shrink:0;">${c.ch}</span>
+                    <div style="min-width:0;">
+                      <div style="display:flex;align-items:center;gap:5px;"><span style="font-size:13px;font-weight:800;">${c.name}</span><span class="v15-status-pill">${c.status}</span></div>
+                      <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;font-variant-numeric:tabular-nums;">${V18_STATE.clientPeriod}有效产出 ¥${outVal}</div>
+                    </div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div style="font-size:10px;color:#94A3B8;">${V18_STATE.clientPeriod === '累计' ? '累计绩效' : '预计绩效'}</div>
+                    <div style="font-size:13.5px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥${perfVal}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       </div>
@@ -15024,6 +15041,14 @@ const V18_EXCEL_RULES = [
     back: '单日点击读取当日已结算、待结算及绩效来源拆解字段。',
     fallback: '未来日期置灰不可点击；当日绩效为 0 时不展开明细条。',
     rule: '支持完整下钻链路：年视图点击年份 → 切换至该年「月」视图；月视图点击任意月份 → 切换至该月「日」视图；日视图点击日期 → 卡片底部联动展示当日绩效明细。'
+  },
+  {
+    mod: '商务绩效首页 · 贡献客户时间筛选',
+    type: '优化',
+    front: '将「本月绩效贡献客户」原位于标题右侧的时间筛选移至标题正下方（横向胶囊条，防窄屏截断），扩展为 5 档时间筛选：「今天 / 昨天 / 近7天 / 近30天 / 累计」。',
+    back: '复用现有商务绩效贡献客户排行接口，新增传入时间范围枚举（today / yesterday / 7d / 30d / all）。',
+    fallback: '选中时间维度下无产出客户时，展示居中空态提示「该时间段暂无绩效贡献客户」。',
+    rule: '进入页面默认选中「今天」；切换任意时间胶囊后，下方客户列表的「有效产出」与「预计/累计绩效」金额实时刷新并按绩效倒序排列，金额启用 tabular-nums。'
   }
 ];
 
