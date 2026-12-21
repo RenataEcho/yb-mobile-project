@@ -2762,6 +2762,106 @@
   color: #FF5A1F;
   font-weight: 700;
 }
+.v15-action-bar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #EEF2F6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.v15-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.v15-action-btn.brand {
+  background: #FFF4ED;
+  border: 1px solid #FFD6C2;
+  color: #FF5A1F;
+}
+.v15-action-btn.neutral {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+}
+.v15-action-btn.empty {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #94A3B8;
+}
+.v15-pa-notice {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.v15-pa-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.v15-pa-tab {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1px solid #EAEEF4;
+  background: #FFFFFF;
+  color: #64748B;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v15-pa-tab.active {
+  background: #FF5A1F;
+  border-color: #FF5A1F;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.v15-pa-sum {
+  background: #FFFFFF;
+  border: 1px solid #EAEEF4;
+  border-radius: 14px;
+  padding: 12px 13px;
+}
+.v15-pa-item {
+  background: #FFFFFF;
+  border: 1px solid #EAEEF4;
+  border-radius: 14px;
+  padding: 12px;
+}
+.v15-pa-3col {
+  margin-top: 9px;
+  background: #F8FAFC;
+  border-radius: 10px;
+  padding: 9px 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+.v15-pa-tier {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748B;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
 .v15-proj-more-btn {
   margin-top: 8px;
   width: 100%;
@@ -4519,7 +4619,8 @@
                 <span style="width:92px;color:var(--text-2);font-weight:700;flex-shrink:0;">方案对比</span>
                 <button class="btn btn-primary" id="v15BtnModeNew" onclick="v15SetCompareMode('new')">V1.5 改版后（按钮+浮层）</button>
                 <button class="btn btn-default" id="v15BtnModeOld" onclick="v15SetCompareMode('legacy')">线上旧版（昵称下文字墙）</button>
-                <button class="btn btn-default" onclick="v15OpenGroupSheet()">直接预览「达人社群」浮层</button>
+                <button class="btn btn-default" onclick="v15OpenGroupSheet()">预览「达人社群」浮层</button>
+                <button class="btn btn-default" onclick="v15OpenProjectAnalysis()">预览「项目分析」浮层</button>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span style="width:92px;color:var(--text-2);font-weight:700;flex-shrink:0;">数据边界态</span>
@@ -4545,6 +4646,7 @@
                   <tr><td><strong>达人信息卡瘦身</strong></td><td>移除昵称下方「所在社群 | 项目：…」多行长文本，仅保留：头像 + 昵称 + 出单状态 + 绑定时长/时间 + 飞书ID(可复制) + 飞书昵称；首屏核心 KPI 产出区直接露出。</td></tr>
                   <tr><td><strong>「达人社群」按钮</strong></td><td>置于达人信息卡右侧（与昵称水平对齐），采用品牌浅橙柔和胶囊（<code>#FFF4ED / #FF5A1F</code>），文案为 <code>达人社群</code>（多群时可附数量角标如 <code>达人社群(2)</code>）；0 社群时置灰或显示空态提示。</td></tr>
                   <tr><td><strong>社群浮层列表</strong></td><td>点击拉起底部 iOS 浮层（最高 <code>78%</code> 屏高、内部滚动），顶部汇总「共加入 X 个社群 · 覆盖 Y 个项目」，清晰按社群分卡平铺展示。</td></tr>
+                  <tr><td><strong>项目分析浮层</strong></td><td>信息卡底部并排新增「项目分析 ›」入口，点击弹出参考 V1.1 减色风格的项目分析浮层（时间筛选 + 纯白汇总卡 + 3列产出明细）；顶部醒目提示「仅统计达人绑定在社群下所出单的项目，且自绑定时间起开始计算」。</td></tr>
                   <tr><td><strong>社群项目展示</strong></td><td>按社群分卡展示「社群名称 + 项目数 + 入群时间」，下方以圆角标签流展示该社群的全部项目；单社群超过 10 个项目时默认展示前 10 项并提供「展开其余 N 个项目 ▼」。</td></tr>
                 </tbody>
               </table>
@@ -4596,6 +4698,10 @@
               <!-- V1.5 达人社群底部浮层 -->
               <div class="v15-sheet-mask" id="v15GroupSheetMask" onclick="if(event.target===this)v15CloseGroupSheet()">
                 <div class="v15-sheet-panel" onclick="event.stopPropagation()" id="v15GroupSheetPanel"></div>
+              </div>
+              <!-- V1.5 达人项目分析底部浮层 -->
+              <div class="v15-sheet-mask" id="v15AnalysisSheetMask" onclick="if(event.target===this)v15CloseProjectAnalysis()">
+                <div class="v15-sheet-panel" onclick="event.stopPropagation()" id="v15AnalysisSheetPanel"></div>
               </div>
             </div>
           </div>
@@ -5846,7 +5952,7 @@ const REQUIREMENTS_CATALOG_SEED = [
   { id: 'REQ-05', ver: 'v1.2', verLabel: 'V1.2', mod: 'xx-番茄项目', scope: '双端新增', status: '已上线', date: '2026-12-08', summary: '变现AI短漫剧入口（抖音×番茄Logo）+ 3列海报/单列列表Feed流（今日/累计预估）+ 紧凑详情页（剧/IP/累计预估柱状图与更新中态）+ 数据页端原生多版权预估更新条 + 订单页（项目收益/预估数据与日明细浮层，收益页隐藏漫剧ID）+ 后台3表（漫剧表含右豹ID导表/IP表/日收益表含漫剧ID）', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-06', ver: 'v1.3', verLabel: 'V1.3', mod: '身份权益体系优化', scope: '双端联动(1张表)', status: '待开发', date: '2026-12-08', summary: '三档官方琉璃皮肤 + 菱形晶钻成长轨 + 滴滴V6风全屏晋升礼与双质感荣誉名片 + PC后台「身份专属权益配置(opc_identity_perk)」同源联动主页与晋升礼 + 搜项目查比例 + 完整10项全等级对比 + 私行收益测算 + X级真实态 + 24款真实Logo收拢2行与推广闭环', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-07', ver: 'v1.4', verLabel: 'V1.4', mod: '首页改版（效率与视觉升级）', scope: '仅前端', status: '规划中', date: '2026-12-09', summary: '纯前端改版（线上通顶BN已实现，本次复用现有接口、0后台改动）：独立活动/公告1:1交替混排轮播(3.8s垂直滚动/0条隐藏/1条静止/按住暂停) + 商学院/活动中心环境光双卡5s错峰轮播 + 「常用」3态自适应工作台 + 探头双榜搜索实时过滤 + 找项目2列赛道收拢展开 + 右豹动态与OPC机构精简列表', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（达人社群浮层）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长的社群与项目多行文字墙，信息卡右侧新增「达人社群」品牌浅橙按钮；点击拉起底部浮层分卡展示社群列表及各社群项目标签流，支持单社群超10项收拢展开。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（社群与项目分析）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长文字墙，新增「达人社群」与「项目分析」双浮层入口；达人社群分卡展示社群与项目标签流；项目分析采用克制减色汇总卡+3列明细，并提示仅统计达人绑定在社群下所出单的项目且从绑定时间起计算。', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '待开发', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-10', ver: 'v1.7', verLabel: 'V1.7', mod: '导师首页优化（团与社群切换）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有导师团与社群接口，0后台改动）：移除顶部隐藏小字与⇆图标，显性展示导师所属「导师团」切换栏，选中后二级展示该团对应的「社群」Tag 横滑切换条，切换团或社群时下方承接人数、产出大卡、状态计数、达人列表与招募码实时同步切换。', targetMode: 'split', targetMpage: 'tools' }
 ];
@@ -12275,10 +12381,20 @@ const V15_PERIOD_DATA = {
   '自定义': { label: '达人自定义产出', output: '¥17216.20', perf: '+¥0.00', perfSub: '自定义周期 · 平台另付 · 不扣用户收益' }
 };
 
+const V15_ANALYSIS_PROJECTS = [
+  { id: 'hongguo_app', name: '红果漫剧APP', tier: 'SSS', orders: 58, output: 7420.50, perf: 0.00 },
+  { id: 'fanqie', name: '番茄小说', tier: 'S', orders: 46, output: 5418.20, perf: 0.00 },
+  { id: 'hongguo_web', name: '红果网文-漫剧投测', tier: 'S', orders: 22, output: 2680.00, perf: 0.00 },
+  { id: 'quark', name: '夸克网盘', tier: 'A', orders: 14, output: 1124.50, perf: 0.00 },
+  { id: 'baidu', name: '百度网盘', tier: 'A', orders: 8, output: 573.00, perf: 0.00 }
+];
+const V15_PA_MULT = { '全部': 1, '今日': 0.05, '近7天': 0.32, '近30天': 1 };
+
 const V15_STATE = {
   compareMode: 'new', // 'new' | 'legacy'
   scenario: 'multi',  // 'multi' | 'single' | 'empty'
   period: '近30天',
+  paPeriod: '全部',
   sheetOpen: false,
   sheetQuery: '',
   expandedGroups: {},
@@ -12330,6 +12446,120 @@ function v15OpenGroupSheet() {
   V15_STATE.sheetOpen = true;
   v15RenderGroupSheet();
   document.getElementById('v15GroupSheetMask')?.classList.add('open');
+}
+
+function v15OpenProjectAnalysis() {
+  if (V15_STATE.compareMode === 'legacy') v15SetCompareMode('new');
+  v15CloseGroupSheet();
+  v15RenderProjectAnalysis();
+  document.getElementById('v15AnalysisSheetMask')?.classList.add('open');
+}
+
+function v15CloseProjectAnalysis() {
+  document.getElementById('v15AnalysisSheetMask')?.classList.remove('open');
+}
+
+function v15RenderProjectAnalysis() {
+  const panel = document.getElementById('v15AnalysisSheetPanel');
+  if (!panel) return;
+  const groups = v15CurGroups();
+  const mult = V15_PA_MULT[V15_STATE.paPeriod] || 1;
+  const list = groups.length === 0 ? [] : V15_ANALYSIS_PROJECTS.map(p => ({
+    id: p.id,
+    name: p.name,
+    tier: p.tier,
+    orders: Math.max(1, Math.round(p.orders * mult)),
+    output: +(p.output * mult).toFixed(2),
+    perf: +(p.perf * mult).toFixed(2)
+  })).sort((a, b) => b.output - a.output);
+
+  const totalOutput = list.reduce((s, x) => s + x.output, 0);
+  const totalOrders = list.reduce((s, x) => s + x.orders, 0);
+  const totalPerf = list.reduce((s, x) => s + x.perf, 0);
+  const top2Ratio = totalOutput > 0 && list.length >= 2
+    ? (((list[0].output + list[1].output) / totalOutput) * 100).toFixed(1)
+    : '0.0';
+
+  panel.innerHTML = `
+    <div class="v15-sheet-hd" style="flex-direction:column;gap:0;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;width:100%;">
+        <div>
+          <div style="font-size:15.5px;font-weight:800;color:#0F172A;">项目分析</div>
+          <div style="font-size:11.5px;color:#64748B;margin-top:2px;">玄影 · 绑定 40 天（2026.11.08 11:26 起）</div>
+        </div>
+        <button style="border:none;background:#F1F5F9;width:28px;height:28px;border-radius:50%;cursor:pointer;color:#475569;font-size:16px;line-height:1;" onclick="v15CloseProjectAnalysis()">×</button>
+      </div>
+      <div class="v15-pa-tabs">
+        ${['全部', '今日', '近7天', '近30天'].map(t => `
+          <button class="v15-pa-tab ${V15_STATE.paPeriod === t ? 'active' : ''}" onclick="V15_STATE.paPeriod='${t}';v15RenderProjectAnalysis();">${t}</button>
+        `).join('')}
+      </div>
+    </div>
+    <div class="v15-sheet-bd">
+      <!-- 统计口径强制提示 -->
+      <div class="v15-pa-notice">
+        <span style="flex-shrink:0;font-weight:800;">ⓘ</span>
+        <span>仅统计达人绑定在社群下所出单的项目，且从绑定时间（2026.11.08 11:26）起开始计算。</span>
+      </div>
+
+      ${list.length === 0 ? `
+        <div style="text-align:center;padding:34px 16px;color:#94A3B8;">
+          <div style="font-size:13.5px;font-weight:700;color:#475569;margin-bottom:4px;">暂无社群项目产出数据</div>
+          <div style="font-size:11.5px;">该达人暂未绑定社群或绑定后暂无社群内出单项目</div>
+        </div>
+      ` : `
+        <!-- 纯白轻框汇总卡（对齐参考图减色样式） -->
+        <div class="v15-pa-sum">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="font-size:11px;color:#64748B;">社群内达人产出（元）</div>
+              <div style="font-size:24px;font-weight:800;color:#FF5A1F;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-0.4px;">${totalOutput.toFixed(2)}</div>
+            </div>
+            <div style="text-align:right;font-size:11px;color:#64748B;line-height:1.65;font-variant-numeric:tabular-nums;">
+              <div>有效单量 <strong style="color:#0F172A;">${totalOrders}</strong> · <strong style="color:#0F172A;">${list.length}</strong> 个项目</div>
+              <div>导师服务绩效 <strong style="color:#0F172A;">¥${totalPerf.toFixed(2)}</strong></div>
+            </div>
+          </div>
+          <div style="margin-top:9px;padding-top:8px;border-top:1px dashed #EEF2F6;font-size:11px;color:#64748B;">
+            主力产出：<strong style="color:#0F172A;">${v14Esc(list[0].name)} + ${v14Esc(list[1].name)}</strong> 占 <strong style="color:#FF5A1F;">${top2Ratio}%</strong>
+          </div>
+        </div>
+
+        <div style="font-size:12.5px;font-weight:800;color:#0F172A;margin-top:2px;">项目产出明细（按达人产出倒序）</div>
+
+        ${list.map(item => {
+          const ratio = totalOutput > 0 ? ((item.output / totalOutput) * 100).toFixed(2) : '0.00';
+          const logo = (typeof V14_ASSETS !== 'undefined' && V14_ASSETS.projects && V14_ASSETS.projects[item.id]) || '';
+          return `
+            <div class="v15-pa-item">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                  ${logo ? `<img src="${logo}" alt="" style="width:22px;height:22px;border-radius:6px;object-fit:cover;border:1px solid #EEF2F6;flex-shrink:0;">` : ''}
+                  <span style="font-size:13px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(item.name)}</span>
+                  <span class="v15-pa-tier">${item.tier}</span>
+                </div>
+                <span style="font-size:11px;color:#94A3B8;font-variant-numeric:tabular-nums;flex-shrink:0;">占比 ${ratio}%</span>
+              </div>
+              <div class="v15-pa-3col">
+                <div>
+                  <div style="font-size:10px;color:#94A3B8;">有效单量</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;margin-top:3px;font-variant-numeric:tabular-nums;">${item.orders}</div>
+                </div>
+                <div>
+                  <div style="font-size:10px;color:#94A3B8;">导师绩效（元）</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;margin-top:3px;font-variant-numeric:tabular-nums;">${item.perf.toFixed(2)}</div>
+                </div>
+                <div>
+                  <div style="font-size:10px;color:#94A3B8;">达人产出（元）</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#FF5A1F;margin-top:3px;font-variant-numeric:tabular-nums;">${item.output.toFixed(2)}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `}
+    </div>
+  `;
 }
 
 function v15CloseGroupSheet() {
@@ -12456,13 +12686,6 @@ function v15RenderMobile() {
                   <span class="v15-name">玄影</span>
                   <span class="v15-status-pill">出单中</span>
                 </div>
-                ${!isLegacy ? `
-                  <button class="v15-group-btn ${groups.length === 0 ? 'empty' : ''}" onclick="v15OpenGroupSheet()">
-                    ${V15_ICONS.group}
-                    <span>达人社群${groups.length > 0 ? '(' + groups.length + ')' : ''}</span>
-                    <span style="font-size:12px;line-height:1;">›</span>
-                  </button>
-                ` : ''}
               </div>
 
               ${isLegacy ? `
@@ -12481,6 +12704,18 @@ function v15RenderMobile() {
               </div>
             </div>
           </div>
+          ${!isLegacy ? `
+            <div class="v15-action-bar">
+              <button class="v15-action-btn ${groups.length === 0 ? 'empty' : 'brand'}" onclick="v15OpenGroupSheet()">
+                ${V15_ICONS.group}
+                <span>达人社群${groups.length > 0 ? '(' + groups.length + ')' : ''} ›</span>
+              </button>
+              <button class="v15-action-btn neutral" onclick="v15OpenProjectAnalysis()">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 15V9M10 15V5M16 15V11"/></svg>
+                <span>项目分析 ›</span>
+              </button>
+            </div>
+          ` : ''}
         </div>
 
         <!-- 时间筛选条 -->
@@ -12579,6 +12814,14 @@ const V15_EXCEL_RULES = [
     back: '纯前端改版（无后台改动）；直接渲染各社群下的项目名称数组。',
     fallback: '若某社群下暂无关联项目，显示灰字提示「暂无关联项目」。',
     rule: '单社群项目 ≤ 10 个时全部直接展示；> 10 个时默认收拢展示前 10 个项目，并在卡片底部展示「展开其余 N 个项目 ▼ / 收起项目 ▲」按钮。'
+  },
+  {
+    mod: '达人详情 · 「项目分析」浮层',
+    type: '新增',
+    front: '达人信息卡底部与「达人社群」并排新增「项目分析 ›」入口；点击拉起底部浮层：含「全部 / 今日 / 近7天 / 近30天」时间切换、顶部口径提示条、纯白轻框汇总卡（社群内达人产出、有效单量、项目数、主力产出占比）及按产出倒序的项目明细卡（真实Logo + 灰色等级标 + 有效单量/导师绩效/达人产出 3 列数据）。',
+    back: '纯前端/复用现有达人项目产出明细接口（按达人绑定社群及绑定时间过滤）。',
+    fallback: '达人未绑定社群或绑定后无出单项目时，浮层展示空态「暂无社群项目产出数据」。',
+    rule: '① 强制口径提示：浮层顶部必须明确提示「仅统计达人绑定在社群下所出单的项目，且从绑定时间起开始计算」；② 视觉全面减色：汇总卡纯白轻框、等级标统一中性灰，仅达人产出金额高亮品牌橙（#FF5A1F），所有数字启用 tabular-nums。'
   }
 ];
 
