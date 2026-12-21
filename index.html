@@ -11163,7 +11163,6 @@ function v14RenderMobile() {
     const items = isBackfill
       ? V14_ALL_PROJECTS.slice(0, 4)
       : V14_STATE.pinnedIds.map(id => V14_ALL_PROJECTS.find(p => p.id === id)).filter(Boolean);
-    const mini4 = V14_ALL_PROJECTS.slice(0, 4);
     wbHtml = `
       <div class="v14-card v14-wb-card">
         <div class="v14-wb-hd">
@@ -11183,12 +11182,6 @@ function v14RenderMobile() {
               </div>
             `).join('')}
           </div>
-          <button class="v14-wb-all-btn" onclick="v14OpenPinManager()">
-            <div class="v14-wb-mini-grid">
-              ${mini4.map(m => `<img src="${V14_ASSETS.projects[m.id]}" alt="">`).join('')}
-            </div>
-            <span class="v14-wb-name" style="color:#64748B;">查看全部</span>
-          </button>
         </div>
         ${!isBackfill ? '<div class="v14-wb-dots"><span class="v14-wb-dot active"></span><span class="v14-wb-dot"></span><span class="v14-wb-dot"></span></div>' : ''}
       </div>
@@ -11493,10 +11486,10 @@ const V14_EXCEL_RULES = [
   {
     mod: '「常用」3态自适应工作台',
     type: '优化',
-    front: '支持 3 态自适应视图：① 已设（上限10项）横滑+分段指示点+右固定2×2真实图标「查看全部」；② 未设·热推兜底 TOP4（右上角「荐」标）；③ 未设·44px 单行紧凑引导条。',
+    front: '支持 3 态自适应视图：① 已设（上限10项）全宽横滑+分段指示点+右上角「管理 ›」；② 未设·热推兜底 TOP4（右上角「荐」标 +「自定义置顶 ›」）；③ 未设·44px 单行紧凑引导条。',
     back: '纯前端改版（无后台改动）；复用现有用户收藏/常用项目接口与热门项目兜底列表，无需新增表结构。',
     fallback: '新用户未收藏任何项目时按配置命中「未设·热推 TOP4」或「未设·44px单行」，彻底消除空白冷启动。',
-    rule: '点击「管理 / 查看全部」弹出底部抽屉勾选置顶项目并实时同步首页；单用户上限 10 项，超出时前端拦截并轻提示「最多设置 10 个常用项目」。'
+    rule: '点击右上角「管理 › / 自定义置顶 ›」弹出底部抽屉勾选置顶项目并实时同步首页；单用户上限 10 项，超出时前端拦截并轻提示「最多设置 10 个常用项目」。'
   },
   {
     mod: '探头双榜与搜索联动',
