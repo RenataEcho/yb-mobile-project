@@ -3391,6 +3391,233 @@
   color: #64748B;
 }
 
+/* ==================== V1.8 · 商务绩效优化（商务绩效日历）全离线样式 ==================== */
+.v18-phone-body {
+  background: #F4F6F9;
+  min-height: 100%;
+  padding-bottom: 64px;
+  color: #1E293B;
+  position: relative;
+}
+.v18-perf-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 10px;
+  background: #FFFFFF;
+}
+.v18-hero-card {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FF7E3E 0%, #FF5722 58%, #FF4838 100%);
+  padding: 15px 15px 14px;
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px -8px rgba(255,87,34,0.38);
+  position: relative;
+}
+.v18-cal-entry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.22);
+  border: 1px solid rgba(255,255,255,0.38);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.16s;
+}
+.v18-cal-entry-btn:hover { background: rgba(255,255,255,0.32); }
+.v18-card {
+  background: #FFFFFF;
+  border-radius: 15px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.035);
+}
+.v18-src-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #F4F6F9;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.v18-src-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.v18-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.v18-action-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+}
+.v18-action-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #FFF4ED;
+  color: #FF5A1F;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+/* 商务绩效日历独立页（参考图2） */
+.v18-cal-page {
+  min-height: 100%;
+  background: linear-gradient(180deg, #FF6A2B 0%, #FF8E53 16%, #FFF2EA 34%, #F4F6F9 48%, #F4F6F9 100%);
+  padding-bottom: 26px;
+}
+.v18-cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 12px;
+  color: #FFFFFF;
+}
+.v18-cal-back {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: #FFFFFF;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v18-cal-seg {
+  display: inline-flex;
+  background: #F1F5F9;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.v18-cal-seg-btn {
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.v18-cal-seg-btn.active {
+  background: #FFFFFF;
+  color: #FF5A1F;
+  font-weight: 800;
+  box-shadow: 0 1px 4px rgba(15,23,42,0.08);
+}
+.v18-cal-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #F8FAFC;
+  border: 1px solid #EEF2F6;
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+}
+.v18-cal-arrow {
+  border: none;
+  background: none;
+  color: #64748B;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0 2px;
+}
+.v18-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  color: #94A3B8;
+  margin: 10px 0 6px;
+}
+.v18-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.v18-day-cell {
+  min-height: 46px;
+  border-radius: 9px;
+  padding: 5px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.14s;
+}
+.v18-day-cell.has-val {
+  background: #FFF7F4;
+}
+.v18-day-cell.selected {
+  background: #FFF4ED;
+  border-color: #FF5A1F;
+  box-shadow: 0 2px 8px rgba(255,90,31,0.16);
+}
+.v18-day-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+}
+.v18-day-cell.future .v18-day-num {
+  color: #CBD5E1;
+  font-weight: 500;
+}
+.v18-day-amt {
+  font-size: 9px;
+  font-weight: 700;
+  color: #FF5A1F;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+.v18-month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.v18-month-cell {
+  border-radius: 12px;
+  padding: 12px 8px;
+  background: #FFF7F4;
+  border: 1px solid #FFE8DC;
+  text-align: center;
+  cursor: pointer;
+}
+.v18-month-cell.empty {
+  background: #F8FAFC;
+  border-color: #EEF2F6;
+  color: #94A3B8;
+}
+.v18-day-detail {
+  margin-top: 10px;
+  background: #FFF9F5;
+  border: 1px solid #FFE0CC;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: #334155;
+}
+
 </style>
 </head>
 <body class="hide-annotations">
@@ -5117,6 +5344,153 @@
       </section>
     </main>
 
+    <!-- ==================== V1.8 · 商务绩效优化（商务绩效日历）工作区 ==================== -->
+    <main class="workspace mode-split" id="v18Workspace" style="display:none;">
+      <div class="split-layout">
+        <!-- 左侧：纯前端改版说明与交互模拟台 -->
+        <section class="admin-pane">
+          <div class="admin-nav-card">
+            <div class="admin-mod-tabs">
+              <button class="admin-mod-btn active" type="button">
+                商务绩效优化 · 商务绩效日历 <span class="iter-tag">C端新增页面 · 复用绩效聚合接口</span>
+              </button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="st-pill" style="background:#ECFDF5;color:#059669;font-weight:700;">支持 日 / 月 / 年 多维钻取</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="v18AdminKpis"></div>
+
+          <!-- 页面与视图切换模拟器 -->
+          <div class="admin-card" style="padding:14px 16px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">双页与日历视图模拟器（实时控制右侧真机）</div>
+              <span style="font-size:11.5px;color:var(--text-3);">也可直接在真机点击「商务绩效日历 ›」跳转</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:92px;color:var(--text-2);font-weight:700;flex-shrink:0;">当前页面</span>
+                <button class="btn btn-default" id="v18BtnPageHome" onclick="v18SetPage('home')">1. 绩效首页（带日历入口）</button>
+                <button class="btn btn-primary" id="v18BtnPageCal" onclick="v18SetPage('calendar')">2. 商务绩效日历（参考图2）</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:92px;color:var(--text-2);font-weight:700;flex-shrink:0;">日历维度</span>
+                <button class="btn btn-default" onclick="v18SetPage('calendar');v18SetCalMode('day')">按日查看（月历网格）</button>
+                <button class="btn btn-default" onclick="v18SetPage('calendar');v18SetCalMode('month')">按月查看（12月网格）</button>
+                <button class="btn btn-default" onclick="v18SetPage('calendar');v18SetCalMode('year')">按年查看（年度汇总）</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 改版规则速览 -->
+          <div class="admin-card">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">商务绩效日历核心交互规则</div>
+              <button class="btn btn-default" style="font-size:11.5px;padding:4px 10px;" onclick="setGlobalMode('excel', document.querySelectorAll('.view-tab-btn')[2])">查看完整 A–F 规则表 ›</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-tbl">
+                <thead>
+                  <tr><th style="width:128px;">模块 / 触点</th><th>展示与交互口径</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>日历入口位置</strong></td><td>置于商务「绩效」首页顶部橙色绩效统计卡片右上角，采用玻璃态胶囊按钮 <code>商务绩效日历 ›</code>（带日历图标），点击直达独立日历页。</td></tr>
+                  <tr><td><strong>累计汇总顶卡</strong></td><td>顶部展示 <code>累计商务绩效(元)</code> 与已结算/待结算拆解，所有金额强制启用 <code>tabular-nums</code>。</td></tr>
+                  <tr><td><strong>日 / 月 / 年切换</strong></td><td>默认展示「日」视图（当月 7 列月历，支持左右切换月份）；切换「月」视图展示 1–12 月绩效汇总，点击任意月份自动钻取该月「日」视图；切换「年」视图展示年度累计并可钻取月视图。</td></tr>
+                  <tr><td><strong>点击单日明细</strong></td><td>在「日」视图点击任意有绩效的日期格子，下方展开当日绩效构成（外部新来源 / 静默激活 / 留存复购 / 已结算与待结算）。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右侧：C 端真机预览 + 痛点对比卡 -->
+        <section class="mobile-pane">
+          <div class="mobile-sim-bar">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-2);">页面切换：</span>
+              <button class="sim-pill" id="v18SimHome" onclick="v18SetPage('home')">绩效首页</button>
+              <button class="sim-pill active" id="v18SimCal" onclick="v18SetPage('calendar')">商务绩效日历</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-2);">维度：</span>
+              <button class="sim-pill active" id="v18SimDay" onclick="v18SetPage('calendar');v18SetCalMode('day')">日</button>
+              <button class="sim-pill" id="v18SimMonth" onclick="v18SetPage('calendar');v18SetCalMode('month')">月</button>
+              <button class="sim-pill" id="v18SimYear" onclick="v18SetPage('calendar');v18SetCalMode('year')">年</button>
+            </div>
+          </div>
+
+          <div class="phone-frame" id="v18PhoneFrame">
+            <div class="m-status-bar" id="v18StatusBar" style="background:#FF6A2B;color:#FFFFFF;">
+              <span>9:41</span>
+              <span style="font-size:10px;font-weight:600;opacity:0.85;">商务绩效优化 · V1.8</span>
+              <span>5G 92%</span>
+            </div>
+            <div class="m-viewport">
+              <div class="m-page active" id="v18PageMain">
+                <div class="m-scroll" id="v18MobileScroll">
+                  <div id="v18MobileRoot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 解决痛点与改版收益 -->
+          <div class="v14-pain-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:13px;font-weight:800;color:var(--text-1);">V1.8 商务绩效优化 · 解决痛点与价值</div>
+              <span style="font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:99px;">日/月/年可查</span>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">痛点 1 · 只能看当月汇总</strong><br>现有商务「绩效」页仅展示当月累计预计绩效，无法回溯历史月份及每日绩效波动走势。</div>
+              <div><strong style="color:#059669;">解法 · 绩效统计卡直出日历入口</strong><br>在顶部绩效卡右上角新增「商务绩效日历 ›」，一键进入按日/按月/按年全周期日历视图。</div>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">痛点 2 · 单日绩效核对不便</strong><br>商务复盘某一天的新客签约或激活绩效时缺少直观的日历定位与单日拆解视图。</div>
+              <div><strong style="color:#059669;">解法 · 日历网格 + 点击看当日明细</strong><br>复用成熟的「团队奖励日历」心智，点击任意日期即刻查看当日绩效来源与结算状态。</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 标准 4-Sheet 需求文档（100% 对齐全站 Excel A–F 规范） -->
+      <section class="excel-pane">
+        <div class="excel-card">
+          <div class="excel-toolbar" style="flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="v18SheetBtn1" onclick="v18SwitchDocSheet(1)">Sheet1 · 需求规则表 (A–F)</button>
+              <button class="btn btn-default" id="v18SheetBtn2" onclick="v18SwitchDocSheet(2)">Sheet2 · 接口与数据口径</button>
+              <button class="btn btn-default" id="v18SheetBtn3" onclick="v18SwitchDocSheet(3)">Sheet3 · 前端交互与数据流图</button>
+              <button class="btn btn-default" id="v18SheetBtn4" onclick="v18SwitchDocSheet(4)">Sheet4 · 视觉标注与切图交付</button>
+            </div>
+            <button class="btn btn-primary" onclick="exportV18Excel()">⬇ 导出 V1.8 规则表（UTF-8 BOM .xls）</button>
+          </div>
+          <div id="v18DocSheet1" class="excel-wrap">
+            <table class="excel-grid">
+              <thead>
+                <tr class="col-letters"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+                <tr class="col-headers">
+                  <th style="text-align:center;">#</th>
+                  <th style="width:12%;">所属模块</th>
+                  <th style="width:8%;">迭代类型</th>
+                  <th style="width:20%;">前端功能与展示字段</th>
+                  <th style="width:20%;">对应后台位置与接口字段</th>
+                  <th style="width:15%;">老数据兜底</th>
+                  <th style="width:25%;">具体需求规则与验收口径</th>
+                </tr>
+              </thead>
+              <tbody id="v18ExcelTbody"></tbody>
+            </table>
+          </div>
+          <div id="v18DocSheet2" style="display:none;padding:16px 18px;"></div>
+          <div id="v18DocSheet3" style="display:none;padding:16px 18px;"></div>
+          <div id="v18DocSheet4" style="display:none;padding:16px 18px;overflow-x:auto;"></div>
+        </div>
+      </section>
+    </main>
+
+
 
 
 
@@ -5930,6 +6304,16 @@ const VERSIONS_REGISTRY = [
     statusType: 'live',
     subtitle: '纯前端改版 · 顶部显性展示导师团 · 二级社群 Tag 横滑切换 · 下方承接用户/产出/列表实时同步',
     type: 'v17'
+  },
+  {
+    id: 'v1.8',
+    label: 'V1.8',
+    title: '商务绩效优化',
+    date: '2026-12',
+    status: '待开发',
+    statusType: 'live',
+    subtitle: '绩效统计板块新增「商务绩效日历」入口 · 支持按日/按月/按年查看绩效数据与单日明细',
+    type: 'v18'
   }
 ];
 
@@ -5954,7 +6338,8 @@ const REQUIREMENTS_CATALOG_SEED = [
   { id: 'REQ-07', ver: 'v1.4', verLabel: 'V1.4', mod: '首页改版（效率与视觉升级）', scope: '仅前端', status: '规划中', date: '2026-12-09', summary: '纯前端改版（线上通顶BN已实现，本次复用现有接口、0后台改动）：独立活动/公告1:1交替混排轮播(3.8s垂直滚动/0条隐藏/1条静止/按住暂停) + 商学院/活动中心环境光双卡5s错峰轮播 + 「常用」3态自适应工作台 + 探头双榜搜索实时过滤 + 找项目2列赛道收拢展开 + 右豹动态与OPC机构精简列表', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（社群与项目分析）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长文字墙，新增「达人社群」与「项目分析」双浮层入口；达人社群分卡展示社群与项目标签流；项目分析采用克制减色汇总卡+3列明细，并提示仅统计达人绑定在社群下所出单的项目且从绑定时间起计算。', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '待开发', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-10', ver: 'v1.7', verLabel: 'V1.7', mod: '导师首页优化（团与社群切换）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有导师团与社群接口，0后台改动）：移除顶部隐藏小字与⇆图标，显性展示导师所属「导师团」切换栏，选中后二级展示该团对应的「社群」Tag 横滑切换条，切换团或社群时下方承接人数、产出大卡、状态计数、达人列表与招募码实时同步切换。', targetMode: 'split', targetMpage: 'tools' }
+  { id: 'REQ-10', ver: 'v1.7', verLabel: 'V1.7', mod: '导师首页优化（团与社群切换）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有导师团与社群接口，0后台改动）：移除顶部隐藏小字与⇆图标，显性展示导师所属「导师团」切换栏，选中后二级展示该团对应的「社群」Tag 横滑切换条，切换团或社群时下方承接人数、产出大卡、状态计数、达人列表与招募码实时同步切换。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-11', ver: 'v1.8', verLabel: 'V1.8', mod: '商务绩效优化（商务绩效日历）', scope: 'C端+聚合接口', status: '待开发', date: '2026-12-21', summary: '商务「绩效」首页顶部绩效统计卡片右上角新增「商务绩效日历 ›」入口；参考团队奖励日历，独立日历页支持「日 / 月 / 年」三维度查看与下钻、左右翻月翻年，点击任意日期展示当日已结算/待结算明细。', targetMode: 'split', targetMpage: 'tools' }
 ];
 
 let REQUIREMENTS_CATALOG = JSON.parse(JSON.stringify(REQUIREMENTS_CATALOG_SEED));
@@ -6041,7 +6426,7 @@ function resetCatalogStatuses() {
 }
 
 let activeSideSection = 'version'; // 'version' | 'catalog' | 'spec'
-let activeVersionId = 'v1.7';
+let activeVersionId = 'v1.8';
 let catalogStatusFilter = '待开发';
 
 function toggleVersionSidebar() {
@@ -6087,6 +6472,7 @@ function openSidePanel(panel) {
   const v15 = document.getElementById('v15Workspace');
   const v16 = document.getElementById('v16Workspace');
   const v17 = document.getElementById('v17Workspace');
+  const v18 = document.getElementById('v18Workspace');
   const ph = document.getElementById('verPlaceholder');
   const cat = document.getElementById('reqCatalogView');
   const spec = document.getElementById('designSpecView');
@@ -6100,6 +6486,7 @@ function openSidePanel(panel) {
   if (v15) v15.style.display = 'none';
   if (v16) v16.style.display = 'none';
   if (v17) v17.style.display = 'none';
+  if (v18) v18.style.display = 'none';
   ph.style.display = 'none';
   cat.style.display = panel === 'catalog' ? 'block' : 'none';
   spec.style.display = panel === 'spec' ? 'block' : 'none';
@@ -6260,6 +6647,7 @@ function selectVersion(verId) {
   const v15 = document.getElementById('v15Workspace');
   const v16 = document.getElementById('v16Workspace');
   const v17 = document.getElementById('v17Workspace');
+  const v18 = document.getElementById('v18Workspace');
   const ph = document.getElementById('verPlaceholder');
   const cat = document.getElementById('reqCatalogView');
   const spec = document.getElementById('designSpecView');
@@ -6271,6 +6659,7 @@ function selectVersion(verId) {
   if (v15) v15.style.display = 'none';
   if (v16) v16.style.display = 'none';
   if (v17) v17.style.display = 'none';
+  if (v18) v18.style.display = 'none';
 
   if (v.type === 'placeholder') {
     ws.style.display = 'none';
@@ -6374,6 +6763,23 @@ function selectVersion(verId) {
     switcher.style.opacity = '1';
     switcher.style.pointerEvents = 'auto';
     renderV17All();
+  } else if (v.type === 'v18') {
+    ph.style.display = 'none';
+    ws.style.display = 'none';
+    if (v11) v11.style.display = 'none';
+    if (v12) v12.style.display = 'none';
+    if (v13) v13.style.display = 'none';
+    if (v14) v14.style.display = 'none';
+    if (v15) v15.style.display = 'none';
+    if (v16) v16.style.display = 'none';
+    if (v17) v17.style.display = 'none';
+    if (v18) {
+      v18.style.display = 'block';
+      v18.className = 'workspace mode-' + ui.globalMode;
+    }
+    switcher.style.opacity = '1';
+    switcher.style.pointerEvents = 'auto';
+    renderV18All();
   } else {
     ph.style.display = 'none';
     if (v11) v11.style.display = 'none';
@@ -8801,6 +9207,7 @@ function setGlobalMode(mode, btn) {
   const v15 = document.getElementById('v15Workspace');
   const v16 = document.getElementById('v16Workspace');
   const v17 = document.getElementById('v17Workspace');
+  const v18 = document.getElementById('v18Workspace');
   ws.className = 'workspace mode-' + mode;
   if (v11) v11.className = 'workspace mode-' + mode;
   if (v12) v12.className = 'workspace mode-' + mode;
@@ -8809,7 +9216,8 @@ function setGlobalMode(mode, btn) {
   if (v15) v15.className = 'workspace mode-' + mode;
   if (v16) v16.className = 'workspace mode-' + mode;
   if (v17) v17.className = 'workspace mode-' + mode;
-  if (mode === 'excel') { renderExcelTable(); renderV11Excel(); renderV12Excel(); renderV13Excel(); renderV14Excel(); renderV15Excel(); renderV16Excel(); renderV17Excel(); }
+  if (v18) v18.className = 'workspace mode-' + mode;
+  if (mode === 'excel') { renderExcelTable(); renderV11Excel(); renderV12Excel(); renderV13Excel(); renderV14Excel(); renderV15Excel(); renderV16Excel(); renderV17Excel(); renderV18Excel(); }
 }
 
 function toggleAnnotations(checked) {
@@ -14227,7 +14635,552 @@ function renderV17All() {
   renderV17Excel();
 }
 
-selectVersion('v1.7');
+// ==================== V1.8 · 商务绩效优化（商务绩效日历） ====================
+const V18_CAL_ICON_SVG = '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4.5" width="14" height="12.5" rx="2.5"/><path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14"/></svg>';
+
+const V18_DAILY_2026_12 = {
+  1: 816.73, 2: 598.49, 3: 482.54, 4: 635.48, 5: 580.63,
+  6: 1240.82, 7: 1695.87, 8: 896.53, 9: 781.70, 10: 680.08,
+  11: 454.72, 12: 569.67, 13: 854.92, 14: 789.73, 15: 734.84,
+  16: 651.40, 17: 627.17, 18: 614.74, 19: 740.83, 20: 832.48,
+  21: 520.28
+};
+
+const V18_DAILY_2026_11 = {
+  1: 420.10, 2: 380.50, 3: 510.20, 4: 690.00, 5: 445.80,
+  6: 512.30, 7: 620.40, 8: 710.15, 9: 480.60, 10: 530.90,
+  11: 890.40, 12: 615.20, 13: 540.00, 14: 498.50, 15: 630.80,
+  16: 580.25, 17: 495.60, 18: 720.10, 19: 610.30, 20: 545.90,
+  21: 460.20, 22: 590.40, 23: 680.15, 24: 515.80, 25: 470.50,
+  26: 640.20, 27: 585.40, 28: 510.60, 29: 490.80, 30: 542.30
+};
+
+const V18_MONTHLY_2026 = [
+  0, 0, 0, 0, 0, 0,
+  2840.50, 4120.80, 6280.40, 9450.25, 16888.25, 15759.65
+];
+const V18_MONTHLY_2025 = [
+  1240.00, 1580.50, 2110.20, 1980.00, 2450.80, 3120.40,
+  2890.60, 3410.00, 3860.50, 4120.80, 4690.20, 5180.60
+];
+
+const V18_STATE = {
+  page: 'home',       // 'home' | 'calendar'
+  calMode: 'day',     // 'day' | 'month' | 'year'
+  year: 2026,
+  month: 12,          // 1..12
+  selectedDay: 21,
+  docSheet: 1
+};
+
+function v18SetPage(page) {
+  V18_STATE.page = page;
+  document.getElementById('v18BtnPageHome')?.classList.toggle('btn-primary', page === 'home');
+  document.getElementById('v18BtnPageHome')?.classList.toggle('btn-default', page !== 'home');
+  document.getElementById('v18BtnPageCal')?.classList.toggle('btn-primary', page === 'calendar');
+  document.getElementById('v18BtnPageCal')?.classList.toggle('btn-default', page !== 'calendar');
+  document.getElementById('v18SimHome')?.classList.toggle('active', page === 'home');
+  document.getElementById('v18SimCal')?.classList.toggle('active', page === 'calendar');
+  const sb = document.getElementById('v18StatusBar');
+  if (sb) {
+    sb.style.background = page === 'calendar' ? '#FF6A2B' : '#FFFFFF';
+    sb.style.color = page === 'calendar' ? '#FFFFFF' : '#0F172A';
+  }
+  v18RenderAdmin();
+  v18RenderMobile();
+}
+
+function v18SetCalMode(mode) {
+  V18_STATE.calMode = mode;
+  document.getElementById('v18SimDay')?.classList.toggle('active', mode === 'day');
+  document.getElementById('v18SimMonth')?.classList.toggle('active', mode === 'month');
+  document.getElementById('v18SimYear')?.classList.toggle('active', mode === 'year');
+  v18RenderAdmin();
+  v18RenderMobile();
+}
+
+function v18ShiftPeriod(delta) {
+  if (V18_STATE.calMode === 'day') {
+    let m = V18_STATE.month + delta;
+    let y = V18_STATE.year;
+    if (m < 1) { m = 12; y -= 1; }
+    if (m > 12) { m = 1; y += 1; }
+    if (y > 2026 || (y === 2026 && m > 12)) { showToast('已是最新月份'); return; }
+    if (y < 2025) { showToast('暂无更早数据'); return; }
+    V18_STATE.year = y;
+    V18_STATE.month = m;
+    V18_STATE.selectedDay = (y === 2026 && m === 12) ? 21 : 1;
+  } else if (V18_STATE.calMode === 'month') {
+    const ny = V18_STATE.year + delta;
+    if (ny > 2026 || ny < 2025) { showToast('仅演示 2025–2026 年数据'); return; }
+    V18_STATE.year = ny;
+  }
+  v18RenderAdmin();
+  v18RenderMobile();
+}
+
+function v18GetDailyMap(y, m) {
+  if (y === 2026 && m === 12) return V18_DAILY_2026_12;
+  if (y === 2026 && m === 11) return V18_DAILY_2026_11;
+  const total = (y === 2026 ? V18_MONTHLY_2026 : V18_MONTHLY_2025)[m - 1] || 0;
+  if (!total) return {};
+  const map = {};
+  const days = new Date(y, m, 0).getDate();
+  const avg = total / days;
+  for (let d = 1; d <= days; d++) {
+    map[d] = +(avg * (0.75 + ((d * 17) % 50) / 100)).toFixed(2);
+  }
+  return map;
+}
+
+function v18RenderAdmin() {
+  const total2026 = V18_MONTHLY_2026.reduce((s, v) => s + v, 0);
+  const kpiEl = document.getElementById('v18AdminKpis');
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-lbl">需求改动范围</div><div class="kpi-val" style="color:var(--brand);font-size:16px;">C端新增日历页</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">2026年累计商务绩效</div><div class="kpi-val" style="font-size:17px;">¥${total2026.toFixed(2)}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">本月预计绩效 (12月)</div><div class="kpi-val" style="color:#FF5A1F;font-size:17px;">¥15759.65</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">当前真机视图</div><div class="kpi-val" style="font-size:15px;">${V18_STATE.page === 'home' ? '绩效首页' : '日历 · ' + (V18_STATE.calMode === 'day' ? '按日' : V18_STATE.calMode === 'month' ? '按月' : '按年')}</div></div>
+    `;
+  }
+}
+
+function v18RenderHomeMobile() {
+  return `
+    <div class="v18-phone-body">
+      <div class="v18-perf-hd">
+        <span style="font-size:17px;font-weight:800;color:#0F172A;">绩效</span>
+        <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
+      </div>
+
+      <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:12px;">
+        <!-- 绩效统计板块 + 新增「商务绩效日历」入口 -->
+        <div class="v18-hero-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:12px;opacity:0.92;font-weight:600;">本月预计绩效</span>
+            <button class="v18-cal-entry-btn" onclick="v18SetPage('calendar')">
+              ${V18_CAL_ICON_SVG}
+              <span>商务绩效日历 ›</span>
+            </button>
+          </div>
+          <div style="font-size:28px;font-weight:800;margin:6px 0 8px;font-variant-numeric:tabular-nums;letter-spacing:-0.6px;">¥15759.65</div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:11px;opacity:0.95;font-variant-numeric:tabular-nums;">
+            <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ADE80;margin-right:4px;"></span>已结算 ¥11252.82</span>
+            <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#FDE047;margin-right:4px;"></span>待结算 ¥3094.53</span>
+          </div>
+        </div>
+
+        <!-- 绩效来源拆解 -->
+        <div>
+          <div style="font-size:14.5px;font-weight:800;color:#0F172A;">绩效来源拆解</div>
+          <div style="font-size:11px;color:#94A3B8;margin:2px 0 8px;">这个月的绩效来自哪些动作 · 点击看明细</div>
+          <div class="v18-card" style="padding:4px 14px;">
+            <div class="v18-src-row" onclick="showToast('查看外部新来源贡献明细')">
+              <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF5A1F;margin-right:7px;"></span>外部新来源贡献</span>
+              <span style="font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥15759.65 ›</span>
+            </div>
+            <div class="v18-src-row">
+              <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#3B82F6;margin-right:7px;"></span>静默激活贡献</span>
+              <span style="font-weight:700;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥0.00 ›</span>
+            </div>
+            <div class="v18-src-row">
+              <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#3B82F6;margin-right:7px;"></span>留存/复购贡献</span>
+              <span style="font-weight:700;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥0.00 ›</span>
+            </div>
+            <div class="v18-src-row">
+              <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#E11D48;margin-right:7px;"></span>异常扣减/复核中</span>
+              <span style="font-weight:700;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥0.00 ›</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 绩效提升动作 -->
+        <div>
+          <div style="font-size:14.5px;font-weight:800;color:#0F172A;">绩效提升动作</div>
+          <div style="font-size:11px;color:#94A3B8;margin:2px 0 8px;">完成这些动作，会提高本月预计绩效</div>
+          <div class="v18-action-grid">
+            <div class="v18-action-card">
+              <div style="font-size:12px;font-weight:800;color:#0F172A;">新增有效客户</div>
+              <div style="font-size:20px;font-weight:800;color:#FF5A1F;margin:5px 0 3px;">3 位</div>
+              <div style="font-size:10px;color:#94A3B8;">本月绑定的新来源学员</div>
+              <span class="v18-action-pill">查看新客户 ›</span>
+            </div>
+            <div class="v18-action-card">
+              <div style="font-size:12px;font-weight:800;color:#0F172A;">推进首单</div>
+              <div style="font-size:20px;font-weight:800;color:#16A34A;margin:5px 0 3px;">67%</div>
+              <div style="font-size:10px;color:#94A3B8;">签约后已经出过单的占比</div>
+              <span class="v18-action-pill">去推进 ›</span>
+            </div>
+            <div class="v18-action-card">
+              <div style="font-size:12px;font-weight:800;color:#0F172A;">持续跟进</div>
+              <div style="font-size:20px;font-weight:800;color:#2563EB;margin:5px 0 3px;">100%</div>
+              <div style="font-size:10px;color:#94A3B8;">本月已跟进的新来源学员</div>
+              <span class="v18-action-pill">查看待跟进 ›</span>
+            </div>
+            <div class="v18-action-card">
+              <div style="font-size:12px;font-weight:800;color:#0F172A;">复核异常</div>
+              <div style="font-size:20px;font-weight:800;color:#E11D48;margin:5px 0 3px;">0%</div>
+              <div style="font-size:10px;color:#94A3B8;">风险/复核客户的占比</div>
+              <span class="v18-action-pill">查看复核 ›</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本月绩效贡献客户 -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:14.5px;font-weight:800;color:#0F172A;">本月绩效贡献客户</span>
+            <div style="display:flex;gap:5px;">
+              <span style="font-size:10.5px;padding:2px 8px;border-radius:99px;background:#F1F5F9;color:#64748B;">近7天</span>
+              <span style="font-size:10.5px;padding:2px 8px;border-radius:99px;background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;">近30天</span>
+            </div>
+          </div>
+          <div class="v18-card" style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <span style="font-size:12px;font-weight:800;color:#94A3B8;">1</span>
+              <span style="width:32px;height:32px;border-radius:8px;background:#E2E8F0;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#475569;">罚</span>
+              <div>
+                <div style="display:flex;align-items:center;gap:5px;"><span style="font-size:13px;font-weight:800;">罚玲</span><span class="v15-status-pill">跟进中</span></div>
+                <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">近30天有效产出 ¥115437.77</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px;color:#94A3B8;">预计绩效</div>
+              <div style="font-size:13.5px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥6349.08</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="v17-dock">
+        <span>客户</span>
+        <span style="color:#FF5A1F;font-weight:800;">绩效</span>
+        <span>我的</span>
+      </div>
+    </div>
+  `;
+}
+
+function v18RenderCalendarMobile() {
+  const y = V18_STATE.year;
+  const m = V18_STATE.month;
+  const totalAll = V18_MONTHLY_2026.reduce((s, v) => s + v, 0) + V18_MONTHLY_2025.reduce((s, v) => s + v, 0);
+  const monthlyArr = y === 2026 ? V18_MONTHLY_2026 : V18_MONTHLY_2025;
+  const curMonthTotal = monthlyArr[m - 1] || 0;
+  const curYearTotal = monthlyArr.reduce((s, v) => s + v, 0);
+
+  let bodyHtml = '';
+  if (V18_STATE.calMode === 'day') {
+    const dailyMap = v18GetDailyMap(y, m);
+    const firstWeekday = new Date(y, m - 1, 1).getDay();
+    const totalDays = new Date(y, m, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < firstWeekday; i++) cells.push('<div></div>');
+    for (let d = 1; d <= totalDays; d++) {
+      const isFuture = (y === 2026 && m === 12 && d > 21);
+      const isToday = (y === 2026 && m === 12 && d === 21);
+      const amt = isFuture ? 0 : (dailyMap[d] || 0);
+      const isSel = V18_STATE.selectedDay === d && !isFuture;
+      cells.push(`
+        <div class="v18-day-cell ${amt > 0 ? 'has-val' : ''} ${isFuture ? 'future' : ''} ${isSel ? 'selected' : ''}" ${!isFuture ? `onclick="V18_STATE.selectedDay=${d};v18RenderMobile();"` : ''}>
+          <span class="v18-day-num">${isToday ? '今天' : d}</span>
+          ${amt > 0 ? `<span class="v18-day-amt">${amt.toFixed(2)}</span>` : ''}
+        </div>
+      `);
+    }
+    const selAmt = dailyMap[V18_STATE.selectedDay] || 0;
+    const settled = +(selAmt * 0.72).toFixed(2);
+    const pending = +(selAmt - settled).toFixed(2);
+    bodyHtml = `
+      <div style="margin-top:10px;font-size:12.5px;color:#475569;">
+        本月绩效(元) <strong style="font-size:15.5px;color:#FF5A1F;margin-left:4px;font-variant-numeric:tabular-nums;">${curMonthTotal.toFixed(2)}</strong>
+      </div>
+      <div class="v18-cal-weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+      <div class="v18-cal-grid">${cells.join('')}</div>
+      ${selAmt > 0 ? `
+        <div class="v18-day-detail">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-weight:700;color:#0F172A;">
+            <span>${y}年${m}月${V18_STATE.selectedDay}日${y === 2026 && m === 12 && V18_STATE.selectedDay === 21 ? '（今天）' : ''} 绩效明细</span>
+            <span style="color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥${selAmt.toFixed(2)}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:#64748B;font-variant-numeric:tabular-nums;">
+            <span>已结算 ¥${settled.toFixed(2)} · 待结算 ¥${pending.toFixed(2)}</span>
+            <span>外部新来源 100%</span>
+          </div>
+        </div>
+      ` : ''}
+    `;
+  } else if (V18_STATE.calMode === 'month') {
+    bodyHtml = `
+      <div style="margin-top:10px;font-size:12.5px;color:#475569;">
+        ${y}年累计绩效(元) <strong style="font-size:15.5px;color:#FF5A1F;margin-left:4px;font-variant-numeric:tabular-nums;">${curYearTotal.toFixed(2)}</strong>
+      </div>
+      <div class="v18-month-grid">
+        ${monthlyArr.map((val, idx) => `
+          <div class="v18-month-cell ${val === 0 ? 'empty' : ''}" onclick="V18_STATE.month=${idx + 1};V18_STATE.selectedDay=${y === 2026 && idx + 1 === 12 ? 21 : 1};v18SetCalMode('day');">
+            <div style="font-size:12.5px;font-weight:800;color:${val > 0 ? '#0F172A' : '#94A3B8'};">${idx + 1}月</div>
+            <div style="font-size:11px;font-weight:700;color:${val > 0 ? '#FF5A1F' : '#CBD5E1'};margin-top:4px;font-variant-numeric:tabular-nums;">${val > 0 ? val.toFixed(2) : '0.00'}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:#94A3B8;text-align:center;">点击任意月份可下钻查看当月每日绩效</div>
+    `;
+  } else {
+    const y2026 = V18_MONTHLY_2026.reduce((s, v) => s + v, 0);
+    const y2025 = V18_MONTHLY_2025.reduce((s, v) => s + v, 0);
+    bodyHtml = `
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px;">
+        ${[
+          { yr: 2026, val: y2026, sub: '1月–12月（含本月预计）' },
+          { yr: 2025, val: y2025, sub: '全年已结算累计' }
+        ].map(item => `
+          <div onclick="V18_STATE.year=${item.yr};v18SetCalMode('month');" style="display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:12px;background:#FFF7F4;border:1px solid #FFE4D6;cursor:pointer;">
+            <div>
+              <div style="font-size:14.5px;font-weight:800;color:#0F172A;">${item.yr}年</div>
+              <div style="font-size:11px;color:#64748B;margin-top:2px;">${item.sub}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:16px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">¥${item.val.toFixed(2)}</div>
+              <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">查看各月 ›</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="v18-cal-page">
+      <div class="v18-cal-nav">
+        <button class="v18-cal-back" onclick="v18SetPage('home')">‹</button>
+        <span style="font-size:15.5px;font-weight:800;">商务绩效日历</span>
+        <div class="v15-wx-capsule" style="background:rgba(255,255,255,0.22);border-color:rgba(255,255,255,0.35);color:#FFFFFF;"><span>•••</span><span style="opacity:0.4;">|</span><span>◎</span></div>
+      </div>
+
+      <div style="padding:0 12px;display:flex;flex-direction:column;gap:10px;">
+        <!-- 顶部累计商务绩效白卡 -->
+        <div class="v18-card" style="padding:15px 16px;">
+          <div style="font-size:12px;color:#64748B;font-weight:600;">累计商务绩效(元)</div>
+          <div style="font-size:26px;font-weight:800;color:#0F172A;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-0.5px;">${totalAll.toFixed(2)}</div>
+        </div>
+
+        <!-- 主体日历白卡 -->
+        <div class="v18-card" style="padding:13px 12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="v18-cal-seg">
+              <button class="v18-cal-seg-btn ${V18_STATE.calMode === 'day' ? 'active' : ''}" onclick="v18SetCalMode('day')">日</button>
+              <button class="v18-cal-seg-btn ${V18_STATE.calMode === 'month' ? 'active' : ''}" onclick="v18SetCalMode('month')">月</button>
+              <button class="v18-cal-seg-btn ${V18_STATE.calMode === 'year' ? 'active' : ''}" onclick="v18SetCalMode('year')">年</button>
+            </div>
+            ${V18_STATE.calMode !== 'year' ? `
+              <div class="v18-cal-picker">
+                <button class="v18-cal-arrow" onclick="v18ShiftPeriod(-1)">◂</button>
+                <span style="font-variant-numeric:tabular-nums;">${V18_STATE.calMode === 'day' ? y + '年' + m + '月' : y + '年'}</span>
+                <button class="v18-cal-arrow" onclick="v18ShiftPeriod(1)">▸</button>
+              </div>
+            ` : `<span style="font-size:11.5px;color:#94A3B8;">历年汇总</span>`}
+          </div>
+          ${bodyHtml}
+        </div>
+
+        <div style="text-align:center;padding:18px 0 4px;">
+          <div style="font-size:13px;font-weight:800;color:#94A3B8;letter-spacing:1px;">右豹</div>
+          <div style="font-size:10px;color:#CBD5E1;margin-top:2px;">有网的地方就有工作</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function v18RenderMobile() {
+  const root = document.getElementById('v18MobileRoot');
+  if (!root) return;
+  root.innerHTML = V18_STATE.page === 'home' ? v18RenderHomeMobile() : v18RenderCalendarMobile();
+}
+
+// ==================== V1.8 标准 4-Sheet 需求文档（对齐 A–F 规范） ====================
+const V18_EXCEL_RULES = [
+  {
+    mod: '商务绩效首页 · 日历入口',
+    type: '新增',
+    front: '在商务「绩效」首页顶部橙色绩效统计卡片右上角新增玻璃态胶囊入口「商务绩效日历 ›」（带日历线性图标），点击跳转「商务绩效日历」独立二级页。',
+    back: '纯前端新增入口；复用现有商务绩效首页接口。',
+    fallback: '本月预计绩效为 0.00 时入口仍正常展示，便于商务回溯历史月份绩效。',
+    rule: '按钮采用半透明白底玻璃态（rgba(255,255,255,0.22) + 1px 描边 + 白字），高 26px、圆角 99px，与左侧「本月预计绩效」水平对齐。'
+  },
+  {
+    mod: '商务绩效日历 · 累计顶卡与维度切换',
+    type: '新增',
+    front: '参考「团队奖励日历」布局：顶部返回导航 + 「累计商务绩效(元)」纯白汇总卡 + 主体白卡内「日 / 月 / 年」分段切换器与「◂ YYYY年MM月 ▸」翻页器。',
+    back: '新增/复用商务绩效按日、按月、按年聚合统计接口（入参 dimension=day|month|year, year, month）。',
+    fallback: '无历史绩效数据的月份/日期不渲染金额（或月视图展示 0.00 浅灰态）；不允许向未来月份翻页。',
+    rule: '① 默认进入「日」视图展示当前自然月；② 顶部金额与日历内所有数值强制启用 tabular-nums 等宽对齐；③ 品牌视觉统一采用右豹暖橙体系（#FF5A1F / #FFF7F4）。'
+  },
+  {
+    mod: '商务绩效日历 · 按日/按月钻取与单日明细',
+    type: '新增',
+    front: '「日」视图 7 列标准月历网格（今日标「今天」，有绩效日期浅暖橙底 + 橙色金额，点击任意日期展开当日已结算/待结算与来源明细）；「月」视图 3×4 12个月网格；「年」视图历年卡片。',
+    back: '单日点击读取当日已结算、待结算及绩效来源拆解字段。',
+    fallback: '未来日期置灰不可点击；当日绩效为 0 时不展开明细条。',
+    rule: '支持完整下钻链路：年视图点击年份 → 切换至该年「月」视图；月视图点击任意月份 → 切换至该月「日」视图；日视图点击日期 → 卡片底部联动展示当日绩效明细。'
+  }
+];
+
+function v18SwitchDocSheet(n) {
+  V18_STATE.docSheet = n;
+  [1, 2, 3, 4].forEach(i => {
+    const p = document.getElementById('v18DocSheet' + i);
+    const b = document.getElementById('v18SheetBtn' + i);
+    if (p) p.style.display = i === n ? 'block' : 'none';
+    if (b) b.className = i === n ? 'btn btn-primary' : 'btn btn-default';
+  });
+}
+
+function v18DownloadCalIconSvg() {
+  const blob = new Blob([V18_CAL_ICON_SVG], { type: 'image/svg+xml;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'v18_icon_biz_calendar.svg';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已下载切图：v18_icon_biz_calendar.svg');
+}
+
+function renderV18Excel() {
+  const tb = document.getElementById('v18ExcelTbody');
+  if (tb) {
+    tb.innerHTML = V18_EXCEL_RULES.map((r, i) => `
+      <tr>
+        <td class="row-num">${i + 1}</td>
+        <td style="font-weight:700;color:var(--text-1);">${r.mod}</td>
+        <td><span class="iter-tag ${r.type === '新增' ? '' : 'mod'}">${r.type}</span></td>
+        <td>${r.front}</td>
+        <td>${r.back}</td>
+        <td>${r.fallback}</td>
+        <td>${r.rule}</td>
+      </tr>
+    `).join('');
+  }
+
+  const s2 = document.getElementById('v18DocSheet2');
+  if (s2) {
+    s2.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 8px;">① 商务绩效日历聚合接口（复用/扩展现有绩效汇总）</h4>
+          <table class="admin-tbl">
+            <thead><tr><th>接口路径</th><th>入参</th><th>返回核心字段</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET /api/biz/perf/calendar</code></td><td><code>dimension=day|month|year</code>, <code>year</code>, <code>month</code></td><td><code>total_amount</code>（累计）、<code>period_amount</code>（当月/当年）、<code>items[]</code>（日期/金额/已结算/待结算）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 8px;">② 数据口径说明</h4>
+          <table class="admin-tbl">
+            <thead><tr><th>字段</th><th>计算口径</th></tr></thead>
+            <tbody>
+              <tr><td><strong>当日/当月绩效</strong></td><td>与商务绩效首页一致（外部新来源 + 静默激活 + 留存复购 - 异常扣减）</td></tr>
+              <tr><td><strong>今天标记</strong></td><td>服务端/客户端自然日匹配当日，显示「今天」且支持查看当日实时预计绩效</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  const s3 = document.getElementById('v18DocSheet3');
+  if (s3) {
+    s3.innerHTML = `
+      <div class="v13-spec-card" style="overflow-x:auto;">
+        <h4 style="margin:0 0 10px;">V1.8 商务绩效日历 · 页面跳转与 日/月/年 钻取流程图</h4>
+        <svg viewBox="0 0 900 220" width="100%" style="min-width:740px;display:block;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0;" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="v18arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#FF5A1F"/></marker></defs>
+          <rect x="20" y="70" width="175" height="66" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="107" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">商务「绩效」首页</text>
+          <text x="107" y="116" text-anchor="middle" font-size="10.5" fill="#64748B">橙卡右上「商务绩效日历 ›」</text>
+
+          <rect x="240" y="70" width="185" height="66" rx="10" fill="#FFF4ED" stroke="#FF5A1F"/>
+          <text x="332" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#FF5A1F">商务绩效日历（日视图）</text>
+          <text x="332" y="116" text-anchor="middle" font-size="10.5" fill="#9A3412">7列月历 · 点击日期看当日明细</text>
+
+          <rect x="470" y="70" width="185" height="66" rx="10" fill="#EFF6FF" stroke="#3B82F6"/>
+          <text x="562" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">切换「月」视图</text>
+          <text x="562" y="116" text-anchor="middle" font-size="10.5" fill="#3B82F6">1–12月汇总 · 点月份钻取日视图</text>
+
+          <rect x="700" y="70" width="180" height="66" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+          <text x="790" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">切换「年」视图</text>
+          <text x="790" y="116" text-anchor="middle" font-size="10.5" fill="#059669">历年汇总 · 点年份钻取月视图</text>
+
+          <path d="M195 103 L240 103" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v18arr)"/>
+          <path d="M425 103 L470 103" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v18arr)"/>
+          <path d="M655 103 L700 103" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v18arr)"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  const s4 = document.getElementById('v18DocSheet4');
+  if (s4) {
+    const tokens = [
+      { name: '日历顶部品牌橙渐变', hex: '#FF6A2B', sub: 'linear-gradient(180deg,#FF6A2B,#FF8E53,#FFF2EA)' },
+      { name: '有绩效日期浅橙底', hex: '#FFF7F4', sub: '选中边框 #FF5A1F · 金额 #FF5A1F' },
+      { name: '未来/无数据日期灰', hex: '#CBD5E1', sub: '无底色 · 不可点击' },
+      { name: '入口玻璃态胶囊', hex: '#FFFFFF', sub: 'rgba(255,255,255,0.22) + 1px 描边' }
+    ];
+    s4.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 10px;">① V1.8 商务绩效日历色板令牌（点击复制 HEX）</h4>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;">
+            ${tokens.map(t => `
+              <div onclick="v14CopyToken('${t.hex}')" style="min-width:0;cursor:pointer;border:1px solid #E2E8F0;border-radius:10px;padding:10px;background:#FFFFFF;display:flex;align-items:center;gap:10px;">
+                <span style="width:36px;height:36px;border-radius:8px;background:${t.hex};border:1px solid rgba(15,23,42,0.12);flex-shrink:0;"></span>
+                <div style="min-width:0;">
+                  <div style="font-size:12px;font-weight:700;color:#0F172A;">${t.name}</div>
+                  <div style="font-size:11px;color:#FF5A1F;font-weight:700;">${t.hex}</div>
+                  <div style="font-size:10px;color:#64748B;">${t.sub}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="v13-spec-card">
+          <h4 style="margin:0 0 10px;">② 矢量图标切图（点击直接下载 .svg）</h4>
+          <div style="display:flex;align-items:center;gap:14px;border:1px solid #E2E8F0;border-radius:12px;padding:12px;background:#FFFFFF;max-width:320px;">
+            <span style="width:42px;height:42px;border-radius:11px;background:#FFF4ED;color:#FF5A1F;display:inline-flex;align-items:center;justify-content:center;">${V18_CAL_ICON_SVG}</span>
+            <div style="flex:1;">
+              <div style="font-size:12.5px;font-weight:700;color:#0F172A;">商务绩效日历图标</div>
+              <div style="font-size:10.5px;color:#64748B;margin:2px 0 6px;">20 × 20 viewBox · stroke 1.8</div>
+              <button class="btn btn-default" style="font-size:11px;padding:4px 10px;" onclick="v18DownloadCalIconSvg()">↓ 下载 v18_icon_biz_calendar.svg</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function exportV18Excel() {
+  const htmlTable = `<html><head><meta charset="UTF-8" /></head><body><table border="1"><thead><tr style="background:#F1F5F9;font-weight:bold;"><th>所属模块</th><th>迭代类型</th><th>前端功能与展示字段</th><th>对应后台位置与接口字段</th><th>老数据兜底</th><th>具体需求规则与验收口径</th></tr></thead><tbody>${
+    V18_EXCEL_RULES.map(r => `<tr><td>${v14Esc(r.mod)}</td><td>${v14Esc(r.type)}</td><td>${v14Esc(r.front)}</td><td>${v14Esc(r.back)}</td><td>${v14Esc(r.fallback)}</td><td>${v14Esc(r.rule)}</td></tr>`).join('')
+  }</tbody></table></body></html>`;
+  const blob = new Blob(['\uFEFF' + htmlTable], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '右豹V1.8_商务绩效优化_需求规则表.xls';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已导出 V1.8 需求规则表（UTF-8 BOM .xls）');
+}
+
+function renderV18All() {
+  v18SetPage(V18_STATE.page);
+  renderV18Excel();
+}
+
+selectVersion('v1.8');
 </script>
 </body>
 </html>
