@@ -5429,11 +5429,13 @@ function syncVersionBadgesFromCatalog() {
     const reqs = REQUIREMENTS_CATALOG.filter(r => r.ver === v.id);
     if (!reqs.length) return;
     const allDone = reqs.every(r => r.status === '已上线');
-    const anyDev = reqs.some(r => r.status === '开发中' || r.status === '测试中');
-    const anyReview = reqs.some(r => r.status === '待开发');
+    const anyTest = reqs.some(r => r.status === '测试中');
+    const anyDev = reqs.some(r => r.status === '开发中');
+    const anyTodo = reqs.some(r => r.status === '待开发');
     if (allDone) { v.status = '已上线'; v.statusType = 'live'; }
+    else if (anyTest) { v.status = '测试中'; v.statusType = 'live'; }
     else if (anyDev) { v.status = '开发中'; v.statusType = 'live'; }
-    else if (anyReview) { v.status = '待开发'; v.statusType = 'live'; }
+    else if (anyTodo) { v.status = '待开发'; v.statusType = 'live'; }
     else { v.status = reqs[0].status; v.statusType = 'plan'; }
   });
 }
@@ -5475,8 +5477,12 @@ function updateSideNavActive() {
 function renderVersionTree() {
   syncVersionBadgesFromCatalog();
   updateSideNavActive();
-  document.getElementById('verTotalCount').textContent = `${VERSIONS_REGISTRY.length} 个版本`;
-  document.getElementById('versionTree').innerHTML = VERSIONS_REGISTRY.map(v => `
+  const visibleVers = VERSIONS_REGISTRY.filter(v => v.status !== '已上线');
+  const onlineCnt = VERSIONS_REGISTRY.length - visibleVers.length;
+  document.getElementById('verTotalCount').textContent = onlineCnt > 0
+    ? `${visibleVers.length} 个进行中 · ${onlineCnt} 已上线`
+    : `${visibleVers.length} 个版本`;
+  document.getElementById('versionTree').innerHTML = visibleVers.length ? visibleVers.map(v => `
     <button class="ver-card ${activeSideSection === 'version' && activeVersionId === v.id ? 'active' : ''}" onclick="selectVersion('${v.id}')">
       <div class="ver-card-top">
         <span class="ver-name">${v.label} · ${v.title}</span>
@@ -5484,7 +5490,11 @@ function renderVersionTree() {
       </div>
       <div class="ver-meta">${v.date} · ${v.subtitle}</div>
     </button>
-  `).join('');
+  `).join('') : `
+    <div style="padding:16px 12px;text-align:center;font-size:12px;color:var(--text-3);background:#F8FAFC;border:1px dashed var(--border);border-radius:10px;line-height:1.6;">
+      当前所有版本均已上线<br>请从「需求目录」查看历史原型
+    </div>
+  `;
 }
 
 function openSidePanel(panel) {
@@ -5535,7 +5545,7 @@ function renderReqCatalog() {
       <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <div>
           <div style="font-size:15.5px;font-weight:700;color:var(--text-1);">移动端版本需求目录</div>
-          <div style="font-size:12px;color:var(--text-3);margin-top:2px;">支持直接切换每条需求的迭代状态（自动保存在本地浏览器，并实时联动左侧版本状态标）</div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:2px;">支持直接切换每条需求的迭代状态（已上线的版本将自动从左侧栏隐藏，仅通过此处「查看原型 ›」进入）</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           ${statuses.map(s => `<button class="excel-chip ${catalogStatusFilter === s ? 'active' : ''}" onclick="catalogStatusFilter='${s}';renderReqCatalog();">${s}</button>`).join('')}
