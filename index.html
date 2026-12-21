@@ -5419,8 +5419,36 @@ let REQUIREMENTS_CATALOG = JSON.parse(JSON.stringify(REQUIREMENTS_CATALOG_SEED))
       const mapped = saved[r.id] === '当前评审' ? '待开发' : saved[r.id];
       if (mapped && CATALOG_STATUS_META[mapped]) r.status = mapped;
     });
+    // 支持通过 URL 参数 ?st=REQ-01:已上线,REQ-02:开发中 跨设备同步状态
+    const stParam = new URLSearchParams(window.location.search).get('st');
+    if (stParam) {
+      let changed = false;
+      stParam.split(',').forEach(pair => {
+        const [id, st] = pair.split(':');
+        const item = REQUIREMENTS_CATALOG.find(x => x.id === id);
+        if (item && st && CATALOG_STATUS_META[st]) {
+          item.status = st;
+          changed = true;
+        }
+      });
+      if (changed) saveCatalogStatuses();
+    }
   } catch (e) {}
 })();
+
+function copyCatalogShareLink() {
+  const stVal = REQUIREMENTS_CATALOG.map(r => `${r.id}:${r.status}`).join(',');
+  const url = new URL(window.location.href);
+  url.searchParams.set('st', stVal);
+  if (navigator.clipboard) navigator.clipboard.writeText(url.toString()).catch(() => {});
+  showToast('已复制带当前状态的分享链接，发给他人打开即同步');
+}
+
+function copyCatalogStatusSummary() {
+  const txt = '请将以下需求状态同步写入源码并发布线上：\n' + REQUIREMENTS_CATALOG.map(r => `${r.id} (${r.verLabel} ${r.mod}): ${r.status}`).join('\n');
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+  showToast('已复制当前状态清单，直接粘贴发给我即可写入源码上线');
+}
 
 function saveCatalogStatuses() {
   try {
@@ -5555,7 +5583,9 @@ function renderReqCatalog() {
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           ${statuses.map(s => `<button class="excel-chip ${catalogStatusFilter === s ? 'active' : ''}" onclick="catalogStatusFilter='${s}';renderReqCatalog();">${s}</button>`).join('')}
-          <button class="btn btn-default" style="height:28px;font-size:11.5px;margin-left:4px;" onclick="resetCatalogStatuses()">↺ 重置状态</button>
+          <button class="btn btn-default" style="height:28px;font-size:11.5px;margin-left:4px;" onclick="copyCatalogShareLink()">🔗 复制同步链接</button>
+          <button class="btn btn-default" style="height:28px;font-size:11.5px;" onclick="copyCatalogStatusSummary()">📋 复制状态发AI上线</button>
+          <button class="btn btn-default" style="height:28px;font-size:11.5px;" onclick="resetCatalogStatuses()">↺ 重置状态</button>
         </div>
       </div>
       <div class="table-wrap">
