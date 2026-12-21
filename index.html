@@ -4407,7 +4407,7 @@
               <option value="0">已停用</option>
               <option value="none">未配置二维码</option>
             </select>
-            <input class="ctl-inp" id="v16SearchInp" placeholder="搜索 V3 合伙人昵称 / UID / 社群名称" oninput="v16RenderAdmin()" style="min-width:230px;">
+            <input class="ctl-inp" id="v16SearchInp" placeholder="搜索 V3 合伙人昵称 / 右豹ID / 社群名称" oninput="v16RenderAdmin()" style="min-width:240px;">
             <button class="btn btn-default" style="margin-left:auto;" onclick="v16ResetFilter()">重置</button>
           </div>
 
@@ -4522,9 +4522,9 @@
           <div class="modal-bd" style="display:flex;flex-direction:column;gap:12px;">
             <input type="hidden" id="v16EditUid">
             <div>
-              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">选择 V3 生态合伙人 <span style="color:var(--danger);">*</span></label>
-              <select class="ctl-sel" id="v16UserSel" style="width:100%;"></select>
-              <div style="font-size:11px;color:#9333EA;margin-top:4px;">系统已自动过滤：仅支持 V3 OPC生态合伙人 配置交流社群，V1/V2 不可选。</div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">V3 右豹ID <span style="color:var(--danger);">*</span></label>
+              <input class="ctl-inp" id="v16UserIdInp" style="width:100%;" placeholder="请输入 V3 生态合伙人的右豹ID（如：100801、100816、100839）" oninput="v16CheckUserIdInput()">
+              <div id="v16UserIdHint" style="font-size:11px;color:var(--text-3);margin-top:4px;">输入右豹ID 后系统自动校验身份，仅 V3 生态合伙人可配置。</div>
             </div>
             <div>
               <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">交流社群名称 <span style="color:var(--danger);">*</span></label>
@@ -12370,7 +12370,7 @@ function v16RenderAdmin() {
               <span class="st-pill" style="background:#FAF5FF;color:#9333EA;font-weight:800;">V3</span>
               <div>
                 <div style="font-weight:700;color:var(--text-1);">${v14Esc(p.name)}</div>
-                <div style="font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;">UID: ${p.uid}</div>
+                <div style="font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;">右豹ID: ${p.uid}</div>
               </div>
             </div>
           </td>
@@ -12411,15 +12411,40 @@ function v16ToggleStatus(uid) {
   showToast(p.status === 1 ? '已启用交流社群并同步 C 端' : '已停用，C 端入口已自动隐藏');
 }
 
-function v16OpenGroupModal(uid) {
-  const sel = document.getElementById('v16UserSel');
-  if (sel) {
-    sel.innerHTML = V16_V3_PARTNERS.map(p => `<option value="${p.uid}">[V3 生态合伙人] ${v14Esc(p.name)} (UID: ${p.uid})</option>`).join('');
+function v16CheckUserIdInput() {
+  const inp = document.getElementById('v16UserIdInp');
+  const hint = document.getElementById('v16UserIdHint');
+  if (!inp || !hint) return;
+  const val = inp.value.trim();
+  if (!val) {
+    hint.style.color = 'var(--text-3)';
+    hint.textContent = '输入右豹ID 后系统自动校验身份，仅 V3 生态合伙人可配置。';
+    return;
   }
-  const target = uid ? V16_V3_PARTNERS.find(x => x.uid === uid) : V16_V3_PARTNERS[0];
+  const hit = V16_V3_PARTNERS.find(x => x.uid === val);
+  if (hit) {
+    hint.style.color = '#059669';
+    hint.textContent = `✓ 已校验通过：V3 生态合伙人「${hit.name}」（右豹ID: ${hit.uid}）`;
+  } else if (val === '200102' || val === '300208') {
+    hint.style.color = '#E11D48';
+    hint.textContent = `✕ 该右豹ID 当前身份为 ${val === '200102' ? 'V2' : 'V1'}，仅 V3 生态合伙人支持配置交流社群。`;
+  } else {
+    hint.style.color = '#D97706';
+    hint.textContent = '未匹配到已有 V3 示例（示例 V3 右豹ID：100801 / 100816 / 100839），保存时后端将校验其是否为 V3。';
+  }
+}
+
+function v16OpenGroupModal(uid) {
+  const target = uid ? V16_V3_PARTNERS.find(x => x.uid === uid) : null;
   document.getElementById('v16ModalTitle').textContent = target && target.groupName ? '编辑 V3 推荐人交流社群' : '配置 V3 推荐人交流社群';
   document.getElementById('v16EditUid').value = target ? target.uid : '';
-  if (sel && target) sel.value = target.uid;
+  const idInp = document.getElementById('v16UserIdInp');
+  if (idInp) {
+    idInp.value = target ? target.uid : '';
+    idInp.readOnly = !!(target && target.uid);
+    idInp.style.background = idInp.readOnly ? '#F8FAFC' : '#FFFFFF';
+  }
+  v16CheckUserIdInput();
   document.getElementById('v16GroupNameInp').value = target ? (target.groupName || '') : '';
   document.getElementById('v16StatusSel').value = target && target.groupName ? String(target.status) : '1';
   V16_STATE.pendingQrData = target && target.qrUrl ? target.qrUrl : V16_DEFAULT_QR;
@@ -12458,13 +12483,19 @@ function v16UseSampleQr() {
 }
 
 function v16SaveGroup() {
-  const uid = document.getElementById('v16UserSel').value;
+  const uid = (document.getElementById('v16UserIdInp')?.value || '').trim();
   const groupName = document.getElementById('v16GroupNameInp').value.trim();
   const status = Number(document.getElementById('v16StatusSel').value);
+  if (!uid) { showToast('请输入 V3 生态合伙人的右豹ID'); return; }
+  if (uid === '200102' || uid === '300208') { showToast('校验拦截：该右豹ID 非 V3 生态合伙人，不可配置'); return; }
   if (!groupName) { showToast('请填写交流社群名称'); return; }
   if (!V16_STATE.pendingQrData) { showToast('请上传交流社群二维码'); return; }
-  const p = V16_V3_PARTNERS.find(x => x.uid === uid);
-  if (!p || p.level !== 'V3') { showToast('仅 V3 生态合伙人支持配置交流社群'); return; }
+  let p = V16_V3_PARTNERS.find(x => x.uid === uid);
+  if (!p) {
+    p = { uid, name: 'V3合伙人_' + uid.slice(-4), level: 'V3', groupName: '', qrUrl: '', status: 1, updatedBy: '运营小豹', updatedAt: '2026-12-21 13:58' };
+    V16_V3_PARTNERS.unshift(p);
+  }
+  if (p.level !== 'V3') { showToast('仅 V3 生态合伙人支持配置交流社群'); return; }
   p.groupName = groupName;
   p.qrUrl = V16_STATE.pendingQrData;
   p.status = status;
@@ -12513,9 +12544,8 @@ function v16OpenQrModal() {
   card.innerHTML = `
     <div class="v16-qr-hd">
       <button style="position:absolute;top:10px;right:10px;border:none;background:rgba(255,255,255,0.85);width:26px;height:26px;border-radius:50%;cursor:pointer;color:#64748B;font-size:15px;" onclick="v16CloseQrModal()">×</button>
-      <div style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#9333EA;background:#FFFFFF;border:1px solid #E9D5FF;padding:2px 9px;border-radius:99px;margin-bottom:6px;">V3 生态合伙人专属社群</div>
-      <div style="font-size:15.5px;font-weight:800;color:#0F172A;padding:0 12px;">${v14Esc(ref.groupName)}</div>
-      <div style="font-size:11px;color:#64748B;margin-top:3px;">推荐人：${v14Esc(ref.name)}</div>
+      <div style="font-size:15.5px;font-weight:800;color:#0F172A;padding:0 18px;">${v14Esc(ref.groupName)}</div>
+      <div style="font-size:11.5px;color:#64748B;margin-top:4px;">推荐人：${v14Esc(ref.name)}</div>
     </div>
     <div style="padding:0 18px 18px;">
       <div class="v16-qr-box"><img src="${ref.qrUrl}" alt="交流社群二维码"></div>
@@ -12660,7 +12690,7 @@ const V16_EXCEL_RULES = [
   {
     mod: 'C 端 · 交流社群二维码弹窗',
     type: '新增',
-    front: '点击入口弹出居中弹窗（最大宽 300px）：顶部展示「V3 生态合伙人专属社群」徽标 + 群名称 + 推荐人昵称；中部 176×176 高清二维码；底部长按识别提示与「保存群二维码」品牌橙主按钮。',
+    front: '点击入口弹出居中弹窗（最大宽 300px）：顶部展示群名称与推荐人昵称；中部 176×176 高清二维码；底部长按识别提示与「保存群二维码」品牌橙主按钮。',
     back: '读取 direct_referrer_group.group_name 与 direct_referrer_group.qr_code_url 字段。',
     fallback: '二维码图片加载失败时展示「二维码加载失败，请稍后重试或联系推荐人」占位提示与重试按钮。',
     rule: '支持点击右上角「×」或遮罩层关闭；微信/小程序端支持长按二维码识别进群及一键保存图片至系统相册。'
@@ -12671,7 +12701,7 @@ const V16_EXCEL_RULES = [
     front: '标准 4 段式运营后台页（轻量页头卡 + 4 张纯白 KPI 卡 + 状态/搜索工具栏 + 配置列表），支持新增/编辑、图片上传预览、一键启停开关与 380px 软删除二次确认弹窗。',
     back: '新增表 v3_referrer_group（referrer_user_id 唯一索引、group_name、qr_code_url、status、is_deleted、updated_by、updated_at）；接口强制校验目标用户 level === V3。',
     fallback: '若目标合伙人后续发生降级（V3 → V2/V1），保留历史配置记录但服务端下发时实时校验等级，C 端自动隐藏入口，后台列表标注「已非V3·不生效」。',
-    rule: '后台仅允许检索与选择「V3 OPC生态合伙人」进行配置，前端过滤 + 后端接口强校验拦截非 V3 提交（返回 403/业务错误码）；群名称必填（≤24字），二维码必填（JPG/PNG ≤2MB）。'
+    rule: '后台通过输入「V3 右豹ID」进行配置，输入时实时校验且后端接口强校验拦截非 V3 提交（返回 403/业务错误码）；群名称必填（≤24字），二维码必填（JPG/PNG ≤2MB）。'
   }
 ];
 
@@ -12758,8 +12788,8 @@ function renderV16Excel() {
           <text x="73" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9333EA">PC 运营后台</text>
           <text x="73" y="70" text-anchor="middle" font-size="10" fill="#7E22CE">仅 V3 可配置</text>
           <rect x="160" y="34" width="190" height="46" rx="8" fill="#FAF5FF" stroke="#9333EA"/>
-          <text x="255" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">选择 V3 生态合伙人</text>
-          <text x="255" y="70" text-anchor="middle" font-size="10" fill="#64748B">自动过滤，拦截 V1/V2</text>
+          <text x="255" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">输入 V3 右豹ID</text>
+          <text x="255" y="70" text-anchor="middle" font-size="10" fill="#64748B">实时校验，拦截 V1/V2</text>
           <rect x="396" y="34" width="200" height="46" rx="8" fill="#FFF4ED" stroke="#FF5A1F"/>
           <text x="496" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">配置群名 + 上传二维码</text>
           <text x="496" y="70" text-anchor="middle" font-size="10" fill="#64748B">落库 v3_referrer_group</text>
