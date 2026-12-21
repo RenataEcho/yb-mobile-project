@@ -3048,10 +3048,10 @@
   color: #1E293B;
   position: relative;
 }
+/* 顶部极简导师头（对齐参考图） */
 .v17-top-hd {
-  background: #FFFFFF;
-  padding: 8px 14px 10px;
-  border-bottom: 1px solid #EEF2F6;
+  background: #F4F6F9;
+  padding: 8px 14px 6px;
 }
 .v17-mentor-row {
   display: flex;
@@ -3062,79 +3062,85 @@
 .v17-mentor-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 .v17-avatar {
-  width: 34px; height: 34px;
+  width: 40px; height: 40px;
   border-radius: 50%;
   background: linear-gradient(135deg, #FF9A76, #FF5A1F);
   color: #FFFFFF;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 2px solid #FFF4ED;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.08);
 }
-/* 一级：导师团标准下划线切换条（居中 24px 品牌橙短条） */
-.v17-team-bar {
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 1px solid #EEF2F6;
-  padding: 0 2px;
-}
-.v17-team-bar::-webkit-scrollbar { display: none; }
-.v17-team-tab {
-  position: relative;
+.v17-switch-ico-btn {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  border: 1px solid #EEF2F6;
+  background: #FFFFFF;
+  color: #1E293B;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 38px;
-  padding: 0 2px;
-  border: none;
-  background: transparent;
-  color: #64748B;
-  font-size: 13.5px;
-  font-weight: 500;
+  justify-content: center;
   cursor: pointer;
-  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.04);
   flex-shrink: 0;
-  transition: color 0.18s;
 }
-.v17-team-tab.active {
-  color: #FF5A1F;
-  font-weight: 700;
-}
-.v17-team-tab.active::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: #FF5A1F;
-}
-.v17-team-cnt {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #94A3B8;
-  font-variant-numeric: tabular-nums;
-}
-.v17-team-tab.active .v17-team-cnt {
-  color: #FF5A1F;
-  opacity: 0.82;
-}
-/* 二级：社群轻量 Tag 胶囊条 */
-.v17-group-bar {
+/* 导师团单行切换条 */
+.v17-team-switcher {
   margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #EAEEF4;
+  border-radius: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+}
+.v17-team-sw-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.v17-team-sw-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #FFF4ED;
+  color: #FF5A1F;
+  flex-shrink: 0;
+}
+.v17-team-sw-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v17-team-sw-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+  flex-shrink: 0;
+}
+/* 二级：社群轻量 Tag 横滑条 */
+.v17-group-bar {
+  margin-top: 9px;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -3150,8 +3156,8 @@
   height: 28px;
   padding: 0 11px;
   border-radius: 99px;
-  border: 1px solid transparent;
-  background: #F4F6F9;
+  border: 1px solid #EAEEF4;
+  background: #FFFFFF;
   color: #475569;
   font-size: 11.5px;
   font-weight: 600;
@@ -4929,7 +4935,7 @@
           </div>
 
           <div class="phone-frame" id="v17PhoneFrame">
-            <div class="m-status-bar" style="background:#FFFFFF;color:#0F172A;">
+            <div class="m-status-bar" style="background:#F4F6F9;color:#0F172A;">
               <span>9:41</span>
               <span style="font-size:10px;font-weight:600;opacity:0.75;">导师首页 · V1.7</span>
               <span>5G 92%</span>
@@ -4939,6 +4945,10 @@
                 <div class="m-scroll" id="v17MobileScroll">
                   <div id="v17MobileRoot"></div>
                 </div>
+              </div>
+              <!-- 切换导师团底部浮层 -->
+              <div class="v15-sheet-mask" id="v17TeamSheetMask" onclick="if(event.target===this)v17CloseTeamSheet()">
+                <div class="v15-sheet-panel" onclick="event.stopPropagation()" id="v17TeamSheetPanel"></div>
               </div>
               <!-- 招募二维码弹窗 -->
               <div class="v16-qr-mask" id="v17RecruitMask" onclick="if(event.target===this)v17CloseRecruitModal()">
@@ -13563,6 +13573,42 @@ function v17SelectGroup(groupId) {
   v17RenderMobile();
 }
 
+function v17OpenTeamSheet() {
+  const teams = v17GetTeams();
+  const activeTeam = v17GetActiveTeam();
+  const panel = document.getElementById('v17TeamSheetPanel');
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="v15-sheet-hd">
+      <div>
+        <div style="font-size:15px;font-weight:800;color:#0F172A;">切换导师团</div>
+        <div style="font-size:11.5px;color:#64748B;margin-top:2px;">共加入 ${teams.length} 个导师团，选择后同步切换对应社群与数据</div>
+      </div>
+      <button style="border:none;background:#F1F5F9;width:28px;height:28px;border-radius:50%;cursor:pointer;color:#475569;font-size:16px;" onclick="v17CloseTeamSheet()">×</button>
+    </div>
+    <div class="v15-sheet-bd">
+      ${teams.map(t => {
+        const isOn = t.id === activeTeam.id;
+        const tUsers = t.groups.reduce((s, g) => s + g.users, 0);
+        return `
+          <div onclick="v17SelectTeam('${t.id}');v17CloseTeamSheet();" style="background:${isOn ? '#FFF7F2' : '#FFFFFF'};border:1px solid ${isOn ? '#FF5A1F' : '#EAEEF4'};border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="min-width:0;">
+              <div style="font-size:13.5px;font-weight:800;color:${isOn ? '#FF5A1F' : '#0F172A'};">${v14Esc(t.name)}</div>
+              <div style="font-size:11px;color:#64748B;margin-top:3px;">${t.groups.length} 个社群 · 共 ${tUsers.toLocaleString()} 位服务承接用户</div>
+            </div>
+            <span style="font-size:12px;font-weight:800;color:${isOn ? '#FF5A1F' : '#CBD5E1'};">${isOn ? '✓ 当前' : '切换 ›'}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+  document.getElementById('v17TeamSheetMask')?.classList.add('open');
+}
+
+function v17CloseTeamSheet() {
+  document.getElementById('v17TeamSheetMask')?.classList.remove('open');
+}
+
 function v17OpenRecruitModal() {
   const { scopeLabel } = v17ComputeScopeData();
   const card = document.getElementById('v17RecruitCard');
@@ -13643,39 +13689,47 @@ function v17RenderMobile() {
 
   root.innerHTML = `
     <div class="v17-phone-body">
-      <!-- 顶部导师信息 + 双层显性切换（导师团 -> 社群 Tag） -->
+      <!-- 顶部导师头（参考图样式：老鬼 + 我是创业导师 + 右侧 ⇆ 切换按钮） -->
       <div class="v17-top-hd">
         <div class="v17-mentor-row">
           <div class="v17-mentor-left">
             <div class="v17-avatar">老</div>
             <div style="min-width:0;">
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span style="font-size:15.5px;font-weight:800;color:#0F172A;line-height:1.2;">老鬼</span>
-                ${!isLegacy ? '<span style="font-size:9.5px;font-weight:700;color:#FF5A1F;background:#FFF4ED;border:1px solid #FFD6C2;padding:1px 6px;border-radius:99px;">认证导师</span>' : ''}
-              </div>
+              <div style="font-size:16px;font-weight:800;color:#0F172A;line-height:1.2;">老鬼</div>
               ${isLegacy ? `
                 <div style="font-size:11px;color:#94A3B8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px;">我是导师团-御灵AI的番茄小说...</div>
-              ` : ''}
+              ` : `
+                <div style="font-size:11.5px;color:#64748B;margin-top:2px;font-weight:500;">我是创业导师</div>
+              `}
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            ${isLegacy ? `<button style="border:1px dashed #FDA4AF;background:#FFF1F2;color:#E11D48;border-radius:8px;padding:3px 7px;font-size:12px;cursor:pointer;" onclick="showToast('旧版痛点：仅靠隐藏小图标弹窗切换')">⇆</button>` : ''}
+          <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
+            ${isLegacy ? `
+              <button style="border:1px dashed #FDA4AF;background:#FFF1F2;color:#E11D48;border-radius:8px;padding:3px 7px;font-size:12px;cursor:pointer;" onclick="showToast('旧版痛点：仅靠隐藏小图标弹窗切换')">⇆</button>
+            ` : `
+              <button class="v17-switch-ico-btn" title="切换导师团" onclick="v17OpenTeamSheet()">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12M7 4L4 7l3 3" stroke="#0F172A"/><path d="M16 13H4M13 10l3 3-3 3" stroke="#94A3B8"/></svg>
+              </button>
+            `}
             <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
           </div>
         </div>
 
         ${!isLegacy ? `
-          <!-- 一级：导师团切换栏 -->
-          <div class="v17-team-bar">
-            ${teams.map(t => `
-              <button class="v17-team-tab ${t.id === team.id ? 'active' : ''}" onclick="v17SelectTeam('${t.id}')">
-                <span>${v14Esc(t.name)}</span>
-                <span class="v17-team-cnt">${t.groups.length}群</span>
-              </button>
-            `).join('')}
+          <!-- 一级：导师团单行切换条（点击弹出导师团切换浮层） -->
+          <div class="v17-team-switcher" onclick="v17OpenTeamSheet()">
+            <div class="v17-team-sw-left">
+              <span class="v17-team-sw-badge">导师团</span>
+              <span class="v17-team-sw-name">${v14Esc(team.name)}</span>
+              <span style="font-size:11px;color:#94A3B8;flex-shrink:0;">· ${team.groups.length}个社群</span>
+            </div>
+            <span class="v17-team-sw-action">
+              <span>${teams.length > 1 ? '切换(' + teams.length + ')' : '查看'}</span>
+              <span style="font-size:12px;">▾</span>
+            </span>
           </div>
 
-          <!-- 二级：对应导师团下的社群 Tag 横滑切换条 -->
+          <!-- 二级：该导师团下的社群 Tag 横滑切换条 -->
           <div class="v17-group-bar">
             ${team.groups.length > 1 ? `
               <button class="v17-group-tag ${V17_STATE.activeGroupId === 'all' ? 'active' : ''}" onclick="v17SelectGroup('all')">
@@ -13773,7 +13827,7 @@ const V17_EXCEL_RULES = [
   {
     mod: '导师首页 · 顶部导师团显性切换',
     type: '优化',
-    front: '移除旧版昵称下截断小字及隐蔽的「⇆」图标；在顶部导师信息下方以标准下划线切换条（高 38px、底边 1px #EEF2F6、选中态 #FF5A1F + 居中 24px 短圆角指示条）展示导师所属的「导师团」。',
+    front: '顶部保持极简导师头（头像 + 昵称 +「我是创业导师」+ 右侧纯白圆角「⇆」切换图标）；下方新增单行「导师团切换条」（展示当前团名 + 社群数 + 右侧「切换(N) ▾」），点击切换条或「⇆」弹出底部浮层切换导师团。',
     back: '纯前端改版（无后台改动）；复用现有导师所属团队列表接口（teams[].team_id / team_name / groups[]）。',
     fallback: '导师仅归属 1 个导师团时，仍清晰展示当前团名与群数，不支持多余切换动效；超过 3 个导师团时支持横向平滑滚动。',
     rule: '默认选中上次访问的导师团（首次进入默认选中第一个导师团）；切换导师团时，下方二级社群 Tag 栏立即刷新为该团对应的社群列表，并默认重置选中「全部社群」（单群时直接选中该社群）。'
