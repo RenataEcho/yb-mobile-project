@@ -3618,6 +3618,275 @@
   color: #334155;
 }
 
+/* ==================== V1.9 · 商务 3.0 全面重构（客户 / 绩效 / 我的）全离线样式 ==================== */
+#v19MobileRoot {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.v19-phone-body {
+  background: #F4F6F9;
+  flex: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #1E293B;
+  position: relative;
+}
+.v19-body-content {
+  flex: 1;
+  padding-bottom: 16px;
+}
+.v19-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 10px;
+  background: #FFFFFF;
+}
+.v19-card {
+  background: #FFFFFF;
+  border-radius: 15px;
+  padding: 13px 14px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.035);
+}
+/* 保留原版「新来源 / 静默激活」全宽圆角灰槽分段切换样式 */
+.v19-seg-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #EAEEF5;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+}
+.v19-seg-tab {
+  height: 34px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.18s;
+}
+.v19-seg-tab.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+}
+.v19-todo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: #FFF4ED;
+  border: 1px solid #FFD6C2;
+  color: #FF5A1F;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.v19-todo-pill.active {
+  background: #FF5A1F;
+  border-color: #FF5A1F;
+  color: #FFFFFF;
+}
+.v19-client-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px 13px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  border: 1px solid rgba(15,23,42,0.03);
+}
+.v19-client-actions {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed #EEF2F6;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.v19-act-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #334155;
+}
+.v19-act-btn.brand {
+  background: #FFF4ED;
+  border-color: #FFD6C2;
+  color: #FF5A1F;
+}
+.v19-perf-fold-btn {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255,255,255,0.92);
+  cursor: pointer;
+}
+.v19-perf-fold-grid {
+  margin-top: 8px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 11px;
+  padding: 9px 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  color: #0F172A;
+}
+.v19-me-health-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+  text-align: center;
+}
+.v19-me-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+.v19-me-tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  cursor: pointer;
+}
+.v19-me-tool-ico {
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #EEF2F6;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v19-dock {
+  position: sticky;
+  bottom: 10px;
+  z-index: 15;
+  margin: 8px 18px 12px;
+  padding: 5px;
+  height: 58px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(248,250,252,0.66) 100%);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255,255,255,0.88);
+  box-shadow:
+    0 12px 30px -6px rgba(15,23,42,0.14),
+    0 2px 8px rgba(15,23,42,0.06),
+    inset 0 1.5px 1px rgba(255,255,255,0.96),
+    inset 0 -1px 2px rgba(15,23,42,0.04);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.v19-dock-btn {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: all 0.22s cubic-bezier(0.22,1,0.36,1);
+}
+.v19-dock-btn.active {
+  color: #FF5A1F;
+  font-weight: 800;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,244,237,0.88) 100%);
+  border-color: rgba(255,214,194,0.72);
+  box-shadow:
+    0 4px 12px rgba(255,90,31,0.16),
+    inset 0 1.5px 1.5px rgba(255,255,255,1),
+    inset 0 -1px 2px rgba(255,90,31,0.10);
+}
+
+/* ==================== V2.0 · 导师优化（收益页改数据页）全离线样式 ==================== */
+#v20MobileRoot {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.v20-phone-body {
+  background: #F4F6F9;
+  flex: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #1E293B;
+  position: relative;
+}
+.v20-user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #F4F6F9;
+  cursor: pointer;
+}
+.v20-user-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.v20-rank-idx {
+  width: 18px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #94A3B8;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.v20-rank-idx.top1 { color: #FF5A1F; }
+.v20-rank-idx.top2 { color: #F59E0B; }
+.v20-rank-idx.top3 { color: #EA580C; }
+.v20-prog-track {
+  margin-top: 6px;
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: #F1F5F9;
+  overflow: hidden;
+}
+.v20-prog-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #FF8E53 0%, #FF5A1F 100%);
+  transition: width 0.3s ease;
+}
+
 </style>
 </head>
 <body class="hide-annotations">
@@ -5490,6 +5759,307 @@
       </section>
     </main>
 
+    <!-- ==================== V1.9 · 商务 3.0 全面重构（客户 / 绩效 / 我的）工作区 ==================== -->
+    <main class="workspace mode-split" id="v19Workspace" style="display:none;">
+      <div class="split-layout">
+        <!-- 左侧：纯前端改版说明与交互模拟台（0 后台改动） -->
+        <section class="admin-pane">
+          <div class="admin-nav-card">
+            <div class="admin-mod-tabs">
+              <button class="admin-mod-btn active" type="button">
+                商务 3.0 全面重构 · 纯前端改版 <span class="iter-tag">仅前端 · 0 后台改动 · 本地评审版</span>
+              </button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="st-pill" style="background:#ECFDF5;color:#059669;font-weight:700;">三页协同减法 · 复用现有接口</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="v19AdminKpis"></div>
+
+          <!-- 三页直达与交互模拟器 -->
+          <div class="admin-card" style="padding:14px 16px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">商务 3.0 三页直达控制器（也可直接在真机底部切换 Tab）</div>
+              <span style="font-size:11.5px;color:var(--text-3);">覆盖客户 / 绩效 / 绩效日历 / 我的</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:82px;color:var(--text-2);font-weight:700;flex-shrink:0;">页面切换</span>
+                <button class="btn btn-primary" id="v19BtnTabClient" onclick="v19SetTab('client')">1. 客户页（作战主台）</button>
+                <button class="btn btn-default" id="v19BtnTabTodo" onclick="v19SetTab('todo')">1.1 今日待办（独立页）</button>
+                <button class="btn btn-default" id="v19BtnTabPerf" onclick="v19SetTab('perf')">2. 绩效页（首屏直出排行）</button>
+                <button class="btn btn-default" id="v19BtnTabCal" onclick="v19SetTab('calendar')">2.1 商务绩效日历</button>
+                <button class="btn btn-default" id="v19BtnTabMe" onclick="v19SetTab('me')">3. 我的页（一屏收齐）</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:82px;color:var(--text-2);font-weight:700;flex-shrink:0;">快捷体验</span>
+                <button class="btn btn-default" onclick="v19SetTab('client');v19SetClientSub('new');">客户·新来源</button>
+                <button class="btn btn-default" onclick="v19SetTab('client');v19SetClientSub('silent');">客户·静默激活</button>
+                <button class="btn btn-default" onclick="v19SetTab('me');v19OpenRuleSheet('boundary');">我的·规则与手册(3合1浮层)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 跨页信息架构重组对照表 -->
+          <div class="admin-card">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">商务 3.0 跨页重组清单（做减法、提真功能）</div>
+              <button class="btn btn-default" style="font-size:11.5px;padding:4px 10px;" onclick="setGlobalMode('excel', document.querySelectorAll('.view-tab-btn')[2])">查看完整 A–F 规则表 ›</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-tbl">
+                <thead>
+                  <tr><th style="width:88px;">页面</th><th style="width:165px;">原版冗余/痛点</th><th>商务 3.0 优化方案（纯前端）</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>客户页</strong></td><td>6格「来源质量」占首屏；「今日待办」原地展开20条撑爆首页；默认今日显示 ¥0.00</td><td>移走6格来源质量至「我的」月度体检；保留「今日待办」精简入口条，点击进入独立的「今日待办」二级页按类型清任务；保留原版「新来源/静默激活」分段切换与干净客户卡片；默认选中 <code>近30天</code>。</td></tr>
+                  <tr><td><strong>绩效页</strong></td><td>「来源拆解(4行)」与「提升动作(4大卡)」占 500px 把排行挤出首屏</td><td>来源拆解收进顶部绩效卡底部轻折叠条；4项过程指标移入「我的」月度体检；首屏直接展示「顶部绩效卡(含日历+今日新增) + 绩效贡献客户排行(5档时间+搜索)」。</td></tr>
+                  <tr><td><strong>我的页</strong></td><td>80% 是纯说明浮层（合规3行+口径1行+支持4行），唯一真功能「联系方式」被埋没</td><td>顶部升级为「身份 + 4宫格月度过程体检」；新增「我的钱包」卡片（展示可提现余额、已提现余额，点击提现提示敬请期待）；精简保留「联系方式」与「规则与手册(3合1抽屉)」，彻底去掉商务社群/联系运营/问题反馈；底部 1 行极淡灰合规声明。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右侧：C 端真机预览（3-Tab 完整可交互）+ 痛点收益卡 -->
+        <section class="mobile-pane">
+          <div class="mobile-sim-bar">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-2);">商务 3.0 页面：</span>
+              <button class="sim-pill active" id="v19SimClient" onclick="v19SetTab('client')">客户</button>
+              <button class="sim-pill" id="v19SimTodo" onclick="v19SetTab('todo')">今日待办</button>
+              <button class="sim-pill" id="v19SimPerf" onclick="v19SetTab('perf')">绩效</button>
+              <button class="sim-pill" id="v19SimCal" onclick="v19SetTab('calendar')">绩效日历</button>
+              <button class="sim-pill" id="v19SimMe" onclick="v19SetTab('me')">我的</button>
+            </div>
+          </div>
+
+          <div class="phone-frame" id="v19PhoneFrame">
+            <div class="m-status-bar" id="v19StatusBar" style="background:#FFFFFF;color:#0F172A;">
+              <span>9:41</span>
+              <span style="font-size:10px;font-weight:600;opacity:0.75;">商务 3.0 · 本地评审</span>
+              <span>5G 92%</span>
+            </div>
+            <div class="m-viewport">
+              <div class="m-page active" id="v19PageMain">
+                <div class="m-scroll" id="v19MobileScroll">
+                  <div id="v19MobileRoot"></div>
+                </div>
+              </div>
+              <!-- V1.9 通用底部抽屉（规则3合1 / 移交导师 / 联系方式） -->
+              <div class="v15-sheet-mask" id="v19SheetMask" onclick="if(event.target===this)v19CloseSheet()">
+                <div class="v15-sheet-panel" onclick="event.stopPropagation()" id="v19SheetPanel"></div>
+              </div>
+              <!-- V1.9 拓新码居中弹窗 -->
+              <div class="v16-qr-mask" id="v19QrMask" onclick="if(event.target===this)v19CloseQr()">
+                <div class="v16-qr-card" onclick="event.stopPropagation()" id="v19QrCard"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 痛点收益对比卡 -->
+          <div class="v14-pain-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:13px;font-weight:800;color:var(--text-1);">商务 3.0 · 全局瘦身与提效收益</div>
+              <span style="font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:99px;">0 后台改动</span>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">原版痛点</strong><br>三页功能定位混乱：客户页堆指标与重复待办，绩效页被假动作挡住排行，我的页 80% 是纯说明文字。</div>
+              <div><strong style="color:#059669;">3.0 解法</strong><br>客户页专攻「拓新/联系/首单/移交」，绩效页首屏直出「钱+客户排行+日历」，我的页收齐「过程体检+联系方式+轻宫格」。</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 标准 4-Sheet 需求文档（100% 对齐全站 Excel A–F 规范） -->
+      <section class="excel-pane">
+        <div class="excel-card">
+          <div class="excel-toolbar" style="flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="v19SheetBtn1" onclick="v19SwitchDocSheet(1)">Sheet1 · 需求规则表 (A–F)</button>
+              <button class="btn btn-default" id="v19SheetBtn2" onclick="v19SwitchDocSheet(2)">Sheet2 · 接口复用与跨页映射</button>
+              <button class="btn btn-default" id="v19SheetBtn3" onclick="v19SwitchDocSheet(3)">Sheet3 · 商务 3.0 交互流图</button>
+              <button class="btn btn-default" id="v19SheetBtn4" onclick="v19SwitchDocSheet(4)">Sheet4 · 视觉标注与切图交付</button>
+            </div>
+            <button class="btn btn-primary" onclick="exportV19Excel()">⬇ 导出商务 3.0 规则表（UTF-8 BOM .xls）</button>
+          </div>
+          <div id="v19DocSheet1" class="excel-wrap">
+            <table class="excel-grid">
+              <thead>
+                <tr class="col-letters"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+                <tr class="col-headers">
+                  <th style="text-align:center;">#</th>
+                  <th style="width:12%;">所属模块</th>
+                  <th style="width:8%;">迭代类型</th>
+                  <th style="width:20%;">前端功能与展示字段</th>
+                  <th style="width:20%;">对应后台位置与接口字段</th>
+                  <th style="width:15%;">老数据兜底</th>
+                  <th style="width:25%;">具体需求规则与验收口径</th>
+                </tr>
+              </thead>
+              <tbody id="v19ExcelTbody"></tbody>
+            </table>
+          </div>
+          <div id="v19DocSheet2" style="display:none;padding:16px 18px;"></div>
+          <div id="v19DocSheet3" style="display:none;padding:16px 18px;"></div>
+          <div id="v19DocSheet4" style="display:none;padding:16px 18px;overflow-x:auto;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== V2.0 · 导师优化（收益页重构为「数据」页）工作区 ==================== -->
+    <main class="workspace mode-split" id="v20Workspace" style="display:none;">
+      <div class="split-layout">
+        <!-- 左侧：纯前端改版说明与交互模拟台（0 后台改动 · 本地评审版） -->
+        <section class="admin-pane">
+          <div class="admin-nav-card">
+            <div class="admin-mod-tabs">
+              <button class="admin-mod-btn active" type="button">
+                导师优化 · 收益页重构为「数据」页 <span class="iter-tag">仅前端 · 0 后台改动 · 本地评审版</span>
+              </button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="st-pill" style="background:#ECFDF5;color:#059669;font-weight:700;">对齐商务 3.0 视觉与筛选体系</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="v20AdminKpis"></div>
+
+          <!-- 方案对比与身份权限模拟器 -->
+          <div class="admin-card" style="padding:14px 16px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">页面切换与导师长权限模拟器（实时控制右侧真机）</div>
+              <span style="font-size:11.5px;color:var(--text-3);">支持验证「我的团队」仅对导师长开放</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:82px;color:var(--text-2);font-weight:700;flex-shrink:0;">页面切换</span>
+                <button class="btn btn-primary" id="v20BtnTabData" onclick="v20SetTab('data')">1. 数据页（原收益页）</button>
+                <button class="btn btn-default" id="v20BtnTabMe" onclick="v20SetTab('me')">2. 我的页（瘦身+我的团队）</button>
+                <button class="btn btn-default" id="v20BtnTabTeam" onclick="v20SetTab('team')">2.1 我的团队（导师长专属）</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="width:82px;color:var(--text-2);font-weight:700;flex-shrink:0;">权限 / 对比</span>
+                <button class="btn btn-primary" id="v20BtnRoleLeader" onclick="v20SetRole('leader')">模拟：导师长（可见我的团队）</button>
+                <button class="btn btn-default" id="v20BtnRoleMember" onclick="v20SetRole('member')">模拟：普通导师（隐藏我的团队）</button>
+                <button class="btn btn-default" id="v20BtnOld" onclick="v20SetMode(V20_STATE.mode==='legacy'?'new':'legacy')">切换旧版对比</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 改版要点对照表 -->
+          <div class="admin-card">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">V2.0 导师优化核心改造清单（数据页 + 我的页 + 我的团队）</div>
+              <button class="btn btn-default" style="font-size:11.5px;padding:4px 10px;" onclick="setGlobalMode('excel', document.querySelectorAll('.view-tab-btn')[2])">查看完整 A–F 规则表 ›</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-tbl">
+                <thead>
+                  <tr><th style="width:128px;">改造模块</th><th>具体优化方案</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>收益页 → 数据页</strong></td><td>顶部与底部 Tab 更名为 <strong>「数据」</strong>；顶卡展示 <strong>累计流水 + 今日新增 / 昨日流水 / 本月流水</strong>；列表对齐商务 3.0 的 5 档时间、搜索与流水排序，每行完整展示头像/昵称/飞书昵称/有效流水/进度条。</td></tr>
+                  <tr><td><strong>我的页大幅瘦身</strong></td><td>移除无意义的「导师常用工具」「账号与设置」与 3 行「合规提醒」；保留现有入口 <strong>服务记录 / 导师介绍</strong>（直接复用原页面，不新增页面），原承接规则与合规红线收拢为 <strong>服务规则与合规</strong> 单浮层 + 底部 1 行极淡灰声明。</td></tr>
+                  <tr><td><strong>我的团队（导师长）</strong></td><td>仅对 <strong>导师长</strong> 开放（普通导师自动隐藏）；「我的」页展示团队概览入口卡，点击进入独立页按导师团/时间/排序查看团队导师成员、所属团与负责社群、服务用户数与用户有效流水。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右侧：C 端真机预览 + 痛点对比卡 -->
+        <section class="mobile-pane">
+          <div class="mobile-sim-bar">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-2);">页面：</span>
+              <button class="sim-pill active" id="v20SimData" onclick="v20SetTab('data')">数据页</button>
+              <button class="sim-pill" id="v20SimMe" onclick="v20SetTab('me')">我的页</button>
+              <button class="sim-pill" id="v20SimTeam" onclick="v20SetTab('team')">我的团队</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-2);">身份：</span>
+              <button class="sim-pill active" id="v20SimLeader" onclick="v20SetRole('leader')">导师长</button>
+              <button class="sim-pill" id="v20SimMember" onclick="v20SetRole('member')">普通导师</button>
+            </div>
+          </div>
+
+          <div class="phone-frame" id="v20PhoneFrame">
+            <div class="m-status-bar" style="background:#FFFFFF;color:#0F172A;">
+              <span>9:41</span>
+              <span style="font-size:10px;font-weight:600;opacity:0.75;">导师优化 · V2.0</span>
+              <span>5G 92%</span>
+            </div>
+            <div class="m-viewport">
+              <div class="m-page active" id="v20PageData">
+                <div class="m-scroll" id="v20MobileScroll">
+                  <div id="v20MobileRoot"></div>
+                </div>
+              </div>
+              <!-- V2.0 通用底部浮层（服务规则与合规） -->
+              <div class="v15-sheet-mask" id="v20SheetMask" onclick="if(event.target===this)v20CloseSheet()">
+                <div class="v15-sheet-panel" onclick="event.stopPropagation()" id="v20SheetPanel"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 痛点对比卡 -->
+          <div class="v14-pain-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:13px;font-weight:800;color:var(--text-1);">V2.0 导师优化 · 解决痛点与收益</div>
+              <span style="font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:99px;">0 后台改动</span>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">痛点 1 · 顶卡文字墙与 ¥0.00 挫败感</strong><br>旧版「收益」页顶卡堆砌 5 行项目名且常显示 ¥0.00，无法一眼看清累计、今日、昨日与本月流水。</div>
+              <div><strong style="color:#059669;">解法 · 升级为「数据」四维总览卡</strong><br>参考商务 3.0 顶卡样式，主显「累计流水」，下方清晰展示「今日新增 / 昨日流水 / 本月流水」。</div>
+            </div>
+            <div class="v14-pain-row">
+              <div><strong style="color:#E11D48;">痛点 2 · 列表筛选弱且缺飞书昵称</strong><br>旧版仅 3 档时间、无搜索排序，且缺少飞书昵称，导师去飞书社群找人复盘极不方便。</div>
+              <div><strong style="color:#059669;">解法 · 5档筛选排序 + 飞书昵称直出</strong><br>补齐 5 档时间、搜索、排序切换，每行完整展示头像、昵称、飞书昵称、有效流水与进度条。</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 标准 4-Sheet 需求文档（100% 对齐全站 Excel A–F 规范） -->
+      <section class="excel-pane">
+        <div class="excel-card">
+          <div class="excel-toolbar" style="flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="v20SheetBtn1" onclick="v20SwitchDocSheet(1)">Sheet1 · 需求规则表 (A–F)</button>
+              <button class="btn btn-default" id="v20SheetBtn2" onclick="v20SwitchDocSheet(2)">Sheet2 · 接口复用与字段映射</button>
+              <button class="btn btn-default" id="v20SheetBtn3" onclick="v20SwitchDocSheet(3)">Sheet3 · 前端交互流图</button>
+              <button class="btn btn-default" id="v20SheetBtn4" onclick="v20SwitchDocSheet(4)">Sheet4 · 视觉标注令牌</button>
+            </div>
+            <button class="btn btn-primary" onclick="exportV20Excel()">⬇ 导出 V2.0 规则表（UTF-8 BOM .xls）</button>
+          </div>
+          <div id="v20DocSheet1" class="excel-wrap">
+            <table class="excel-grid">
+              <thead>
+                <tr class="col-letters"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+                <tr class="col-headers">
+                  <th style="text-align:center;">#</th>
+                  <th style="width:12%;">所属模块</th>
+                  <th style="width:8%;">迭代类型</th>
+                  <th style="width:20%;">前端功能与展示字段</th>
+                  <th style="width:20%;">对应后台位置与接口字段</th>
+                  <th style="width:15%;">老数据兜底</th>
+                  <th style="width:25%;">具体需求规则与验收口径</th>
+                </tr>
+              </thead>
+              <tbody id="v20ExcelTbody"></tbody>
+            </table>
+          </div>
+          <div id="v20DocSheet2" style="display:none;padding:16px 18px;"></div>
+          <div id="v20DocSheet3" style="display:none;padding:16px 18px;"></div>
+          <div id="v20DocSheet4" style="display:none;padding:16px 18px;overflow-x:auto;"></div>
+        </div>
+      </section>
+    </main>
+
+
+
 
 
 
@@ -6314,6 +6884,26 @@ const VERSIONS_REGISTRY = [
     statusType: 'live',
     subtitle: '绩效统计板块新增「商务绩效日历」入口 · 支持按日/按月/按年查看绩效数据与单日明细',
     type: 'v18'
+  },
+  {
+    id: 'v1.9',
+    label: 'V1.9',
+    title: '商务3.0（三页重构）',
+    date: '2026-12',
+    status: '待开发',
+    statusType: 'live',
+    subtitle: '纯前端重构（0后台改动）· 客户作战台(今日待办独立页+批量操作) · 绩效首屏直出排行 · 我的页钱包+一屏收齐',
+    type: 'v19'
+  },
+  {
+    id: 'v2.0',
+    label: 'V2.0',
+    title: '导师优化（数据页）',
+    date: '2026-12',
+    status: '待开发',
+    statusType: 'live',
+    subtitle: '纯前端改版 · 收益页更名为「数据」· 顶卡展示累计/今日/昨日/本月流水 · 5档筛选排序 + 飞书昵称与进度条',
+    type: 'v20'
   }
 ];
 
@@ -6339,7 +6929,9 @@ const REQUIREMENTS_CATALOG_SEED = [
   { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（社群与项目分析）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长文字墙，新增「达人社群」与「项目分析」双浮层入口；达人社群分卡展示社群与项目标签流；项目分析采用克制减色汇总卡+3列明细，并提示仅统计达人绑定在社群下所出单的项目且从绑定时间起计算。', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '待开发', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-10', ver: 'v1.7', verLabel: 'V1.7', mod: '导师首页优化（团与社群切换）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有导师团与社群接口，0后台改动）：移除顶部隐藏小字与⇆图标，显性展示导师所属「导师团」切换栏，选中后二级展示该团对应的「社群」Tag 横滑切换条，切换团或社群时下方承接人数、产出大卡、状态计数、达人列表与招募码实时同步切换。', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-11', ver: 'v1.8', verLabel: 'V1.8', mod: '商务绩效优化（商务绩效日历）', scope: 'C端+聚合接口', status: '待开发', date: '2026-12-21', summary: '商务「绩效」首页顶部绩效统计卡片右上角新增「商务绩效日历 ›」入口；参考团队奖励日历，独立日历页支持「日 / 月 / 年」三维度查看与下钻、左右翻月翻年，点击任意日期展示当日已结算/待结算明细。', targetMode: 'split', targetMpage: 'tools' }
+  { id: 'REQ-11', ver: 'v1.8', verLabel: 'V1.8', mod: '商务绩效优化（商务绩效日历）', scope: 'C端+聚合接口', status: '待开发', date: '2026-12-21', summary: '商务「绩效」首页顶部绩效统计卡片右上角新增「商务绩效日历 ›」入口；参考团队奖励日历，独立日历页支持「日 / 月 / 年」三维度查看与下钻、左右翻月翻年，点击任意日期展示当日已结算/待结算明细。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-12', ver: 'v1.9', verLabel: 'V1.9', mod: '商务3.0（客户/绩效/我的重构）', scope: '仅前端', status: '待开发', date: '2026-12-22', summary: '纯前端三页协同减法（0后台改动）：客户页移走6格来源质量、新增今日待办独立页(支持同类型批量记录跟进)与静默激活批量发站内信；绩效页来源拆解收为折叠条、首屏直出贡献客户排行(同款时间筛选+排序+汇总)；我的页新增钱包入口、保留联系方式/规则手册/绩效来源说明。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-13', ver: 'v2.0', verLabel: 'V2.0', mod: '导师优化（数据页 & 我的/团队）', scope: '仅前端', status: '待开发', date: '2026-12-23', summary: '纯前端改版（0后台改动）：① 导师「收益」页与底部Tab更名为「数据」，顶部展示累计流水+今日/昨日/本月流水，列表支持5档时间、搜索与流水排序并展示飞书昵称与进度条；② 导师「我的」页去冗余（下线常用工具/账号设置/3行合规卡片，合并为「服务规则与合规」浮层），新增「我的团队」入口（仅对导师长开放，查看团队导师成员、身份、导师团下负责社群、服务用户数与用户流水）。', targetMode: 'split', targetMpage: 'tools' }
 ];
 
 let REQUIREMENTS_CATALOG = JSON.parse(JSON.stringify(REQUIREMENTS_CATALOG_SEED));
@@ -6426,7 +7018,7 @@ function resetCatalogStatuses() {
 }
 
 let activeSideSection = 'version'; // 'version' | 'catalog' | 'spec'
-let activeVersionId = 'v1.8';
+let activeVersionId = 'v2.0';
 let catalogStatusFilter = '待开发';
 
 function toggleVersionSidebar() {
@@ -6473,6 +7065,8 @@ function openSidePanel(panel) {
   const v16 = document.getElementById('v16Workspace');
   const v17 = document.getElementById('v17Workspace');
   const v18 = document.getElementById('v18Workspace');
+  const v19 = document.getElementById('v19Workspace');
+  const v20 = document.getElementById('v20Workspace');
   const ph = document.getElementById('verPlaceholder');
   const cat = document.getElementById('reqCatalogView');
   const spec = document.getElementById('designSpecView');
@@ -6487,6 +7081,8 @@ function openSidePanel(panel) {
   if (v16) v16.style.display = 'none';
   if (v17) v17.style.display = 'none';
   if (v18) v18.style.display = 'none';
+  if (v19) v19.style.display = 'none';
+  if (v20) v20.style.display = 'none';
   ph.style.display = 'none';
   cat.style.display = panel === 'catalog' ? 'block' : 'none';
   spec.style.display = panel === 'spec' ? 'block' : 'none';
@@ -6648,6 +7244,8 @@ function selectVersion(verId) {
   const v16 = document.getElementById('v16Workspace');
   const v17 = document.getElementById('v17Workspace');
   const v18 = document.getElementById('v18Workspace');
+  const v19 = document.getElementById('v19Workspace');
+  const v20 = document.getElementById('v20Workspace');
   const ph = document.getElementById('verPlaceholder');
   const cat = document.getElementById('reqCatalogView');
   const spec = document.getElementById('designSpecView');
@@ -6660,6 +7258,8 @@ function selectVersion(verId) {
   if (v16) v16.style.display = 'none';
   if (v17) v17.style.display = 'none';
   if (v18) v18.style.display = 'none';
+  if (v19) v19.style.display = 'none';
+  if (v20) v20.style.display = 'none';
 
   if (v.type === 'placeholder') {
     ws.style.display = 'none';
@@ -6780,6 +7380,43 @@ function selectVersion(verId) {
     switcher.style.opacity = '1';
     switcher.style.pointerEvents = 'auto';
     renderV18All();
+  } else if (v.type === 'v19') {
+    ph.style.display = 'none';
+    ws.style.display = 'none';
+    if (v11) v11.style.display = 'none';
+    if (v12) v12.style.display = 'none';
+    if (v13) v13.style.display = 'none';
+    if (v14) v14.style.display = 'none';
+    if (v15) v15.style.display = 'none';
+    if (v16) v16.style.display = 'none';
+    if (v17) v17.style.display = 'none';
+    if (v18) v18.style.display = 'none';
+    if (v19) {
+      v19.style.display = 'block';
+      v19.className = 'workspace mode-' + ui.globalMode;
+    }
+    switcher.style.opacity = '1';
+    switcher.style.pointerEvents = 'auto';
+    renderV19All();
+  } else if (v.type === 'v20') {
+    ph.style.display = 'none';
+    ws.style.display = 'none';
+    if (v11) v11.style.display = 'none';
+    if (v12) v12.style.display = 'none';
+    if (v13) v13.style.display = 'none';
+    if (v14) v14.style.display = 'none';
+    if (v15) v15.style.display = 'none';
+    if (v16) v16.style.display = 'none';
+    if (v17) v17.style.display = 'none';
+    if (v18) v18.style.display = 'none';
+    if (v19) v19.style.display = 'none';
+    if (v20) {
+      v20.style.display = 'block';
+      v20.className = 'workspace mode-' + ui.globalMode;
+    }
+    switcher.style.opacity = '1';
+    switcher.style.pointerEvents = 'auto';
+    renderV20All();
   } else {
     ph.style.display = 'none';
     if (v11) v11.style.display = 'none';
@@ -9208,6 +9845,8 @@ function setGlobalMode(mode, btn) {
   const v16 = document.getElementById('v16Workspace');
   const v17 = document.getElementById('v17Workspace');
   const v18 = document.getElementById('v18Workspace');
+  const v19 = document.getElementById('v19Workspace');
+  const v20 = document.getElementById('v20Workspace');
   ws.className = 'workspace mode-' + mode;
   if (v11) v11.className = 'workspace mode-' + mode;
   if (v12) v12.className = 'workspace mode-' + mode;
@@ -9217,7 +9856,9 @@ function setGlobalMode(mode, btn) {
   if (v16) v16.className = 'workspace mode-' + mode;
   if (v17) v17.className = 'workspace mode-' + mode;
   if (v18) v18.className = 'workspace mode-' + mode;
-  if (mode === 'excel') { renderExcelTable(); renderV11Excel(); renderV12Excel(); renderV13Excel(); renderV14Excel(); renderV15Excel(); renderV16Excel(); renderV17Excel(); renderV18Excel(); }
+  if (v19) v19.className = 'workspace mode-' + mode;
+  if (v20) v20.className = 'workspace mode-' + mode;
+  if (mode === 'excel') { renderExcelTable(); renderV11Excel(); renderV12Excel(); renderV13Excel(); renderV14Excel(); renderV15Excel(); renderV16Excel(); renderV17Excel(); renderV18Excel(); renderV19Excel(); renderV20Excel(); }
 }
 
 function toggleAnnotations(checked) {
@@ -15205,7 +15846,1893 @@ function renderV18All() {
   renderV18Excel();
 }
 
-selectVersion('v1.8');
+// ==================== V1.9 · 商务 3.0 全面重构（客户 / 绩效 / 我的 · 纯前端） ====================
+const V19_NEW_CLIENTS = [
+  { id: '4480246', name: '罚玲', status: '待移交导师', todo: true, active: '12分钟前', phone: '18697322788', out30: 115437.77, av: '罚', bg: '#FFF4ED', fg: '#EA580C' },
+  { id: '3996067', name: '星辰矩阵', status: '首单推进', todo: true, active: '56分钟前', phone: '13755548200', out30: 84210.50, av: '星', bg: '#EFF6FF', fg: '#2563EB' },
+  { id: '4477955', name: '派大星', status: '新来源', todo: true, active: '3小时前', phone: '18609571115', out30: 52680.20, av: '派', bg: '#ECFDF5', fg: '#059669' },
+  { id: '4120988', name: '用户88395533', status: '新来源', todo: true, active: '今天 09:20', phone: '15822019477', out30: 0.00, av: '用', bg: '#F1F5F9', fg: '#64748B' },
+  { id: '3881024', name: '青禾短剧', status: '服务中', todo: false, active: '昨天 20:15', phone: '13911208843', out30: 31240.00, av: '青', bg: '#FAF5FF', fg: '#7E22CE' }
+];
+
+let V19_SILENT_CLIENTS = [
+  { id: '63954533', name: '华裔', status: '静默待激活', daysIn: 33, idleDays: 45, phone: '13688120933', av: '华', bg: '#FEF3C7', fg: '#B45309' },
+  { id: '15975856', name: '张益达', status: '静默待激活', daysIn: 66, idleDays: 45, phone: '13890124451', av: '张', bg: '#CCFBF1', fg: '#0F766E' },
+  { id: '52328784', name: '童欣', status: '静默待激活', daysIn: 66, idleDays: 45, phone: '15077213308', av: '童', bg: '#FEF9C3', fg: '#A16207' },
+  { id: '77410293', name: '往事随风', status: '静默待激活', daysIn: 66, idleDays: 45, phone: '13922018874', av: '往', bg: '#FCE7F3', fg: '#BE185D' },
+  { id: '88912041', name: '三三', status: '静默待激活', daysIn: 52, idleDays: 38, phone: '15166029918', av: '三', bg: '#DBEAFE', fg: '#1D4ED8' }
+];
+
+const V19_SILENT_TEMPLATES = {
+  '新项目推荐': '最近平台上了几个低门槛新项目，挺适合你之前做的方向，要不要我帮你挑一个试试？\n微信号：xiaoqi_yb888\n二维码：查看',
+  '首单协助': '看到你入驻有一段时间还没出首单，这边有最新新手起号资料和一对一答疑，随时找我领取！\n微信号：xiaoqi_yb888\n二维码：查看',
+  '唤醒问候': '好久不见！最近漫剧和网文拉新都有涨价激励，有空回来看看有没有适合你的变现项目～\n微信号：xiaoqi_yb888\n二维码：查看'
+};
+
+let V19_TODOS = [
+  { id: 'td1', name: '用户88395533', type: '新来源待确认', dot: '#3B82F6', desc: '已进入跟进 · 未确认是否进项目', btn: '联系确认', done: false },
+  { id: 'td2', name: '荷叶', type: '新来源待确认', dot: '#3B82F6', desc: '已进入跟进 · 未确认是否进项目', btn: '联系确认', done: false },
+  { id: 'td6', name: '林浩', type: '新来源待确认', dot: '#3B82F6', desc: '已进入跟进 · 未确认是否进项目', btn: '联系确认', done: false },
+  { id: 'td3', name: '皮卡丘', type: '首单待推进', dot: '#FF5A1F', desc: '来源 49 天仍未出首单', btn: '推进首单', done: false },
+  { id: 'td8', name: '随机', type: '首单待推进', dot: '#FF5A1F', desc: '来源 48 天仍未出首单', btn: '推进首单', done: false },
+  { id: 'td4', name: '罚玲', type: '待移交导师', dot: '#9333EA', desc: '已稳定出单 · 待移交导师团承接', btn: '去移交', done: false },
+  { id: 'td9', name: '星辰矩阵', type: '待移交导师', dot: '#9333EA', desc: '连续出单 7 天 · 待移交导师团', btn: '去移交', done: false },
+  { id: 'td5', name: '华裔', type: '静默待激活', dot: '#D97706', desc: '已进入 33 天 · 45 天未动', btn: '联系激活', done: false },
+  { id: 'td10', name: '张益达', type: '静默待激活', dot: '#D97706', desc: '已进入 66 天 · 45 天未动', btn: '联系激活', done: false }
+];
+
+const V19_TRANSFER_MENTORS = [
+  { id: 'mt1', team: '导师团-红果漫剧', group: '红果漫剧新人起号1群', leader: '文西', desc: '擅长漫剧 / 短剧首单起号陪跑' },
+  { id: 'mt2', team: '导师团-番茄推文', group: '番茄小说推文陪跑2群', leader: '林深', desc: '擅长网文推文投流与复购转化' },
+  { id: 'mt3', team: '导师团-AI实战营', group: 'AI短漫爆款实战群', leader: '阿哲', desc: '擅长工具提效与批量起号' }
+];
+
+const V19_STATE = {
+  tab: 'client',          // 'client' | 'todo' | 'perf' | 'calendar' | 'me'
+  todoFilter: '全部',
+  todoManageMode: false,
+  todoSelectedIds: [],
+  batchType: '首次联系',
+  batchResult: '已联系',
+  batchRemind: '明天',
+  batchNote: '',
+  transferQuery: '',
+  transferMentorId: 'mt1',
+  transferReason: '需要陪跑',
+  clientSub: 'new',       // 'new' | 'silent'
+  clientPeriod: '近30天', // 默认近30天，避免首屏 ¥0.00
+  clientTodoOnly: false,
+  clientStatus: '全部',
+  silentStatus: '静默待激活',
+  silentManageMode: false,
+  silentSelectedIds: [],
+  silentTpl: '新项目推荐',
+  silentMsg: V19_SILENT_TEMPLATES['新项目推荐'],
+  clientQuery: '',
+  perfFoldOpen: false,
+  perfPeriod: '今天',
+  perfSort: 'perf', // 'perf' | 'output'
+  perfQuery: '',
+  meMoreQuality: false,
+  contactWechat: 'xiaoqi_yb888',
+  docSheet: 1
+};
+
+function v19SetTab(tab) {
+  V19_STATE.tab = tab;
+  ['client', 'todo', 'perf', 'calendar', 'me'].forEach(t => {
+    const cap = t === 'client' ? 'Client' : t === 'todo' ? 'Todo' : t === 'perf' ? 'Perf' : t === 'calendar' ? 'Cal' : 'Me';
+    const b = document.getElementById('v19BtnTab' + cap);
+    if (b) { b.classList.toggle('btn-primary', t === tab); b.classList.toggle('btn-default', t !== tab); }
+    document.getElementById('v19Sim' + cap)?.classList.toggle('active', t === tab);
+  });
+  const sb = document.getElementById('v19StatusBar');
+  if (sb) {
+    sb.style.background = tab === 'calendar' ? '#FF6A2B' : '#FFFFFF';
+    sb.style.color = tab === 'calendar' ? '#FFFFFF' : '#0F172A';
+  }
+  v19RenderAdmin();
+  v19RenderMobile();
+}
+
+function v19DefaultBatchTypeByTodo(todoType) {
+  if (todoType === '首单待推进') return '首单推进';
+  if (todoType === '静默待激活') return '复购提醒';
+  if (todoType === '待移交导师') return '客户反馈';
+  return '首次联系';
+}
+
+function v19HandleTodoAction(id) {
+  const item = V19_TODOS.find(x => x.id === id && !x.done);
+  if (!item) return;
+  V19_STATE.todoSelectedIds = [item.id];
+  if (item.type === '待移交导师') {
+    V19_STATE.transferQuery = '';
+    V19_STATE.transferReason = '需要陪跑';
+    v19OpenTodoTransferSheet(true);
+    return;
+  }
+  V19_STATE.batchType = v19DefaultBatchTypeByTodo(item.type);
+  v19OpenBatchFollowSheet(true);
+}
+
+function v19ToggleSilentManage() {
+  V19_STATE.silentManageMode = !V19_STATE.silentManageMode;
+  V19_STATE.silentSelectedIds = [];
+  if (V19_STATE.silentManageMode) V19_STATE.silentStatus = '静默待激活';
+  v19RenderMobile();
+}
+
+function v19ToggleSilentSelect(id) {
+  const idx = V19_STATE.silentSelectedIds.indexOf(id);
+  if (idx >= 0) V19_STATE.silentSelectedIds.splice(idx, 1);
+  else V19_STATE.silentSelectedIds.push(id);
+  v19RenderMobile();
+}
+
+function v19ToggleSilentSelectAll() {
+  const elig = V19_SILENT_CLIENTS.filter(c => c.status === '静默待激活').map(c => c.id);
+  if (V19_STATE.silentSelectedIds.length === elig.length) V19_STATE.silentSelectedIds = [];
+  else V19_STATE.silentSelectedIds = elig.slice();
+  v19RenderMobile();
+}
+
+function v19PickSilentTpl(name) {
+  V19_STATE.silentTpl = name;
+  V19_STATE.silentMsg = (V19_SILENT_TEMPLATES[name] || '').replace(/xiaoqi_yb888/g, V19_STATE.contactWechat);
+  v19OpenBatchMsgSheet();
+}
+
+function v19OpenBatchMsgSheet() {
+  const sel = V19_SILENT_CLIENTS.filter(c => c.status === '静默待激活' && V19_STATE.silentSelectedIds.includes(c.id));
+  if (!sel.length) { showToast('请先勾选至少 1 位静默待激活客户'); return; }
+  const tpls = ['新项目推荐', '首单协助', '唤醒问候'];
+  const pillStyle = on => on
+    ? 'background:#FFF4ED;color:#FF5A1F;border:1px solid #FFD6C2;font-weight:700;'
+    : 'background:#F4F6F9;color:#475569;border:1px solid #EEF2F6;font-weight:600;';
+  v19OpenSheet('批量发站内信', '向选中客户分别发送同一条站内信', `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="background:#F8FAFC;border:1px solid #EEF2F6;border-radius:11px;padding:10px 12px;">
+        <div style="font-size:12px;font-weight:800;color:#0F172A;margin-bottom:4px;">收件人 <span style="color:#2563EB;">${sel.length} 位客户</span></div>
+        <div style="font-size:11.5px;color:#64748B;line-height:1.5;">${sel.map(x => v14Esc(x.name)).join('、')}</div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:12px;font-weight:800;color:#0F172A;">建议话术</span>
+          <span style="font-size:10.5px;color:#94A3B8;">点击填入，可继续编辑</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${tpls.map(t => `<button onclick="v19PickSilentTpl('${t}')" style="height:28px;padding:0 11px;border-radius:99px;font-size:11.5px;cursor:pointer;${pillStyle(V19_STATE.silentTpl === t)}">${t}</button>`).join('')}
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12px;font-weight:800;color:#0F172A;">站内信内容</span>
+          <span style="font-size:10.5px;color:#94A3B8;">必填</span>
+        </div>
+        <textarea id="v19SilentMsgInp" rows="4" maxlength="500" style="width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:9px 10px;font-size:12px;line-height:1.55;outline:none;resize:none;" oninput="V19_STATE.silentMsg=this.value;document.getElementById('v19SilentMsgCnt').textContent=this.value.length+' / 500';">${v14Esc(V19_STATE.silentMsg)}</textarea>
+        <div id="v19SilentMsgCnt" style="text-align:right;font-size:10.5px;color:#94A3B8;margin-top:3px;font-variant-numeric:tabular-nums;">${V19_STATE.silentMsg.length} / 500</div>
+      </div>
+
+      <div style="font-size:10.5px;color:#94A3B8;line-height:1.55;">
+        发送成功即计为“已联系”；不改变用户团队关系。
+      </div>
+
+      <button style="width:100%;height:40px;border:none;border-radius:12px;background:linear-gradient(90deg,#FF6A2B,#FF5A1F);color:#FFFFFF;font-size:13.5px;font-weight:800;cursor:pointer;" onclick="v19ConfirmBatchMsg()">立即联系（${sel.length}人）</button>
+    </div>
+  `);
+}
+
+function v19ConfirmBatchMsg() {
+  const msg = (V19_STATE.silentMsg || '').trim();
+  if (!msg) { showToast('请填写站内信内容'); return; }
+  const sentIds = V19_STATE.silentSelectedIds.slice();
+  V19_SILENT_CLIENTS.forEach(c => {
+    if (sentIds.includes(c.id)) c.status = '已联系';
+  });
+  V19_STATE.silentSelectedIds = [];
+  V19_STATE.silentManageMode = false;
+  v19RenderMobile();
+  v19OpenSheet('发送结果', '', `
+    <div style="text-align:center;padding:18px 10px 8px;">
+      <div style="width:46px;height:46px;border-radius:50%;background:#ECFDF5;color:#16A34A;font-size:22px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">✓</div>
+      <div style="font-size:16px;font-weight:800;color:#0F172A;">已发送给 ${sentIds.length} 位客户</div>
+      <div style="font-size:11.5px;color:#64748B;margin-top:6px;">已自动记录联系，客户已移入“已联系”列表。</div>
+      <button style="margin-top:18px;width:100%;height:38px;border:none;border-radius:12px;background:#FF5A1F;color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer;" onclick="v19CloseSheet();">完成</button>
+    </div>
+  `);
+}
+
+function v19SetClientSub(sub) {
+  V19_STATE.clientSub = sub;
+  V19_STATE.clientTodoOnly = false;
+  V19_STATE.silentManageMode = false;
+  V19_STATE.silentSelectedIds = [];
+  v19RenderMobile();
+}
+
+function v19CloseSheet() {
+  document.getElementById('v19SheetMask')?.classList.remove('open');
+}
+
+function v19OpenSheet(title, sub, bodyHtml) {
+  const panel = document.getElementById('v19SheetPanel');
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="v15-sheet-hd">
+      <div>
+        <div style="font-size:15px;font-weight:800;color:#0F172A;">${title}</div>
+        ${sub ? `<div style="font-size:11.5px;color:#64748B;margin-top:2px;">${sub}</div>` : ''}
+      </div>
+      <button style="border:none;background:#F1F5F9;width:28px;height:28px;border-radius:50%;cursor:pointer;color:#475569;font-size:16px;" onclick="v19CloseSheet()">×</button>
+    </div>
+    <div class="v15-sheet-bd">${bodyHtml}</div>
+  `;
+  document.getElementById('v19SheetMask')?.classList.add('open');
+}
+
+function v19OpenQr() {
+  const card = document.getElementById('v19QrCard');
+  if (!card) return;
+  card.innerHTML = `
+    <div class="v16-qr-hd">
+      <button style="position:absolute;top:10px;right:10px;border:none;background:rgba(255,255,255,0.85);width:26px;height:26px;border-radius:50%;cursor:pointer;color:#64748B;font-size:15px;" onclick="v19CloseQr()">×</button>
+      <div style="font-size:15px;font-weight:800;color:#0F172A;">小琪的专属拓新码</div>
+      <div style="font-size:11.5px;color:#64748B;margin-top:3px;">客户扫码入驻自动归属新来源记录</div>
+    </div>
+    <div style="padding:0 18px 18px;">
+      <div class="v16-qr-box"><img src="${V16_DEFAULT_QR}" alt="拓新码"></div>
+      <button style="width:100%;height:38px;border:none;border-radius:99px;background:linear-gradient(90deg,#FF6A2B,#FF5A1F);color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer;" onclick="showToast('已保存专属拓新海报');v19CloseQr();">保存拓新海报</button>
+    </div>
+  `;
+  document.getElementById('v19QrMask')?.classList.add('open');
+}
+
+function v19CloseQr() {
+  document.getElementById('v19QrMask')?.classList.remove('open');
+}
+
+function v19OpenTodoTransferSheet(isSingle) {
+  const selItems = V19_TODOS.filter(x => !x.done && V19_STATE.todoSelectedIds.includes(x.id));
+  if (!selItems.length) { showToast('请先勾选至少 1 位待移交导师的客户'); return; }
+  const singleMode = !!isSingle && selItems.length === 1;
+  const q = (V19_STATE.transferQuery || '').trim().toLowerCase();
+  const matchedMentors = V19_TRANSFER_MENTORS.filter(m => !q || (m.team + m.group + m.leader + m.desc).toLowerCase().includes(q));
+  const reasons = ['不会做项目', '首单卡住', '需要陪跑', '静默激活失败'];
+  const flowSteps = ['待判断', '待移交', '导师已接收', '服务中', '已完成'];
+  const pillStyle = on => on
+    ? 'background:#FF5A1F;color:#FFFFFF;border:1px solid #FF5A1F;font-weight:700;'
+    : 'background:#FFFFFF;color:#475569;border:1px solid #E2E8F0;font-weight:600;';
+
+  v19OpenSheet(
+    singleMode ? '移交导师判断' : '批量移交导师判断',
+    singleMode ? '判断该客户是否需要导师机构承接陪跑' : `已选 ${selItems.length} 位待移交客户 · 判断是否需要导师机构承接陪跑`,
+    `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      ${!singleMode ? `
+        <div style="background:#FFF7ED;border:1px solid #FDBA74;border-radius:11px;padding:9px 11px;display:flex;align-items:flex-start;gap:7px;">
+          <span style="width:16px;height:16px;border-radius:50%;background:#EA580C;color:#FFFFFF;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">!</span>
+          <div style="font-size:11.5px;color:#9A3412;line-height:1.5;font-weight:600;">批量移交请谨慎操作，建议根据用户实际需求或做单项目，进行导师匹配移交</div>
+        </div>
+      ` : ''}
+
+      <!-- 客户信息摘要卡 -->
+      <div style="background:#FFFFFF;border:1px solid #EEF2F6;border-radius:12px;padding:11px 12px;">
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+            <span style="color:#64748B;flex-shrink:0;">${singleMode ? '用户' : `本次移交客户 (${selItems.length}位)`}</span>
+            <span style="font-weight:800;color:#0F172A;text-align:right;line-height:1.45;">${selItems.map(x => v14Esc(x.name)).join('、')}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="color:#64748B;flex-shrink:0;">客户类型</span>
+            <span style="font-weight:700;color:#0F172A;text-align:right;">客户 · 外部达人客户 · 来自新来源</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="color:#64748B;flex-shrink:0;">当前卡点</span>
+            <span style="font-weight:700;color:#0F172A;text-align:right;">首单卡住，待移交导师承接</span>
+          </div>
+        </div>
+        <div style="margin-top:9px;padding-top:8px;border-top:1px solid #F1F5F9;font-size:11px;color:#64748B;line-height:1.5;">
+          ${singleMode ? '该用户卡在首单/陪跑环节，商务不做重服务，转交导师机构更易跑通。' : '所选客户卡在首单/陪跑环节，商务不做重服务，转交导师机构更易跑通。'}
+        </div>
+      </div>
+
+      <!-- 推荐导师机构 -->
+      <div>
+        <div style="font-size:12.5px;font-weight:800;color:#0F172A;margin-bottom:7px;">推荐导师机构</div>
+        <div style="position:relative;margin-bottom:8px;">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#94A3B8" stroke-width="2" style="position:absolute;left:10px;top:10px;"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+          <input id="v19TransferSearchInp" class="v17-search-inp" value="${v14Esc(V19_STATE.transferQuery)}" placeholder="搜索导师团或社群" oninput="V19_STATE.transferQuery=this.value;v19OpenTodoTransferSheet(${singleMode});document.getElementById('v19TransferSearchInp')?.focus();">
+        </div>
+        <div style="font-size:11px;font-weight:700;color:#64748B;margin-bottom:6px;">导师团</div>
+        ${matchedMentors.length ? `
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${matchedMentors.map(m => {
+              const on = V19_STATE.transferMentorId === m.id;
+              return `
+                <div onclick="V19_STATE.transferMentorId='${m.id}';v19OpenTodoTransferSheet(${singleMode});" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;cursor:pointer;${on ? 'background:#FFF4ED;border:1px solid #FF5A1F;' : 'background:#FFFFFF;border:1px solid #EAEEF4;'}">
+                  <div style="min-width:0;">
+                    <div style="font-size:12px;font-weight:800;color:#0F172A;">${m.team} · ${m.group}</div>
+                    <div style="font-size:10.5px;color:#64748B;margin-top:2px;">负责人：${m.leader} · ${m.desc}</div>
+                  </div>
+                  <span style="width:17px;height:17px;border-radius:50%;border:1.8px solid ${on ? '#FF5A1F' : '#CBD5E1'};background:${on ? '#FF5A1F' : '#FFFFFF'};color:#FFFFFF;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${on ? '✓' : ''}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `<div style="text-align:center;padding:14px 0;font-size:11.5px;color:#94A3B8;">暂无匹配的导师团或社群</div>`}
+      </div>
+
+      <!-- 移交原因 -->
+      <div>
+        <div style="font-size:12.5px;font-weight:800;color:#0F172A;margin-bottom:7px;">移交原因</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${reasons.map(r => `<button onclick="V19_STATE.transferReason='${r}';v19OpenTodoTransferSheet(${singleMode});" style="height:29px;padding:0 12px;border-radius:99px;font-size:11.5px;cursor:pointer;${pillStyle(V19_STATE.transferReason === r)}">${r}</button>`).join('')}
+        </div>
+      </div>
+
+      <!-- 移交流程 -->
+      <div>
+        <div style="font-size:12.5px;font-weight:800;color:#0F172A;margin-bottom:7px;">移交流程</div>
+        <div style="background:#FFFFFF;border:1px solid #EEF2F6;border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;">
+          ${flowSteps.map((st, idx) => `
+            <div style="display:flex;align-items:flex-start;gap:10px;position:relative;padding-bottom:${idx === flowSteps.length - 1 ? '0' : '11px'};">
+              ${idx < flowSteps.length - 1 ? `<span style="position:absolute;left:6.5px;top:15px;bottom:0;width:1.5px;background:#E2E8F0;"></span>` : ''}
+              <span style="width:14px;height:14px;border-radius:50%;border:1.8px solid ${idx === 0 ? '#FF5A1F' : '#CBD5E1'};background:#FFFFFF;flex-shrink:0;margin-top:2px;position:relative;z-index:1;"></span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:12.5px;font-weight:${idx === 0 ? '800' : '600'};color:${idx === 0 ? '#0F172A' : '#475569'};">${st}</span>
+                ${idx === 0 ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:#FFF4ED;color:#FF5A1F;">当前</span>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- 底部边界说明 -->
+      <div style="background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:10px;padding:9px 11px;font-size:11px;color:#64748B;line-height:1.55;">
+        移交后商务不做陪跑服务，只保留来源记录与绩效核算；如导师退回，商务重新判断下一步。
+      </div>
+
+      <!-- 底部双按钮 -->
+      <div style="display:flex;gap:10px;margin-top:2px;">
+        <button onclick="v19CloseSheet()" style="flex:1;height:40px;border:1px solid #E2E8F0;border-radius:11px;background:#FFFFFF;color:#0F172A;font-size:13px;font-weight:800;cursor:pointer;">暂不移交</button>
+        <button onclick="v19ConfirmTodoTransfer()" style="flex:1;height:40px;border:none;border-radius:11px;background:linear-gradient(90deg,#FF6A2B,#FF5A1F);color:#FFFFFF;font-size:13px;font-weight:800;cursor:pointer;">${singleMode ? '确认移交导师' : `确认批量移交 (${selItems.length}人)`}</button>
+      </div>
+    </div>
+    `
+  );
+}
+
+function v19ConfirmTodoTransfer() {
+  const cnt = V19_STATE.todoSelectedIds.length;
+  const mentor = V19_TRANSFER_MENTORS.find(m => m.id === V19_STATE.transferMentorId) || V19_TRANSFER_MENTORS[0];
+  V19_TODOS.forEach(t => {
+    if (V19_STATE.todoSelectedIds.includes(t.id)) t.done = true;
+  });
+  V19_STATE.todoSelectedIds = [];
+  V19_STATE.todoManageMode = false;
+  V19_STATE.transferQuery = '';
+  v19CloseSheet();
+  v19RenderMobile();
+  showToast(cnt === 1 ? `已移交至「${mentor.team}」` : `已批量移交 ${cnt} 位客户至「${mentor.team}」`);
+}
+
+function v19OpenPerfSourceSheet() {
+  const blocks = [
+    { dot: '#FF5A1F', title: '1. 外部新来源贡献', text: '通过商务专属拓新码或新来源邀请链路首次入驻并归属名下的达人，按有效推广产出乘以商务档位比例核算绩效（平台另付，不扣达人/团长收益）；出单先计入「待结算」，核销无异常后自动转入「已结算 / 可提现余额」。' },
+    { dot: '#2563EB', title: '2. 静默激活贡献', text: '系统分配至「静默激活」池中长期未首单或沉睡的客户，经商务联系（含站内信唤醒）后重新完成首单并产生有效流水，按静默激活激励规则计入绩效；仅记录增长归属，不改变用户原有团队关系。' },
+    { dot: '#059669', title: '3. 留存 / 复购贡献', text: '客户完成首单后在次月及后续有效跟进保护期内持续活跃出单，其持续产生的有效推广产出按留存/复购阶梯系数计入当月商务绩效。' },
+    { dot: '#E11D48', title: '4. 异常扣减 / 复核中', text: '存在作弊刷单、退款/核销失败或归属冲突进入平台复核的订单，复核期间对应绩效暂冻结于「复核中」；确认异常将从当月预计绩效中扣减，复核通过后自动解冻恢复。' }
+  ];
+  v19OpenSheet('绩效来源说明', '商务四大绩效来源判定口径与结算规则', `
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      ${blocks.map(b => `
+        <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:11px 13px;">
+          <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#0F172A;margin-bottom:5px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:${b.dot};flex-shrink:0;"></span>
+            <span>${b.title}</span>
+          </div>
+          <div style="font-size:12px;color:#475569;line-height:1.6;">${b.text}</div>
+        </div>
+      `).join('')}
+    </div>
+  `);
+}
+
+function v19OpenRuleSheet(activeTab) {
+  const tabs = [
+    { id: 'boundary', label: '合规边界', content: '<p><strong>1. 来源只记录，不改团队关系</strong><br>拓新与激活仅记录商务来源归属，不改变用户原有 OPC 团队层级。</p><p><strong>2. 移交导师后，不负责服务交付</strong><br>客户完成移交后由对应导师团承接日常教学与复盘。</p><p><strong>3. 绩效平台另付，不参与团队分润</strong><br>商务服务绩效由平台单独核算发放，不扣除达人或团长任何收益。</p>' },
+    { id: 'caliber', label: '数据口径', content: '<p><strong>来源有效流水</strong>：统计归属名下客户在所选周期内的有效核销/结算产出。</p><p><strong>预计绩效与已结算</strong>：预计绩效按实时有效单预估，T+结算周期自动转入已结算。</p>' },
+    { id: 'manual', label: '经理手册', content: '<p><strong>标准作业链路</strong>：分享拓新码拉新 → 24小时内联系确认意向 → 推进完成首单 → 稳定出单后移交导师团长期承接。</p>' }
+  ];
+  const cur = tabs.find(t => t.id === activeTab) || tabs[0];
+  v19OpenSheet('商务规则与手册', '原分散在 3 处的合规、口径与手册统一收拢至此', `
+    <div style="display:flex;gap:6px;margin-bottom:12px;">
+      ${tabs.map(t => `<button onclick="v19OpenRuleSheet('${t.id}')" style="flex:1;height:30px;border-radius:9px;font-size:12px;cursor:pointer;${t.id === cur.id ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${t.label}</button>`).join('')}
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#334155;line-height:1.65;">${cur.content}</div>
+  `);
+}
+
+function v19OpenContactSheet() {
+  v19OpenSheet('联系方式设置', '客户联系你时展示的微信号与二维码', `
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">当前微信号</div>
+        <input id="v19WechatInp" class="ctl-inp" value="${v14Esc(V19_STATE.contactWechat)}" style="width:100%;">
+      </div>
+      <button class="btn btn-primary" style="width:100%;height:38px;border-radius:99px;" onclick="V19_STATE.contactWechat=document.getElementById('v19WechatInp').value.trim()||'xiaoqi_yb888';v19CloseSheet();v19RenderMobile();showToast('已保存联系方式');">保存联系方式</button>
+    </div>
+  `);
+}
+
+function v19RenderAdmin() {
+  const kpiEl = document.getElementById('v19AdminKpis');
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-lbl">需求改动范围</div><div class="kpi-val" style="color:var(--brand);font-size:17px;">仅前端 (3页)</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">后端 / 后台改动</div><div class="kpi-val" style="color:#059669;font-size:17px;">0 改动</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">我的页高度压缩</div><div class="kpi-val" style="color:#FF5A1F;font-size:17px;">-55% 一屏收齐</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">当前真机页面</div><div class="kpi-val" style="font-size:15px;">${V19_STATE.tab === 'client' ? '客户页' : V19_STATE.tab === 'todo' ? '今日待办(独立页)' : V19_STATE.tab === 'perf' ? '绩效页' : V19_STATE.tab === 'calendar' ? '商务绩效日历' : '我的页'}</div></div>
+    `;
+  }
+}
+
+function v19DockHtml(activeId) {
+  const icoClient = `<svg viewBox="0 0 22 22" width="20" height="20" fill="${activeId === 'client' ? '#FF5A1F' : 'none'}" stroke="${activeId === 'client' ? '#FF5A1F' : '#64748B'}" stroke-width="1.7"><circle cx="7.5" cy="7.5" r="3"/><circle cx="14.5" cy="7.5" r="3"/><circle cx="7.5" cy="14.5" r="3"/><circle cx="14.5" cy="14.5" r="3"/></svg>`;
+  const icoPerf = `<svg viewBox="0 0 22 22" width="20" height="20" fill="${activeId === 'perf' ? '#FF5A1F' : 'none'}" stroke="${activeId === 'perf' ? '#FF5A1F' : '#64748B'}" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="16" height="12" rx="3"/><path d="M13.5 11h5.5" stroke="${activeId === 'perf' ? '#FFFFFF' : '#64748B'}" stroke-linecap="round"/></svg>`;
+  const icoMe = `<svg viewBox="0 0 22 22" width="20" height="20" fill="${activeId === 'me' ? '#FF5A1F' : 'none'}" stroke="${activeId === 'me' ? '#FF5A1F' : '#64748B'}" stroke-width="1.7"><circle cx="11" cy="11" r="8"/><path d="M8 12.2c.8 1.3 1.9 2 3 2s2.2-.7 3-2" stroke="${activeId === 'me' ? '#FFFFFF' : '#64748B'}" stroke-linecap="round" fill="none"/></svg>`;
+  return `
+    <div class="v19-dock">
+      <button class="v19-dock-btn ${activeId === 'client' ? 'active' : ''}" onclick="v19SetTab('client')">${icoClient}<span>客户</span></button>
+      <button class="v19-dock-btn ${activeId === 'perf' ? 'active' : ''}" onclick="v19SetTab('perf')">${icoPerf}<span>绩效</span></button>
+      <button class="v19-dock-btn ${activeId === 'me' ? 'active' : ''}" onclick="v19SetTab('me')">${icoMe}<span>我的</span></button>
+    </div>
+  `;
+}
+
+function v19RenderClientPage() {
+  const pMult = { '今日': 0.045, '近7天': 0.28, '近30天': 1, '累计': 2.65 }[V19_STATE.clientPeriod] || 1;
+  const totalFlow = V19_NEW_CLIENTS.reduce((s, c) => s + c.out30, 0) * pMult;
+  const q = V19_STATE.clientQuery.trim().toLowerCase();
+  const remainTodo = V19_TODOS.filter(x => !x.done).length;
+
+  let listHtml = '';
+  if (V19_STATE.clientSub === 'new') {
+    const filtered = V19_NEW_CLIENTS.filter(c => {
+      if (V19_STATE.clientStatus !== '全部' && c.status !== V19_STATE.clientStatus) return false;
+      if (q && !(c.name + c.id + c.phone).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    listHtml = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 2px;">
+        <span style="font-size:12px;color:#64748B;">共 <strong style="color:#0F172A;">${filtered.length}</strong> 位客户</span>
+        <span style="font-size:11px;color:#64748B;">来源产出高→低 ▾</span>
+      </div>
+      <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:9px;">
+        ${['全部', '新来源', '首单推进', '待移交导师', '服务中'].map(st => {
+          const on = V19_STATE.clientStatus === st;
+          return `<button onclick="V19_STATE.clientStatus='${st}';v19RenderMobile();" style="height:26px;padding:0 10px;border-radius:99px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;${on ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${st}</button>`;
+        }).join('')}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${filtered.map(c => `
+          <div class="v19-client-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;" onclick="showToast('跳转至现有「拓新客户详情」页面（${v14Esc(c.name)}）')">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+              <span style="width:42px;height:42px;border-radius:10px;background:#E5E7EB;color:#64748B;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${c.av}</span>
+              <div style="min-width:0;line-height:1.45;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:14px;font-weight:800;color:#0F172A;">${v14Esc(c.name)}</span>
+                  <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:#F1F5F9;color:#334155;">${c.status}</span>
+                </div>
+                <div style="font-size:11px;color:#94A3B8;margin-top:2px;">${c.status} · 活跃 ${c.active}</div>
+                <div style="font-size:11px;color:#64748B;font-variant-numeric:tabular-nums;">用户ID：${c.id}</div>
+                <div style="font-size:11px;color:#64748B;font-variant-numeric:tabular-nums;">手机号：${c.phone}</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <div style="text-align:right;">
+                <div style="font-size:10.5px;color:#94A3B8;">${V19_STATE.clientPeriod}产出</div>
+                <div style="font-size:14px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;margin-top:2px;">¥${(c.out30 * pMult).toFixed(2)}</div>
+              </div>
+              <span style="color:#CBD5E1;font-size:15px;">›</span>
+            </div>
+          </div>
+        `).join('') || '<div class="v19-card" style="text-align:center;color:#94A3B8;font-size:12px;padding:24px;">暂无匹配客户</div>'}
+      </div>
+    `;
+  } else {
+    const waitingCnt = V19_SILENT_CLIENTS.filter(c => c.status === '静默待激活').length;
+    const contactedCnt = V19_SILENT_CLIENTS.filter(c => c.status === '已联系').length;
+    const filtered = V19_SILENT_CLIENTS.filter(c => {
+      if (V19_STATE.silentManageMode && c.status !== '静默待激活') return false;
+      if (!V19_STATE.silentManageMode && c.status !== V19_STATE.silentStatus) return false;
+      if (q && !(c.name + c.id + c.phone).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const selCount = V19_STATE.silentSelectedIds.length;
+    listHtml = `
+      <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px 0;">
+        ${[
+          { key: '静默待激活', label: '静默待激活 ' + waitingCnt },
+          { key: '已联系', label: '已联系 ' + contactedCnt },
+          { key: '重新首单', label: '重新首单 0' },
+          { key: '待移交导师', label: '待移交导师 0' }
+        ].map(st => {
+          const on = V19_STATE.silentStatus === st.key;
+          return `<button onclick="V19_STATE.silentStatus='${st.key}';V19_STATE.silentManageMode=false;V19_STATE.silentSelectedIds=[];v19RenderMobile();" style="height:26px;padding:0 10px;border-radius:99px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;${on ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${st.label}</button>`;
+        }).join('')}
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 2px 4px;">
+        <span style="font-size:12px;color:#64748B;">
+          ${V19_STATE.silentManageMode
+            ? `共 ${filtered.length} 位客户 · 已选 <strong style="color:#FF5A1F;">${selCount}</strong> 位`
+            : `共 <strong style="color:#0F172A;">${filtered.length}</strong> 位客户`}
+        </span>
+        ${V19_STATE.silentStatus === '静默待激活' && waitingCnt > 0 ? `
+          <button onclick="v19ToggleSilentManage()" style="border:none;background:none;color:#FF5A1F;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 4px;">
+            ${V19_STATE.silentManageMode ? '完成' : '管理'}
+          </button>
+        ` : ''}
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${filtered.length ? filtered.map(c => {
+          const checked = V19_STATE.silentSelectedIds.includes(c.id);
+          return `
+            <div class="v19-client-card" onclick="${V19_STATE.silentManageMode ? `v19ToggleSilentSelect('${c.id}')` : ''}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;${V19_STATE.silentManageMode ? 'cursor:pointer;' : ''}${checked ? 'background:#FFF9F5;border:1px solid #FFD6C2;' : ''}">
+              <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                ${V19_STATE.silentManageMode ? `
+                  <span style="width:19px;height:19px;border-radius:50%;border:1.8px solid ${checked ? '#FF5A1F' : '#CBD5E1'};background:${checked ? '#FF5A1F' : '#FFFFFF'};color:#FFFFFF;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${checked ? '✓' : ''}</span>
+                ` : ''}
+                <span style="width:36px;height:36px;border-radius:10px;background:${c.bg};color:${c.fg};font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${c.av}</span>
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:5px;"><span style="font-size:13px;font-weight:800;">${c.name}</span><span style="font-size:10px;padding:1px 6px;border-radius:5px;background:#F1F5F9;color:#64748B;">未首单</span></div>
+                  <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">${c.status === '已联系' ? '站内信已发送 · 待用户回复' : `已进入 ${c.daysIn} 天 · 未完成首单 · ${c.idleDays} 天未动`}</div>
+                </div>
+              </div>
+              ${!V19_STATE.silentManageMode ? `
+                ${c.status === '已联系'
+                  ? `<button class="v19-act-btn" onclick="showToast('查看已发送站内信记录')">查看</button>`
+                  : `<button class="v19-act-btn brand" onclick="V19_STATE.silentSelectedIds=['${c.id}'];v19OpenBatchMsgSheet();">联系</button>`}
+              ` : ''}
+            </div>
+          `;
+        }).join('') : '<div class="v19-card" style="text-align:center;color:#94A3B8;font-size:12px;padding:24px;">该状态下暂无静默客户</div>'}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="v19-phone-body">
+      <div class="v19-body-content">
+      <div class="v19-top-bar">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div class="v17-avatar" style="width:34px;height:34px;font-size:13px;">琪</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span style="font-size:15px;font-weight:800;color:#0F172A;">小琪</span>
+              <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:#EFF6FF;color:#2563EB;">商务经理 · A档</span>
+            </div>
+          </div>
+        </div>
+        <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
+      </div>
+
+      <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:10px;">
+        <!-- 顶部拓新总览卡 + 拓新码（移除原 6 格来源质量，首屏直出作战区） -->
+        <div class="v19-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="min-width:0;">
+            <div style="font-size:11.5px;color:#64748B;font-weight:600;">来源有效流水 · ${V19_STATE.clientPeriod}</div>
+            <div style="font-size:23px;font-weight:800;color:#0F172A;margin:4px 0;font-variant-numeric:tabular-nums;">¥${totalFlow.toFixed(2)}</div>
+            <div style="font-size:10.5px;color:#94A3B8;">名下 605 位客户 · 过程体检见「我的」</div>
+          </div>
+          <button class="v17-recruit-btn" onclick="v19OpenQr()">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><path d="M12 12h2v2h-2zM15 15h2v2h-2zM12 16h2"/></svg>
+            <span>拓新码</span>
+          </button>
+        </div>
+
+        <!-- 新来源 / 静默激活 保留原版全宽圆角灰槽分段切换 -->
+        <div class="v19-seg-bar">
+          <button class="v19-seg-tab ${V19_STATE.clientSub === 'new' ? 'active' : ''}" onclick="v19SetClientSub('new')">新来源</button>
+          <button class="v19-seg-tab ${V19_STATE.clientSub === 'silent' ? 'active' : ''}" onclick="v19SetClientSub('silent')">静默激活</button>
+        </div>
+
+        <!-- 「今日待办」入口条（新来源与静默激活两个 Tab 下均常驻显示，点击进入独立二级页） -->
+        <div onclick="v19SetTab('todo')" style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:14px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,0.03);">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="width:32px;height:32px;border-radius:10px;background:#FFF0E6;color:#FF5A1F;font-size:15px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">!</span>
+            <div style="min-width:0;">
+              <div style="font-size:13.5px;font-weight:800;color:#0F172A;">今日待办</div>
+              <div style="font-size:11px;color:#64748B;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${remainTodo > 0 ? '还剩 ' + remainTodo + ' 件待处理 · 新来源 / 首单 / 激活 / 移交' : '今日待办已全部处理完毕'}</div>
+            </div>
+          </div>
+          <span style="color:#94A3B8;font-size:16px;flex-shrink:0;">›</span>
+        </div>
+
+        <!-- 时间筛选 + 搜索 -->
+        <div class="v19-card" style="padding:10px 12px;">
+          <div class="v15-time-tabs" style="margin-bottom:8px;">
+            ${['今日', '近7天', '近30天', '累计'].map(t => `<button class="v15-time-btn ${V19_STATE.clientPeriod === t ? 'active' : ''}" onclick="V19_STATE.clientPeriod='${t}';v19RenderMobile();">${t}</button>`).join('')}
+          </div>
+          <div style="position:relative;">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#94A3B8" stroke-width="2" style="position:absolute;left:10px;top:10px;"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+            <input class="v17-search-inp" id="v19ClientSearchInp" value="${v14Esc(V19_STATE.clientQuery)}" placeholder="搜索客户昵称 / 用户ID / 手机号" oninput="V19_STATE.clientQuery=this.value;v19RenderMobile();document.getElementById('v19ClientSearchInp')?.focus();">
+          </div>
+        </div>
+
+        ${listHtml}
+      </div>
+      </div>
+
+      ${V19_STATE.clientSub === 'silent' && V19_STATE.silentManageMode ? `
+        <div style="position:sticky;bottom:0;z-index:18;background:#FFFFFF;border-top:1px solid #EEF2F6;padding:10px 14px;display:flex;align-items:center;gap:12px;">
+          <button onclick="v19ToggleSilentSelectAll()" style="border:none;background:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer;flex-shrink:0;">
+            <span style="width:18px;height:18px;border-radius:50%;border:1.8px solid ${V19_STATE.silentSelectedIds.length > 0 && V19_STATE.silentSelectedIds.length === V19_SILENT_CLIENTS.filter(x => x.status === '静默待激活').length ? '#FF5A1F' : '#CBD5E1'};background:${V19_STATE.silentSelectedIds.length > 0 && V19_STATE.silentSelectedIds.length === V19_SILENT_CLIENTS.filter(x => x.status === '静默待激活').length ? '#FF5A1F' : '#FFFFFF'};color:#FFFFFF;font-size:11px;display:inline-flex;align-items:center;justify-content:center;">${V19_STATE.silentSelectedIds.length > 0 && V19_STATE.silentSelectedIds.length === V19_SILENT_CLIENTS.filter(x => x.status === '静默待激活').length ? '✓' : ''}</span>
+            <span>全选</span>
+          </button>
+          <button onclick="v19OpenBatchMsgSheet()" style="flex:1;height:38px;border:none;border-radius:10px;background:${V19_STATE.silentSelectedIds.length > 0 ? 'linear-gradient(90deg,#FF6A2B,#FF5A1F)' : '#E2E8F0'};color:${V19_STATE.silentSelectedIds.length > 0 ? '#FFFFFF' : '#94A3B8'};font-size:13px;font-weight:800;cursor:pointer;">
+            发站内信联系 (${V19_STATE.silentSelectedIds.length})
+          </button>
+        </div>
+      ` : v19DockHtml('client')}
+    </div>
+  `;
+}
+
+function v19RenderPerfPage() {
+  const mult = V18_CLIENT_PERIOD_MULT[V19_STATE.perfPeriod] || 1;
+  const q = V19_STATE.perfQuery.trim().toLowerCase();
+  const baseClients = [
+    { name: '罚玲', ch: '罚', status: '跟进中', out30: 115437.77, perf30: 6349.08 },
+    { name: '星辰矩阵', ch: '星', status: '跟进中', out30: 128650.00, perf30: 5146.00 },
+    { name: '青禾短剧', ch: '青', status: '已首单', out30: 52680.20, perf30: 2897.41 }
+  ];
+  const clients = baseClients
+    .filter(c => !q || c.name.toLowerCase().includes(q))
+    .sort((a, b) => V19_STATE.perfSort === 'output' ? (b.out30 - a.out30) : (b.perf30 - a.perf30));
+  const sumOut = clients.reduce((s, c) => s + c.out30 * mult, 0);
+  const sumPerf = clients.reduce((s, c) => s + c.perf30 * mult, 0);
+
+  return `
+    <div class="v19-phone-body">
+      <div class="v19-body-content">
+      <div class="v19-top-bar">
+        <span style="font-size:17px;font-weight:800;color:#0F172A;">绩效</span>
+        <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
+      </div>
+
+      <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:11px;">
+        <!-- 顶部绩效统计卡（含日历 + 今日新增 + 折叠来源构成，砍掉中间 500px 冗余！） -->
+        <div class="v18-hero-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:12px;opacity:0.92;font-weight:600;">本月预计绩效</span>
+            <button class="v18-cal-entry-btn" onclick="v19SetTab('calendar')">
+              ${V18_CAL_ICON_SVG}
+              <span>商务绩效日历 ›</span>
+            </button>
+          </div>
+          <div style="font-size:28px;font-weight:800;margin:6px 0 8px;font-variant-numeric:tabular-nums;letter-spacing:-0.6px;">¥15759.65</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,0.16);border-radius:10px;padding:8px 6px;text-align:center;font-variant-numeric:tabular-nums;">
+            <div><div style="font-size:10px;opacity:0.85;">已结算</div><div style="font-size:12.5px;font-weight:800;margin-top:2px;">¥11252.82</div></div>
+            <div><div style="font-size:10px;opacity:0.85;">待结算</div><div style="font-size:12.5px;font-weight:800;margin-top:2px;">¥3094.53</div></div>
+            <div><div style="font-size:10px;opacity:0.85;">今日新增</div><div style="font-size:12.5px;font-weight:800;margin-top:2px;">+¥520.28</div></div>
+          </div>
+
+          <div class="v19-perf-fold-btn" onclick="V19_STATE.perfFoldOpen=!V19_STATE.perfFoldOpen;v19RenderMobile();">
+            <span>绩效来源构成（外部新来源 / 激活 / 复购 / 复核）</span>
+            <span style="font-weight:700;">${V19_STATE.perfFoldOpen ? '收起 ▲' : '展开 ▾'}</span>
+          </div>
+          ${V19_STATE.perfFoldOpen ? `
+            <div class="v19-perf-fold-grid">
+              <div><div style="font-size:10px;color:#64748B;">外部新来源贡献</div><div style="font-size:13px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥15759.65</div></div>
+              <div><div style="font-size:10px;color:#94A3B8;">静默激活贡献</div><div style="font-size:13px;font-weight:700;color:#94A3B8;font-variant-numeric:tabular-nums;">+¥0.00</div></div>
+              <div><div style="font-size:10px;color:#94A3B8;">留存/复购贡献</div><div style="font-size:13px;font-weight:700;color:#94A3B8;font-variant-numeric:tabular-nums;">+¥0.00</div></div>
+              <div><div style="font-size:10px;color:#94A3B8;">异常扣减/复核中</div><div style="font-size:13px;font-weight:700;color:#94A3B8;font-variant-numeric:tabular-nums;">+¥0.00</div></div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- 首屏直出：绩效贡献客户排行（与客户页同款时间+搜索卡片 + 排序切换） -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:15px;font-weight:800;color:#0F172A;">绩效贡献客户</span>
+            <button onclick="V19_STATE.perfSort=V19_STATE.perfSort==='perf'?'output':'perf';v19RenderMobile();" style="border:1px solid #EAEEF4;background:#FFFFFF;color:#334155;border-radius:99px;height:26px;padding:0 10px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+              <span>${V19_STATE.perfSort === 'perf' ? '绩效高→低' : '产出高→低'}</span>
+              <span style="font-size:10px;color:#94A3B8;">⇅</span>
+            </button>
+          </div>
+
+          <div class="v19-card" style="padding:10px 12px;margin-bottom:9px;">
+            <div class="v15-time-tabs" style="margin-bottom:8px;">
+              ${['今天', '昨天', '近7天', '近30天', '累计'].map(p => `<button class="v15-time-btn ${V19_STATE.perfPeriod === p ? 'active' : ''}" onclick="V19_STATE.perfPeriod='${p}';v19RenderMobile();">${p}</button>`).join('')}
+            </div>
+            <div style="position:relative;">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#94A3B8" stroke-width="2" style="position:absolute;left:10px;top:10px;"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+              <input class="v17-search-inp" id="v19PerfSearchInp" value="${v14Esc(V19_STATE.perfQuery)}" placeholder="搜索贡献客户昵称" oninput="V19_STATE.perfQuery=this.value;v19RenderMobile();document.getElementById('v19PerfSearchInp')?.focus();">
+            </div>
+          </div>
+
+          <div style="background:#FFF9F5;border:1px solid #FFE4D6;border-radius:10px;padding:7px 11px;margin-bottom:8px;font-size:11.5px;color:#475569;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;">
+            <span>合计客户产出 <strong style="color:#0F172A;">¥${sumOut.toFixed(2)}</strong>，预计绩效 <strong style="color:#FF5A1F;">¥${sumPerf.toFixed(2)}</strong></span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${clients.map((c, idx) => {
+              const outVal = (c.out30 * mult).toFixed(2);
+              const perfVal = (c.perf30 * mult).toFixed(2);
+              const rankCls = idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : 'rn';
+              return `
+                <div class="v19-card" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;">
+                  <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                    <span class="v14-rank-num ${rankCls}">${idx + 1}</span>
+                    <span style="width:32px;height:32px;border-radius:9px;background:#F1F5F9;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#475569;flex-shrink:0;">${c.ch}</span>
+                    <div style="min-width:0;">
+                      <div style="display:flex;align-items:center;gap:5px;"><span style="font-size:13px;font-weight:800;">${c.name}</span><span class="v15-status-pill">${c.status}</span></div>
+                      <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;font-variant-numeric:tabular-nums;">${V19_STATE.perfPeriod}有效产出 ¥${outVal}</div>
+                    </div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div style="font-size:10px;color:#94A3B8;">${V19_STATE.perfPeriod === '累计' ? '累计绩效' : '预计绩效'}</div>
+                    <div style="font-size:14px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥${perfVal}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+      </div>
+
+      ${v19DockHtml('perf')}
+    </div>
+  `;
+}
+
+function v19RenderMePage() {
+  return `
+    <div class="v19-phone-body">
+      <div class="v19-body-content">
+      <div class="v19-top-bar">
+        <span style="font-size:17px;font-weight:800;color:#0F172A;">我的</span>
+        <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
+      </div>
+
+      <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:11px;">
+        <!-- 1. 商务身份 + 本月过程体检（收拢自原绩效页提升动作 + 原客户页来源质量） -->
+        <div class="v19-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="v17-avatar" style="width:44px;height:44px;font-size:17px;">琪</div>
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:16px;font-weight:800;color:#0F172A;">小琪</span>
+                  <span style="font-size:10.5px;color:#64748B;">商务经理</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:3px;font-size:10.5px;">
+                  <span style="background:#FFF4ED;color:#FF5A1F;font-weight:700;padding:1px 6px;border-radius:5px;">A档 · 经理</span>
+                  <span style="color:#059669;">● 身份正常</span>
+                  <span style="color:#2563EB;">● 本月服务中</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="v19-me-health-grid">
+            <div><div style="font-size:15px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;">605</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">本月跟进</div></div>
+            <div><div style="font-size:15px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">3位</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">新增有效</div></div>
+            <div><div style="font-size:15px;font-weight:800;color:#059669;font-variant-numeric:tabular-nums;">67%</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">首单推进率</div></div>
+            <div><div style="font-size:15px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;">0%</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">复核异常</div></div>
+          </div>
+
+          <div style="margin-top:9px;padding-top:8px;border-top:1px dashed #EEF2F6;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748B;cursor:pointer;" onclick="V19_STATE.meMoreQuality=!V19_STATE.meMoreQuality;v19RenderMobile();">
+            <span>来源质量明细（持续跟进 100% · 留存率 0% · 投诉 0）</span>
+            <span style="color:#FF5A1F;font-weight:600;">${V19_STATE.meMoreQuality ? '收起 ▲' : '展开 ▾'}</span>
+          </div>
+          ${V19_STATE.meMoreQuality ? `
+            <div style="margin-top:8px;background:#F8FAFC;border-radius:10px;padding:9px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:11px;">
+              <div><div style="font-weight:800;color:#2563EB;">100%</div><div style="font-size:10px;color:#94A3B8;">持续跟进</div></div>
+              <div><div style="font-weight:800;color:#0F172A;">0.17%</div><div style="font-size:10px;color:#94A3B8;">有效率</div></div>
+              <div><div style="font-weight:800;color:#0F172A;">0%</div><div style="font-size:10px;color:#94A3B8;">留存率</div></div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- 2. 新增：我的钱包入口卡（可提现余额 + 已提现余额，提现提示敬请期待） -->
+        <div class="v19-card" style="padding:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#FF7E3E,#FF5A1F);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5"/><path d="M12.5 10h5" stroke-linecap="round"/></svg>
+              </span>
+              <span style="font-size:14px;font-weight:800;color:#0F172A;">我的钱包</span>
+            </div>
+            <button onclick="showToast('提现功能即将上线，敬请期待')" style="height:26px;padding:0 11px;border-radius:99px;border:1px solid #FFD6C2;background:#FFF4ED;color:#FF5A1F;font-size:11px;font-weight:700;cursor:pointer;">去提现 ›</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#F8FAFC;border-radius:11px;padding:11px 12px;font-variant-numeric:tabular-nums;">
+            <div>
+              <div style="font-size:10.5px;color:#64748B;">可提现余额（元）</div>
+              <div style="font-size:19px;font-weight:800;color:#FF5A1F;margin-top:3px;letter-spacing:-0.3px;">11252.82</div>
+            </div>
+            <div style="border-left:1px solid #EAEEF4;padding-left:12px;">
+              <div style="font-size:10.5px;color:#64748B;">已提现余额（元）</div>
+              <div style="font-size:19px;font-weight:800;color:#0F172A;margin-top:3px;letter-spacing:-0.3px;">32480.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 精简核心设置与规则（仅保留联系方式 + 规则与手册，移除社群/运营/反馈） -->
+        <div class="v19-card" style="padding:4px 14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F4F6F9;cursor:pointer;" onclick="v19OpenContactSheet()">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:34px;height:34px;border-radius:10px;background:#FFF4ED;color:#FF5A1F;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">☎</span>
+              <div>
+                <div style="font-size:13.5px;font-weight:800;color:#0F172A;">联系方式</div>
+                <div style="font-size:11px;color:#64748B;margin-top:2px;">微信号：${v14Esc(V19_STATE.contactWechat)} · 客户联系展示用</div>
+              </div>
+            </div>
+            <span style="font-size:11.5px;font-weight:700;color:#FF5A1F;background:#FFF4ED;padding:3px 9px;border-radius:99px;">已设置 ›</span>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F4F6F9;cursor:pointer;" onclick="v19OpenRuleSheet('boundary')">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#475569;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">▤</span>
+              <div>
+                <div style="font-size:13.5px;font-weight:800;color:#0F172A;">规则与手册</div>
+                <div style="font-size:11px;color:#64748B;margin-top:2px;">合规边界 · 数据口径 · 商务经理手册</div>
+              </div>
+            </div>
+            <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;cursor:pointer;" onclick="v19OpenPerfSourceSheet('new_src')">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:34px;height:34px;border-radius:10px;background:#EFF6FF;color:#2563EB;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">¥</span>
+              <div>
+                <div style="font-size:13.5px;font-weight:800;color:#0F172A;">绩效来源说明</div>
+                <div style="font-size:11px;color:#64748B;margin-top:2px;">外部新来源 · 静默激活 · 留存复购 · 异常扣减</div>
+              </div>
+            </div>
+            <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
+          </div>
+        </div>
+
+        <!-- 4. 底部极淡灰一句话合规声明（替代原 3 行合规大列表） -->
+        <div style="text-align:center;font-size:10px;color:#94A3B8;line-height:1.6;padding:6px 8px;">
+          来源只记录不改团队关系 · 移交导师后不负责服务交付<br>商务绩效由平台另付，不参与团队分润
+        </div>
+      </div>
+      </div>
+
+      ${v19DockHtml('me')}
+    </div>
+  `;
+}
+
+function v19GetLockedTodoType() {
+  if (V19_STATE.todoFilter !== '全部') return V19_STATE.todoFilter;
+  if (!V19_STATE.todoSelectedIds.length) return '';
+  const first = V19_TODOS.find(x => x.id === V19_STATE.todoSelectedIds[0] && !x.done);
+  return first ? first.type : '';
+}
+
+function v19ToggleTodoManage() {
+  V19_STATE.todoManageMode = !V19_STATE.todoManageMode;
+  V19_STATE.todoSelectedIds = [];
+  v19RenderMobile();
+}
+
+function v19ToggleTodoSelect(id) {
+  const item = V19_TODOS.find(x => x.id === id && !x.done);
+  if (!item) return;
+  const idx = V19_STATE.todoSelectedIds.indexOf(id);
+  if (idx >= 0) {
+    V19_STATE.todoSelectedIds.splice(idx, 1);
+  } else {
+    const locked = v19GetLockedTodoType();
+    if (locked && item.type !== locked) {
+      showToast(`批量操作不可跨类型混选（当前已锁定「${locked}」）`);
+      return;
+    }
+    V19_STATE.todoSelectedIds.push(id);
+    V19_STATE.batchType = v19DefaultBatchTypeByTodo(item.type);
+  }
+  v19RenderMobile();
+}
+
+function v19ToggleTodoSelectAll() {
+  const locked = v19GetLockedTodoType();
+  const pending = V19_TODOS.filter(x => !x.done);
+  if (!pending.length) return;
+  const targetType = locked || pending[0].type;
+  const elig = pending.filter(x => x.type === targetType).map(x => x.id);
+  if (V19_STATE.todoSelectedIds.length === elig.length) {
+    V19_STATE.todoSelectedIds = [];
+  } else {
+    V19_STATE.todoSelectedIds = elig.slice();
+    V19_STATE.batchType = v19DefaultBatchTypeByTodo(targetType);
+    if (!locked && V19_STATE.todoFilter === '全部') {
+      showToast(`已全选同类型「${targetType}」（不可跨类型混选）`);
+    }
+  }
+  v19RenderMobile();
+}
+
+function v19OpenBatchFollowSheet(isSingle) {
+  const selItems = V19_TODOS.filter(x => !x.done && V19_STATE.todoSelectedIds.includes(x.id));
+  if (!selItems.length) { showToast('请先勾选至少 1 位同类型待办客户'); return; }
+  const curType = selItems[0].type;
+  const singleMode = !!isSingle || selItems.length === 1;
+  const types = ['首次联系', '首单推进', '复购提醒', '客户反馈'];
+  const results = ['已联系', '待客户回复', '已推进首单', '需要导师协助'];
+  const reminds = ['今天', '明天', '3 天后'];
+  const pillStyle = on => on
+    ? 'background:#FF5A1F;color:#FFFFFF;border:1px solid #FF5A1F;font-weight:700;'
+    : 'background:#F4F6F9;color:#475569;border:1px solid #EEF2F6;font-weight:600;';
+  v19OpenSheet(singleMode ? '记录跟进' : '批量记录跟进', `已选 ${selItems.length} 位「${curType}」客户`, `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="background:#F8FAFC;border:1px solid #EEF2F6;border-radius:11px;padding:10px 12px;">
+        <div style="font-size:11.5px;font-weight:800;color:#0F172A;margin-bottom:4px;">本次跟进客户</div>
+        <div style="font-size:11.5px;color:#64748B;line-height:1.5;">${selItems.map(x => v14Esc(x.name)).join('、')}</div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:800;color:#0F172A;margin-bottom:6px;">跟进类型</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${types.map(t => `<button onclick="V19_STATE.batchType='${t}';v19OpenBatchFollowSheet(${singleMode});" style="height:28px;padding:0 11px;border-radius:99px;font-size:11.5px;cursor:pointer;${pillStyle(V19_STATE.batchType === t)}">${t}</button>`).join('')}
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:800;color:#0F172A;margin-bottom:6px;">跟进结果</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${results.map(r => `<button onclick="V19_STATE.batchResult='${r}';v19OpenBatchFollowSheet(${singleMode});" style="height:28px;padding:0 11px;border-radius:99px;font-size:11.5px;cursor:pointer;${pillStyle(V19_STATE.batchResult === r)}">${r}</button>`).join('')}
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12px;font-weight:800;color:#0F172A;">备注</span>
+          <span style="font-size:10.5px;color:#94A3B8;">选填</span>
+        </div>
+        <textarea id="v19BatchNoteInp" rows="3" style="width:100%;border:1px solid #E2E8F0;border-radius:10px;padding:8px 10px;font-size:12px;outline:none;resize:none;" placeholder="补充本次沟通要点" oninput="V19_STATE.batchNote=this.value">${v14Esc(V19_STATE.batchNote)}</textarea>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:800;color:#0F172A;margin-bottom:6px;">下一步提醒</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${reminds.map(rm => `<button onclick="V19_STATE.batchRemind='${rm}';v19OpenBatchFollowSheet(${singleMode});" style="height:28px;padding:0 12px;border-radius:99px;font-size:11.5px;cursor:pointer;${pillStyle(V19_STATE.batchRemind === rm)}">${rm}</button>`).join('')}
+        </div>
+        <div style="font-size:10.5px;color:#94A3B8;line-height:1.5;margin-top:8px;">${singleMode ? '保存跟进仅记录联系结果，不发送站内信。' : '所选客户将分别保存相同的跟进信息。保存跟进仅记录联系结果，不发送站内信。'}</div>
+      </div>
+
+      <button style="width:100%;height:40px;border:none;border-radius:12px;background:linear-gradient(90deg,#FF6A2B,#FF5A1F);color:#FFFFFF;font-size:13.5px;font-weight:800;cursor:pointer;" onclick="v19ConfirmBatchFollow()">${singleMode ? '保存跟进' : '批量保存跟进（' + selItems.length + '人）'}</button>
+    </div>
+  `);
+}
+
+function v19ConfirmBatchFollow() {
+  const cnt = V19_STATE.todoSelectedIds.length;
+  V19_TODOS.forEach(t => {
+    if (V19_STATE.todoSelectedIds.includes(t.id)) t.done = true;
+  });
+  V19_STATE.todoSelectedIds = [];
+  V19_STATE.todoManageMode = false;
+  V19_STATE.batchNote = '';
+  v19CloseSheet();
+  v19RenderMobile();
+  showToast(cnt === 1 ? '已保存跟进记录并完成待办' : `已批量保存 ${cnt} 位客户的跟进记录`);
+}
+
+function v19RenderTodoPage() {
+  const pending = V19_TODOS.filter(x => !x.done);
+  const filters = ['全部', '新来源待确认', '首单待推进', '静默待激活', '待移交导师'];
+  const list = V19_STATE.todoFilter === '全部' ? pending : pending.filter(x => x.type === V19_STATE.todoFilter);
+  const lockedType = v19GetLockedTodoType();
+  const selCount = V19_STATE.todoSelectedIds.length;
+  const eligList = lockedType ? pending.filter(x => x.type === lockedType) : list;
+  const allChecked = eligList.length > 0 && selCount === eligList.length && !!lockedType;
+  const batchBtnLabel = lockedType === '新来源待确认' ? '联系确认'
+    : lockedType === '首单待推进' ? '推进首单'
+    : lockedType === '静默待激活' ? '联系激活'
+    : lockedType === '待移交导师' ? '移交导师'
+    : '批量记录跟进';
+
+  return `
+    <div class="v19-phone-body">
+      <div class="v19-body-content">
+        <!-- 页面顶栏：右上角放置「管理 / 完成」 -->
+        <div class="v19-top-bar" style="border-bottom:1px solid #EEF2F6;">
+          <button class="v15-back-btn" onclick="V19_STATE.todoManageMode=false;V19_STATE.todoSelectedIds=[];v19SetTab('client');">‹</button>
+          <span style="font-size:15.5px;font-weight:800;color:#0F172A;">今日待办 (${pending.length})</span>
+          ${pending.length > 0 ? `
+            <button onclick="v19ToggleTodoManage()" style="border:none;background:none;color:#FF5A1F;font-size:13px;font-weight:700;cursor:pointer;padding:2px 4px;min-width:36px;text-align:right;">
+              ${V19_STATE.todoManageMode ? '完成' : '管理'}
+            </button>
+          ` : `<span style="width:36px;"></span>`}
+        </div>
+
+        <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;">
+            ${filters.map(f => {
+              const cnt = f === '全部' ? pending.length : pending.filter(x => x.type === f).length;
+              const on = V19_STATE.todoFilter === f;
+              return `<button onclick="V19_STATE.todoFilter='${f}';V19_STATE.todoSelectedIds=[];v19RenderMobile();" style="height:28px;padding:0 11px;border-radius:99px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;${on ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${f} ${cnt}</button>`;
+            }).join('')}
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px;">
+            <span style="font-size:11.5px;color:#64748B;">
+              ${V19_STATE.todoManageMode
+                ? (lockedType
+                    ? `已锁定「<strong style="color:#0F172A;">${lockedType}</strong>」· 已选 <strong style="color:#FF5A1F;">${selCount}</strong> 位（仅限同类型批量）`
+                    : `请选择同一类型的待办进行批量操作（不可跨类型混选）`)
+                : `共 ${list.length} 件待办`}
+            </span>
+            ${!V19_STATE.todoManageMode ? `<span style="font-size:11px;color:#94A3B8;cursor:pointer;" onclick="V19_TODOS.forEach(x=>x.done=false);v19RenderMobile();showToast('已重置演示待办');">↺ 重置演示</span>` : ''}
+          </div>
+
+          ${list.length ? list.map(t => {
+            const checked = V19_STATE.todoSelectedIds.includes(t.id);
+            const disabled = V19_STATE.todoManageMode && !!lockedType && t.type !== lockedType;
+            return `
+              <div class="v19-card" onclick="${V19_STATE.todoManageMode ? `v19ToggleTodoSelect('${t.id}')` : ''}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;${V19_STATE.todoManageMode ? 'cursor:pointer;' : ''}${checked ? 'background:#FFF9F5;border:1px solid #FFD6C2;' : ''}${disabled ? 'opacity:0.42;' : ''}">
+                <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                  ${V19_STATE.todoManageMode ? `
+                    <span style="width:19px;height:19px;border-radius:50%;border:1.8px solid ${checked ? '#FF5A1F' : '#CBD5E1'};background:${checked ? '#FF5A1F' : '#FFFFFF'};color:#FFFFFF;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${checked ? '✓' : ''}</span>
+                  ` : `
+                    <span style="width:7px;height:7px;border-radius:50%;background:${t.dot};flex-shrink:0;"></span>
+                  `}
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span style="font-size:13.5px;font-weight:800;color:#0F172A;">${v14Esc(t.name)}</span>
+                      <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:#F1F5F9;color:#475569;">${t.type}</span>
+                    </div>
+                    <div style="font-size:11px;color:#94A3B8;margin-top:3px;">${v14Esc(t.desc)}</div>
+                  </div>
+                </div>
+                ${!V19_STATE.todoManageMode ? `<button class="v19-act-btn brand" style="flex-shrink:0;" onclick="v19HandleTodoAction('${t.id}')">${t.btn}</button>` : ''}
+              </div>
+            `;
+          }).join('') : `
+            <div class="v19-card" style="text-align:center;padding:36px 16px;color:#94A3B8;">
+              <div style="font-size:14px;font-weight:800;color:#059669;margin-bottom:4px;">今日待办已全部处理完毕</div>
+              <div style="font-size:11.5px;">点击左上角返回客户作战主台</div>
+            </div>
+          `}
+        </div>
+      </div>
+
+      ${V19_STATE.todoManageMode ? `
+        <div style="position:sticky;bottom:0;z-index:18;background:#FFFFFF;border-top:1px solid #EEF2F6;padding:10px 14px;display:flex;align-items:center;gap:12px;">
+          <button onclick="v19ToggleTodoSelectAll()" style="border:none;background:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer;flex-shrink:0;">
+            <span style="width:18px;height:18px;border-radius:50%;border:1.8px solid ${allChecked ? '#FF5A1F' : '#CBD5E1'};background:${allChecked ? '#FF5A1F' : '#FFFFFF'};color:#FFFFFF;font-size:11px;display:inline-flex;align-items:center;justify-content:center;">${allChecked ? '✓' : ''}</span>
+            <span>全选同类型</span>
+          </button>
+          <button onclick="${lockedType === '待移交导师' ? 'v19OpenTodoTransferSheet(false)' : 'v19OpenBatchFollowSheet(false)'}" style="flex:1;height:38px;border:none;border-radius:10px;background:${selCount > 0 ? 'linear-gradient(90deg,#FF6A2B,#FF5A1F)' : '#E2E8F0'};color:${selCount > 0 ? '#FFFFFF' : '#94A3B8'};font-size:13px;font-weight:800;cursor:pointer;">
+            ${batchBtnLabel} (${selCount})
+          </button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function v19RenderMobile() {
+  const root = document.getElementById('v19MobileRoot');
+  if (!root) return;
+  if (V19_STATE.tab === 'client') root.innerHTML = v19RenderClientPage();
+  else if (V19_STATE.tab === 'todo') root.innerHTML = v19RenderTodoPage();
+  else if (V19_STATE.tab === 'perf') root.innerHTML = v19RenderPerfPage();
+  else if (V19_STATE.tab === 'calendar') {
+    // 复用 V1.8 商务绩效日历渲染，并将返回按钮指向 v19SetTab('perf')
+    root.innerHTML = v18RenderCalendarMobile().replace(/v18SetPage\('home'\)/g, "v19SetTab('perf')");
+  } else {
+    root.innerHTML = v19RenderMePage();
+  }
+}
+
+// ==================== V1.9 商务 3.0 标准 4-Sheet 需求文档 ====================
+const V19_EXCEL_RULES = [
+  {
+    mod: '商务 3.0 · 客户页重构',
+    type: '优化',
+    front: '移除顶部 6 格「来源质量」指标卡（移入「我的」页）；保留「拓新码」高亮按钮与原版「新来源 / 静默激活」圆角灰槽分段切换；保留「今日待办」精简入口条（显示待处理件数与分类摘要，点击跳转独立「今日待办」二级页，不再在首页原地展开）；默认时间维度由「今日」改为「近30天」；新来源客户卡片保留原版干净左右结构，点击卡片直接进入现有「拓新客户详情」页（现有详情页不做调整）。',
+    back: '纯前端改版（0 后台改动）；复用现有拓新客户列表、拓新客户详情、今日待办列表、静默激活列表与移交导师接口。',
+    fallback: '今日待办件数为 0 时，入口条副标提示「今日待办已全部处理完毕」，二级页展示完成空态。',
+    rule: '① 独立「今日待办」二级页在「新来源」与「静默激活」Tab 下均常驻入口，页面右上角标题右侧固定放置「管理 / 完成」按钮；② 4 种待办类型（新来源待确认/首单待推进/静默待激活/待移交导师）均支持批量操作，但不可跨类型混选（勾选首条即锁定当前批次类型，其他类型置灰拦截）；③ 前 3 类待办（单条与批量）统一弹出「记录跟进 / 批量记录跟进」浮层；「待移交导师」（单条与批量）单独弹出「移交导师判断 / 批量移交导师判断」专属浮层（含客户摘要、推荐导师机构搜索选择、移交原因、5 步移交流程、底部暂不移交/确认移交双按钮），批量移交顶部必须醒目提示「批量移交请谨慎操作，建议根据用户实际需求或做单项目，进行导师匹配移交」；④ 静默激活 Tab 下「静默待激活」支持「管理」批量发站内信并自动移入「已联系」列表。'
+  },
+  {
+    mod: '商务 3.0 · 绩效页精简与提效',
+    type: '优化',
+    front: '移除原中间 500px 的「绩效来源拆解(4行)」与「绩效提升动作(4大卡)」；顶部橙色绩效卡保留「商务绩效日历 ›」入口，新增「已结算 / 待结算 / 今日新增」3列指标及底部「绩效来源构成 ▾」折叠条；首屏直接展示「绩效贡献客户」排行（5档时间筛选 + 客户搜索 + 当期小计）。',
+    back: '纯前端改版（0 后台改动）；复用现有绩效汇总、商务绩效日历与贡献客户排行接口。',
+    fallback: '来源构成中 0.00 项浅灰弱化；无贡献客户时展示空态。',
+    rule: '排行标题统一为「绩效贡献客户」，右侧提供排序切换（绩效高→低 / 产出高→低）；时间与搜索统一复用客户页同款纯白筛选卡（5档时间默认选中「今天」），下方同步展示汇总条「合计客户产出 ¥xx.xx，预计绩效 ¥xx.xx」，金额全部启用 tabular-nums。'
+  },
+  {
+    mod: '商务 3.0 · 我的页瘦身重构',
+    type: '优化',
+    front: '顶部升级为「商务身份 + 4 宫格月度过程体检」及可展开来源质量明细；新增「我的钱包」卡片（展示可提现余额、已提现余额与「去提现 ›」按钮）；精简保留「联系方式」「规则与手册(3合1抽屉)」与「绩效来源说明(单浮层完整展示)」，彻底去掉商务社群/联系运营/问题反馈；底部保留 1 行淡灰合规声明。',
+    back: '纯前端改版（0 后台改动）；复用现有商务钱包余额、联系方式设置与月度过程指标接口。',
+    fallback: '余额为空时展示 0.00；联系方式未设置时右侧胶囊提示「去设置 ›」品牌橙高亮。',
+    rule: '① 点击「我的钱包 → 去提现 ›」当前版本统一轻提示「提现功能即将上线，敬请期待」；② 点击「规则与手册」拉起底部 3-Tab 抽屉（合规边界 | 数据口径 | 经理手册）；③ 金额统一启用 tabular-nums，整页一屏清爽收齐。'
+  }
+];
+
+function v19SwitchDocSheet(n) {
+  V19_STATE.docSheet = n;
+  [1, 2, 3, 4].forEach(i => {
+    const p = document.getElementById('v19DocSheet' + i);
+    const b = document.getElementById('v19SheetBtn' + i);
+    if (p) p.style.display = i === n ? 'block' : 'none';
+    if (b) b.className = i === n ? 'btn btn-primary' : 'btn btn-default';
+  });
+}
+
+function renderV19Excel() {
+  const tb = document.getElementById('v19ExcelTbody');
+  if (tb) {
+    tb.innerHTML = V19_EXCEL_RULES.map((r, i) => `
+      <tr>
+        <td class="row-num">${i + 1}</td>
+        <td style="font-weight:700;color:var(--text-1);">${r.mod}</td>
+        <td><span class="iter-tag ${r.type === '新增' ? '' : 'mod'}">${r.type}</span></td>
+        <td>${r.front}</td>
+        <td>${r.back}</td>
+        <td>${r.fallback}</td>
+        <td>${r.rule}</td>
+      </tr>
+    `).join('');
+  }
+
+  const s2 = document.getElementById('v19DocSheet2');
+  if (s2) {
+    s2.innerHTML = `
+      <div style="background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;">
+        说明：商务 3.0 为 <strong>纯前端三页信息架构重构</strong>，不新增后台配置页与数据库表，100% 复用现有商务端接口。
+      </div>
+      <div class="v13-spec-card">
+        <h4 style="margin:0 0 8px;">跨页数据迁移与接口复用映射</h4>
+        <table class="admin-tbl">
+          <thead><tr><th>原位置</th><th>商务 3.0 新位置</th><th>复用接口</th></tr></thead>
+          <tbody>
+            <tr><td>客户页「来源质量(6格)」+ 绩效页「提升动作(4卡)」</td><td>「我的」页顶部「月度过程体检」+ 可展开明细</td><td>复用现有商务统计接口</td></tr>
+            <tr><td>绩效页「绩效来源拆解(4整行)」</td><td>绩效页顶部绩效卡底部「绩效来源构成 ▾」折叠条</td><td>复用现有绩效首页接口</td></tr>
+            <tr><td>我的页「合规(3行)+口径(1行)+手册(1行)」</td><td>「我的」页 4 列轻宫格 →「规则与手册」3-Tab 抽屉</td><td>纯前端静态文档配置</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  const s3 = document.getElementById('v19DocSheet3');
+  if (s3) {
+    s3.innerHTML = `
+      <div class="v13-spec-card" style="overflow-x:auto;">
+        <h4 style="margin:0 0 10px;">商务 3.0 三页协同信息架构图</h4>
+        <svg viewBox="0 0 900 220" width="100%" style="min-width:740px;display:block;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="28" width="260" height="164" rx="12" fill="#FFFFFF" stroke="#FF5A1F"/>
+          <text x="154" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#FF5A1F">Tab 1 · 客户页（作战主台）</text>
+          <text x="154" y="84" text-anchor="middle" font-size="11" fill="#334155">• 有效流水(默认近30天) + 拓新码</text>
+          <text x="154" y="108" text-anchor="middle" font-size="11" fill="#334155">• 新来源 / 静默激活(精简) 切换</text>
+          <text x="154" y="132" text-anchor="middle" font-size="11" fill="#334155">• ! 待处理 20 轻角标直筛列表</text>
+          <text x="154" y="156" text-anchor="middle" font-size="11" fill="#334155">• 卡片直出：复制手机 / 首单 / 移交</text>
+
+          <rect x="320" y="28" width="260" height="164" rx="12" fill="#FFFFFF" stroke="#3B82F6"/>
+          <text x="450" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#2563EB">Tab 2 · 绩效页（看钱+排行）</text>
+          <text x="450" y="84" text-anchor="middle" font-size="11" fill="#334155">• 本月预计绩效 + 商务绩效日历</text>
+          <text x="450" y="108" text-anchor="middle" font-size="11" fill="#334155">• 已结算 / 待结算 / 今日新增</text>
+          <text x="450" y="132" text-anchor="middle" font-size="11" fill="#334155">• 来源构成收进底部轻折叠条</text>
+          <text x="450" y="156" text-anchor="middle" font-size="11" fill="#334155">• 首屏直出贡献客户(5档时间+搜)</text>
+
+          <rect x="616" y="28" width="260" height="164" rx="12" fill="#FFFFFF" stroke="#10B981"/>
+          <text x="746" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">Tab 3 · 我的页（一屏收齐）</text>
+          <text x="746" y="84" text-anchor="middle" font-size="11" fill="#334155">• 商务身份 + 4宫格月度过程体检</text>
+          <text x="746" y="108" text-anchor="middle" font-size="11" fill="#334155">• 「联系方式」真功能置顶</text>
+          <text x="746" y="132" text-anchor="middle" font-size="11" fill="#334155">• 4列轻宫格（含3合1规则手册）</text>
+          <text x="746" y="156" text-anchor="middle" font-size="11" fill="#334155">• 底部 1 行极淡灰合规声明</text>
+        </svg>
+      </div>
+    `;
+  }
+
+  const s4 = document.getElementById('v19DocSheet4');
+  if (s4) {
+    const tokens = [
+      { name: '品牌主色 Primary', hex: '#FF5A1F', sub: '拓新码 / 绩效大卡 / 选中下划线' },
+      { name: '待处理/快捷按钮柔和底', hex: '#FFF4ED', sub: '边框 #FFD6C2 · 文字 #FF5A1F' },
+      { name: '页面浅灰底色', hex: '#F4F6F9', sub: '纯白卡片圆角 15px 承托' },
+      { name: '状态正绿', hex: '#059669', sub: '身份正常 / 首单推进率高亮' }
+    ];
+    s4.innerHTML = `
+      <div class="v13-spec-card">
+        <h4 style="margin:0 0 10px;">商务 3.0 视觉色板令牌（点击复制 HEX）</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;">
+          ${tokens.map(t => `
+            <div onclick="v14CopyToken('${t.hex}')" style="min-width:0;cursor:pointer;border:1px solid #E2E8F0;border-radius:10px;padding:10px;background:#FFFFFF;display:flex;align-items:center;gap:10px;">
+              <span style="width:36px;height:36px;border-radius:8px;background:${t.hex};border:1px solid rgba(15,23,42,0.12);flex-shrink:0;"></span>
+              <div style="min-width:0;">
+                <div style="font-size:12px;font-weight:700;color:#0F172A;">${t.name}</div>
+                <div style="font-size:11px;color:#FF5A1F;font-weight:700;">${t.hex}</div>
+                <div style="font-size:10px;color:#64748B;">${t.sub}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function exportV19Excel() {
+  const htmlTable = `<html><head><meta charset="UTF-8" /></head><body><table border="1"><thead><tr style="background:#F1F5F9;font-weight:bold;"><th>所属模块</th><th>迭代类型</th><th>前端功能与展示字段</th><th>对应后台位置与接口字段</th><th>老数据兜底</th><th>具体需求规则与验收口径</th></tr></thead><tbody>${
+    V19_EXCEL_RULES.map(r => `<tr><td>${v14Esc(r.mod)}</td><td>${v14Esc(r.type)}</td><td>${v14Esc(r.front)}</td><td>${v14Esc(r.back)}</td><td>${v14Esc(r.fallback)}</td><td>${v14Esc(r.rule)}</td></tr>`).join('')
+  }</tbody></table></body></html>`;
+  const blob = new Blob(['\uFEFF' + htmlTable], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '右豹V1.9_商务3.0全面重构_需求规则表.xls';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已导出商务 3.0 需求规则表（UTF-8 BOM .xls）');
+}
+
+function renderV19All() {
+  v19SetTab(V19_STATE.tab);
+  renderV19Excel();
+}
+
+// ==================== V2.0 · 导师优化（收益页重构为「数据」页） ====================
+const V20_USERS = [
+  { id: 'u1', name: '梦飞船6332', fsName: '不鸣-梦飞船', status: '出单中', flow7: 46200.80, av: '梦', bg: '#FEF3C7', fg: '#B45309' },
+  { id: 'u2', name: 'z百万', fsName: '不鸣-百万', status: '出单中', flow7: 24936.50, av: '百', bg: '#E2E8F0', fg: '#334155' },
+  { id: 'u3', name: '纯真的宝马', fsName: '不鸣-宝马', status: '出单中', flow7: 20699.70, av: '宝', bg: '#DBEAFE', fg: '#1D4ED8' },
+  { id: 'u4', name: '企鹅', fsName: '不鸣-小企鹅', status: '出单中', flow7: 17318.40, av: '企', bg: '#ECFDF5', fg: '#047857' },
+  { id: 'u5', name: '平', fsName: '不鸣-阿平', status: '出单中', flow7: 11005.60, av: '平', bg: '#FFF4ED', fg: '#EA580C' }
+];
+const V20_PERIOD_MULT = { '今天': 0.16, '昨天': 0.21, '近7天': 1, '近30天': 3.4, '累计': 9.8 };
+
+const V20_TEAM_MEMBERS = [
+  { id: 'tm1', name: '文西', role: '导师长', roleCls: 'background:#FFF4ED;color:#FF5A1F;border:1px solid #FFD6C2;', team: '导师团-红果漫剧', groups: ['红果漫剧核心群', 'AI漫剧投测一队'], users: 3120, flow30: 142860.50, av: '文', bg: '#FEF3C7', fg: '#B45309' },
+  { id: 'tm2', name: '老鬼', role: '主导师', roleCls: 'background:#EFF6FF;color:#2563EB;border:1px solid #DBEAFE;', team: '导师团-红果漫剧', groups: ['番茄小说核心群', '漫剧拉新项目组', '网盘实战陪跑群'], users: 4010, flow30: 101284.69, av: '老', bg: '#FEE2E2', fg: '#B91C1C' },
+  { id: 'tm3', name: '林深', role: '主导师', roleCls: 'background:#EFF6FF;color:#2563EB;border:1px solid #DBEAFE;', team: '导师团-御灵AI', groups: ['御灵AI短漫剧营', '爆款剪辑陪跑群'], users: 1980, flow30: 48920.30, av: '林', bg: '#E0F2FE', fg: '#0369A1' },
+  { id: 'tm4', name: '阿哲', role: '助教导师', roleCls: 'background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;', team: '导师团-御灵AI', groups: ['新手起号答疑群'], users: 1597, flow30: 28663.36, av: '哲', bg: '#ECFDF5', fg: '#047857' }
+];
+
+const V20_STATE = {
+  tab: 'me',         // 'data' | 'me' | 'team'（默认展示刚新增的「我的」页方便直接看优化效果）
+  role: 'leader',    // 'leader' | 'member'
+  mode: 'new',       // 'new' | 'legacy'
+  period: '今天',
+  sortDir: 'desc',
+  query: '',
+  teamFilter: '全部',
+  teamPeriod: '近30天',
+  teamSort: 'flow',  // 'flow' | 'users'
+  teamQuery: '',
+  docSheet: 1
+};
+
+function v20CloseSheet() {
+  document.getElementById('v20SheetMask')?.classList.remove('open');
+}
+
+function v20OpenSheet(title, sub, bodyHtml) {
+  const panel = document.getElementById('v20SheetPanel');
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="v15-sheet-hd">
+      <div>
+        <div style="font-size:15px;font-weight:800;color:#0F172A;">${title}</div>
+        ${sub ? `<div style="font-size:11.5px;color:#64748B;margin-top:2px;">${sub}</div>` : ''}
+      </div>
+      <button style="border:none;background:#F1F5F9;width:28px;height:28px;border-radius:50%;cursor:pointer;color:#475569;font-size:16px;" onclick="v20CloseSheet()">×</button>
+    </div>
+    <div class="v15-sheet-bd">${bodyHtml}</div>
+  `;
+  document.getElementById('v20SheetMask')?.classList.add('open');
+}
+
+function v20OpenComplianceSheet() {
+  v20OpenSheet('服务规则与合规', '服务承接口径与导师行为红线', `
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:11px 13px;">
+        <div style="font-size:13px;font-weight:800;color:#0F172A;margin-bottom:4px;">服务承接规则</div>
+        <div style="font-size:12px;color:#475569;line-height:1.6;">用户扫码进入导师服务仅建立服务承接关系，不改变用户原有的 OPC 邀请与团队归属关系；导师服务绩效由平台另付，不扣除用户收益。</div>
+      </div>
+      <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:11px 13px;">
+        <div style="font-size:13px;font-weight:800;color:#92400E;margin-bottom:5px;">导师合规红线</div>
+        <div style="font-size:12px;color:#78350F;line-height:1.7;">
+          1. 严禁以任何名义向承接用户收取费用<br>
+          2. 严禁代运营、索要或登录用户个人账号<br>
+          3. 严禁夸大或承诺保底收益
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function v20SetTab(tab) {
+  if (tab === 'team' && V20_STATE.role !== 'leader') {
+    showToast('「我的团队」仅对导师长开放，已自动切换为导师长视角');
+    V20_STATE.role = 'leader';
+  }
+  V20_STATE.tab = tab;
+  V20_STATE.mode = 'new';
+  ['data', 'me', 'team'].forEach(t => {
+    const cap = t === 'data' ? 'Data' : t === 'me' ? 'Me' : 'Team';
+    const b = document.getElementById('v20BtnTab' + cap);
+    if (b) { b.classList.toggle('btn-primary', t === tab); b.classList.toggle('btn-default', t !== tab); }
+    document.getElementById('v20Sim' + cap)?.classList.toggle('active', t === tab);
+  });
+  v20SyncRoleBtns();
+  v20RenderAdmin();
+  v20RenderMobile();
+}
+
+function v20SyncRoleBtns() {
+  const isL = V20_STATE.role === 'leader';
+  document.getElementById('v20BtnRoleLeader')?.classList.toggle('btn-primary', isL);
+  document.getElementById('v20BtnRoleLeader')?.classList.toggle('btn-default', !isL);
+  document.getElementById('v20BtnRoleMember')?.classList.toggle('btn-primary', !isL);
+  document.getElementById('v20BtnRoleMember')?.classList.toggle('btn-default', isL);
+  document.getElementById('v20SimLeader')?.classList.toggle('active', isL);
+  document.getElementById('v20SimMember')?.classList.toggle('active', !isL);
+}
+
+function v20SetRole(role) {
+  V20_STATE.role = role;
+  if (role !== 'leader' && V20_STATE.tab === 'team') V20_STATE.tab = 'me';
+  v20SyncRoleBtns();
+  v20RenderAdmin();
+  v20RenderMobile();
+  showToast(role === 'leader' ? '已切换为导师长身份（展示「我的团队」入口）' : '已切换为普通导师身份（隐藏「我的团队」入口）');
+}
+
+function v20SetMode(mode) {
+  V20_STATE.mode = mode;
+  if (mode === 'legacy') V20_STATE.tab = 'data';
+  v20RenderAdmin();
+  v20RenderMobile();
+}
+
+function v20RenderAdmin() {
+  const kpiEl = document.getElementById('v20AdminKpis');
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="kpi-card"><div class="kpi-lbl">需求改动范围</div><div class="kpi-val" style="color:var(--brand);font-size:17px;">仅前端 (数据+我的)</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">我的团队权限</div><div class="kpi-val" style="font-size:15px;color:#059669;">仅导师长可见</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">当前模拟身份</div><div class="kpi-val" style="font-size:15px;color:${V20_STATE.role === 'leader' ? '#FF5A1F' : '#64748B'};">${V20_STATE.role === 'leader' ? '导师长（文西）' : '普通导师（阿哲）'}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">当前真机页面</div><div class="kpi-val" style="font-size:15px;">${V20_STATE.tab === 'data' ? '数据页' : V20_STATE.tab === 'me' ? '我的页' : '我的团队'}</div></div>
+    `;
+  }
+}
+
+function v20DockHtml(activeId) {
+  const icoTalent = `<svg viewBox="0 0 22 22" width="20" height="20" fill="none" stroke="#64748B" stroke-width="1.7"><circle cx="7.5" cy="7.5" r="3"/><circle cx="14.5" cy="7.5" r="3"/><circle cx="7.5" cy="14.5" r="3"/><circle cx="14.5" cy="14.5" r="3"/></svg>`;
+  const icoData = `<svg viewBox="0 0 22 22" width="20" height="20" fill="${activeId === 'data' ? '#FF5A1F' : 'none'}" stroke="${activeId === 'data' ? '#FF5A1F' : '#64748B'}" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="16" height="14" rx="3"/><path d="M7.5 14V11M11 14V8M14.5 14V10" stroke="${activeId === 'data' ? '#FFFFFF' : '#64748B'}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  const icoMe = `<svg viewBox="0 0 22 22" width="20" height="20" fill="${activeId === 'me' ? '#FF5A1F' : 'none'}" stroke="${activeId === 'me' ? '#FF5A1F' : '#64748B'}" stroke-width="1.7"><circle cx="11" cy="11" r="8"/><path d="M8 12.2c.8 1.3 1.9 2 3 2s2.2-.7 3-2" stroke="${activeId === 'me' ? '#FFFFFF' : '#64748B'}" stroke-linecap="round" fill="none"/></svg>`;
+  return `
+    <div class="v19-dock">
+      <button class="v19-dock-btn" onclick="showToast('切换至导师「达人」页')">${icoTalent}<span>达人</span></button>
+      <button class="v19-dock-btn ${activeId === 'data' ? 'active' : ''}" onclick="v20SetTab('data')">${icoData}<span>${V20_STATE.mode === 'legacy' ? '收益' : '数据'}</span></button>
+      <button class="v19-dock-btn ${activeId === 'me' ? 'active' : ''}" onclick="v20SetTab('me')">${icoMe}<span>我的</span></button>
+    </div>
+  `;
+}
+
+function v20RenderMePage() {
+  const isLeader = V20_STATE.role === 'leader';
+  const teamUsers = V20_TEAM_MEMBERS.reduce((s, m) => s + m.users, 0);
+  const teamFlow = V20_TEAM_MEMBERS.reduce((s, m) => s + m.flow30, 0);
+
+  return `
+    <div class="v20-phone-body">
+      <div class="v19-body-content">
+        <div class="v19-top-bar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="v17-avatar" style="width:42px;height:42px;font-size:16px;">${isLeader ? '文' : '哲'}</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span style="font-size:16px;font-weight:800;color:#0F172A;">${isLeader ? '文西' : '阿哲'}</span>
+                <span style="font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:5px;background:#FF5A1F;color:#FFFFFF;">官方认证</span>
+              </div>
+              <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;">
+                <span style="font-size:10px;padding:1px 6px;border-radius:5px;background:#FFF4ED;color:#EA580C;border:1px solid #FFD6C2;">${isLeader ? '导师长' : '助教导师'}</span>
+                <span style="font-size:10px;padding:1px 6px;border-radius:5px;background:#F8FAFC;color:#64748B;border:1px solid #EAEEF4;">${isLeader ? '导师团-红果漫剧' : '导师团-御灵AI'}</span>
+              </div>
+            </div>
+          </div>
+          <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
+        </div>
+
+        <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:11px;">
+          <!-- 顶部导师服务绩效卡片 -->
+          <div class="v18-hero-card" style="padding:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:12px;opacity:0.92;font-weight:600;">导师服务绩效（元）</span>
+              <button onclick="showToast('提现功能即将上线，敬请期待')" style="height:26px;padding:0 12px;border-radius:99px;border:none;background:rgba(255,255,255,0.95);color:#FF5A1F;font-size:11.5px;font-weight:800;cursor:pointer;">去提现</button>
+            </div>
+            <div style="font-size:28px;font-weight:800;margin:6px 0 4px;font-variant-numeric:tabular-nums;">¥0.00</div>
+            <div style="font-size:10.5px;opacity:0.9;">服务承接用户 ${isLeader ? '10,707' : '1,597'} 位 · 平台另付，不扣用户收益</div>
+          </div>
+
+          <!-- 导师长专属：「我的团队」入口卡片（普通导师自动隐藏） -->
+          ${isLeader ? `
+            <div class="v19-card" style="padding:13px 14px;cursor:pointer;border:1px solid #FFE0CC;background:linear-gradient(180deg,#FFFBF8 0%,#FFFFFF 100%);" onclick="v20SetTab('team')">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:14px;font-weight:800;color:#0F172A;">我的团队</span>
+                  <span style="font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:#FFF4ED;color:#FF5A1F;border:1px solid #FFD6C2;">导师长专属</span>
+                </div>
+                <span style="font-size:11.5px;font-weight:700;color:#FF5A1F;">查看成员 ›</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#F8FAFC;border-radius:10px;padding:9px 6px;text-align:center;font-variant-numeric:tabular-nums;">
+                <div><div style="font-size:14.5px;font-weight:800;color:#0F172A;">${V20_TEAM_MEMBERS.length} 人</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">团队导师</div></div>
+                <div><div style="font-size:14.5px;font-weight:800;color:#0F172A;">${teamUsers.toLocaleString()}</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">服务用户</div></div>
+                <div><div style="font-size:14.5px;font-weight:800;color:#FF5A1F;">¥${(teamFlow / 10000).toFixed(1)}w</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">近30天流水</div></div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- 瘦身后的核心功能区（仅保留：服务记录、导师介绍、服务规则与合规） -->
+          <div class="v19-card" style="padding:4px 14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F4F6F9;cursor:pointer;" onclick="showToast('跳转至现有「服务记录」页面')">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="width:34px;height:34px;border-radius:10px;background:#FFF4ED;color:#FF5A1F;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">✎</span>
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;">服务记录</div>
+                  <div style="font-size:11px;color:#64748B;margin-top:2px;">答疑 / 陪跑 / 复盘 / SOP</div>
+                </div>
+              </div>
+              <span style="font-size:14px;color:#CBD5E1;">›</span>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F4F6F9;cursor:pointer;" onclick="showToast('跳转至现有「导师介绍」页面（沿用原功能）')">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="width:34px;height:34px;border-radius:10px;background:#EFF6FF;color:#2563EB;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">★</span>
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;">导师介绍</div>
+                  <div style="font-size:11px;color:#64748B;margin-top:2px;">对外展示个人简介与擅长方向，用户端可见</div>
+                </div>
+              </div>
+              <span style="font-size:14px;color:#CBD5E1;">›</span>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;cursor:pointer;" onclick="v20OpenComplianceSheet()">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#475569;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">▤</span>
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;">服务规则与合规</div>
+                  <div style="font-size:11px;color:#64748B;margin-top:2px;">服务承接口径与导师行为红线</div>
+                </div>
+              </div>
+              <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
+            </div>
+          </div>
+
+          <div style="text-align:center;font-size:10px;color:#94A3B8;line-height:1.6;padding:6px 8px;">
+            严禁向承接用户收费 · 禁止代运营用户账号 · 禁止夸大收益承诺
+          </div>
+        </div>
+      </div>
+
+      ${v20DockHtml('me')}
+    </div>
+  `;
+}
+
+function v20RenderTeamPage() {
+  const mult = { '今天': 0.05, '近7天': 0.3, '近30天': 1, '累计': 3.8 }[V20_STATE.teamPeriod] || 1;
+  const q = V20_STATE.teamQuery.trim().toLowerCase();
+  const list = V20_TEAM_MEMBERS
+    .map(m => Object.assign({}, m, { flow: +(m.flow30 * mult).toFixed(2) }))
+    .filter(m => {
+      if (V20_STATE.teamFilter !== '全部' && m.team !== V20_STATE.teamFilter) return false;
+      if (q && !(m.name + m.team + m.groups.join('')).toLowerCase().includes(q)) return false;
+      return true;
+    })
+    .sort((a, b) => V20_STATE.teamSort === 'users' ? (b.users - a.users) : (b.flow - a.flow));
+  const sumUsers = list.reduce((s, m) => s + m.users, 0);
+  const sumFlow = list.reduce((s, m) => s + m.flow, 0);
+
+  return `
+    <div class="v20-phone-body">
+      <div class="v19-body-content">
+        <div class="v19-top-bar" style="border-bottom:1px solid #EEF2F6;">
+          <button class="v15-back-btn" onclick="v20SetTab('me')">‹</button>
+          <span style="font-size:15.5px;font-weight:800;color:#0F172A;">我的团队</span>
+          <button onclick="V20_STATE.teamSort=V20_STATE.teamSort==='flow'?'users':'flow';v20RenderMobile();" style="border:none;background:none;color:#FF5A1F;font-size:11.5px;font-weight:700;cursor:pointer;">
+            ${V20_STATE.teamSort === 'flow' ? '按流水 ⇅' : '按人数 ⇅'}
+          </button>
+        </div>
+
+        <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:10px;">
+          <!-- 导师团筛选胶囊 -->
+          <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;">
+            ${['全部', '导师团-红果漫剧', '导师团-御灵AI'].map(tf => {
+              const on = V20_STATE.teamFilter === tf;
+              return `<button onclick="V20_STATE.teamFilter='${tf}';v20RenderMobile();" style="height:28px;padding:0 11px;border-radius:99px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;${on ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${tf === '全部' ? '全部导师团' : tf}</button>`;
+            }).join('')}
+          </div>
+
+          <!-- 时间 + 搜索同款筛选卡 -->
+          <div class="v19-card" style="padding:10px 12px;">
+            <div class="v15-time-tabs" style="margin-bottom:8px;">
+              ${['今天', '近7天', '近30天', '累计'].map(p => `<button class="v15-time-btn ${V20_STATE.teamPeriod === p ? 'active' : ''}" onclick="V20_STATE.teamPeriod='${p}';v20RenderMobile();">${p}</button>`).join('')}
+            </div>
+            <div style="position:relative;">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#94A3B8" stroke-width="2" style="position:absolute;left:10px;top:10px;"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+              <input class="v17-search-inp" id="v20TeamSearchInp" value="${v14Esc(V20_STATE.teamQuery)}" placeholder="搜索导师昵称 / 负责社群" oninput="V20_STATE.teamQuery=this.value;v20RenderMobile();document.getElementById('v20TeamSearchInp')?.focus();">
+            </div>
+          </div>
+
+          <div style="background:#FFF9F5;border:1px solid #FFE4D6;border-radius:10px;padding:7px 11px;font-size:11.5px;color:#475569;font-variant-numeric:tabular-nums;">
+            共 <strong style="color:#0F172A;">${list.length}</strong> 位导师 · 服务用户 <strong style="color:#0F172A;">${sumUsers.toLocaleString()}</strong> 位 · ${V20_STATE.teamPeriod}流水 <strong style="color:#FF5A1F;">¥${sumFlow.toFixed(2)}</strong>
+          </div>
+
+          <!-- 导师成员卡片 -->
+          ${list.map(m => `
+            <div class="v19-card" style="padding:12px 13px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                  <span style="width:36px;height:36px;border-radius:50%;background:${m.bg};color:${m.fg};font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${m.av}</span>
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:5px;">
+                      <span style="font-size:14px;font-weight:800;color:#0F172A;">${v14Esc(m.name)}</span>
+                      <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;${m.roleCls}">${m.role}</span>
+                    </div>
+                    <div style="font-size:11px;color:#64748B;margin-top:2px;">${v14Esc(m.team)}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 对应导师团下负责的社群 -->
+              <div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:5px;">
+                ${m.groups.map(g => `<span style="font-size:10.5px;font-weight:600;color:#475569;background:#F8FAFC;border:1px solid #EAEEF4;padding:2px 8px;border-radius:6px;">${v14Esc(g)}</span>`).join('')}
+              </div>
+
+              <!-- 服务用户数 + 用户流水 -->
+              <div style="margin-top:9px;background:#F8FAFC;border-radius:10px;padding:9px 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-variant-numeric:tabular-nums;">
+                <div>
+                  <div style="font-size:10px;color:#94A3B8;">服务用户数</div>
+                  <div style="font-size:14px;font-weight:800;color:#0F172A;margin-top:2px;">${m.users.toLocaleString()} 位</div>
+                </div>
+                <div style="border-left:1px solid #EAEEF4;padding-left:10px;">
+                  <div style="font-size:10px;color:#94A3B8;">${V20_STATE.teamPeriod}用户流水</div>
+                  <div style="font-size:14px;font-weight:800;color:#FF5A1F;margin-top:2px;">¥${m.flow.toFixed(2)}</div>
+                </div>
+              </div>
+            </div>
+          `).join('') || '<div class="v19-card" style="text-align:center;padding:24px;color:#94A3B8;font-size:12px;">暂无匹配的团队导师</div>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function v20RenderMobile() {
+  const root = document.getElementById('v20MobileRoot');
+  if (!root) return;
+  if (V20_STATE.tab === 'me') { root.innerHTML = v20RenderMePage(); return; }
+  if (V20_STATE.tab === 'team') { root.innerHTML = v20RenderTeamPage(); return; }
+  const isLegacy = V20_STATE.mode === 'legacy';
+  const mult = isLegacy ? 1 : (V20_PERIOD_MULT[V20_STATE.period] || 1);
+  const q = V20_STATE.query.trim().toLowerCase();
+
+  const items = V20_USERS
+    .map(u => Object.assign({}, u, { flow: +(u.flow7 * mult).toFixed(2) }))
+    .filter(u => isLegacy || !q || (u.name + u.fsName).toLowerCase().includes(q))
+    .sort((a, b) => V20_STATE.sortDir === 'asc' ? (a.flow - b.flow) : (b.flow - a.flow));
+
+  const maxFlow = items.reduce((m, u) => Math.max(m, u.flow), 1);
+  const sumFlow = items.reduce((s, u) => s + u.flow, 0);
+
+  if (isLegacy) {
+    root.innerHTML = `
+      <div class="v20-phone-body">
+        <div class="v19-body-content">
+          <div class="v19-top-bar">
+            <span style="font-size:17px;font-weight:800;color:#0F172A;">收益</span>
+            <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
+          </div>
+          <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:12px;">
+            <div style="border-radius:16px;background:linear-gradient(135deg,#E07A38,#C86124);padding:14px;color:#FFFFFF;">
+              <div style="font-size:11px;line-height:1.5;opacity:0.92;">可提现·导师服务绩效（红果短剧APP-短剧、红果漫剧APP、番茄小说-短剧、悟空短剧、番茄畅听-漫剧、围观短剧、悟空漫剧、融合短剧、番茄畅听-短剧、番茄小说-漫剧、融合漫剧、红果短剧APP-漫剧、快手星火漫剧、视频号漫剧、绿泡泡漫剧漫剧推广）</div>
+              <div style="font-size:28px;font-weight:800;margin:8px 0 4px;">¥0.00</div>
+              <div style="font-size:11px;opacity:0.88;">结算中 ¥0.00 · 本月入账 ¥0.00</div>
+            </div>
+            <div class="v19-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-size:14px;font-weight:800;">主要贡献承接用户</span>
+                <span style="font-size:11px;color:#94A3B8;">近7天 · 共 ¥321728.85</span>
+              </div>
+              <div style="font-size:11px;color:#E11D48;background:#FFF1F2;border:1px dashed #FDA4AF;border-radius:8px;padding:6px 8px;margin-bottom:8px;">[旧版痛点：仅3档时间、无搜索排序、缺飞书昵称]</div>
+              ${V20_USERS.map((u, idx) => `
+                <div class="v20-user-row">
+                  <span class="v20-rank-idx">${idx + 1}</span>
+                  <span style="width:34px;height:34px;border-radius:50%;background:${u.bg};color:${u.fg};font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${u.av}</span>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <span style="font-size:13px;font-weight:800;">${u.name} <span class="v15-status-pill">出单中</span></span>
+                      <span style="font-size:13px;font-weight:800;color:#FF5A1F;">+¥${u.flow7.toFixed(2)}</span>
+                    </div>
+                    <div class="v20-prog-track"><div class="v20-prog-fill" style="width:${Math.round((u.flow7 / 46200.8) * 100)}%;"></div></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        ${v20DockHtml('data')}
+      </div>
+    `;
+    return;
+  }
+
+  root.innerHTML = `
+    <div class="v20-phone-body">
+      <div class="v19-body-content">
+        <div class="v19-top-bar">
+          <span style="font-size:17px;font-weight:800;color:#0F172A;">数据</span>
+          <div class="v15-wx-capsule"><span>•••</span><span style="opacity:0.3;">|</span><span>◎</span></div>
+        </div>
+
+        <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:11px;">
+          <!-- 1. 顶部数据总览卡（参考商务绩效 3.0 顶部样式：累计流水 + 今日新增/昨日流水/本月流水） -->
+          <div class="v18-hero-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:12px;opacity:0.92;font-weight:600;">累计流水（元）</span>
+              <span style="font-size:10.5px;background:rgba(255,255,255,0.2);padding:2px 9px;border-radius:99px;font-weight:600;">承接用户有效流水</span>
+            </div>
+            <div style="font-size:28px;font-weight:800;margin:6px 0 10px;font-variant-numeric:tabular-nums;letter-spacing:-0.6px;">¥1,284,650.45</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,0.16);border-radius:10px;padding:9px 6px;text-align:center;font-variant-numeric:tabular-nums;">
+              <div>
+                <div style="font-size:10px;opacity:0.86;">今日新增</div>
+                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">+¥18,420.60</div>
+              </div>
+              <div style="border-left:1px solid rgba(255,255,255,0.2);border-right:1px solid rgba(255,255,255,0.2);">
+                <div style="font-size:10px;opacity:0.86;">昨日流水</div>
+                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">¥24,890.30</div>
+              </div>
+              <div>
+                <div style="font-size:10px;opacity:0.86;">本月流水</div>
+                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">¥321,728.85</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 列表标题 + 排序 + 商务同款 5 档时间与搜索筛选卡 -->
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:15px;font-weight:800;color:#0F172A;">主要贡献承接用户</span>
+              <button onclick="V20_STATE.sortDir=V20_STATE.sortDir==='desc'?'asc':'desc';v20RenderMobile();" style="border:1px solid #EAEEF4;background:#FFFFFF;color:#334155;border-radius:99px;height:26px;padding:0 10px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+                <span>${V20_STATE.sortDir === 'desc' ? '流水高→低' : '流水低→高'}</span>
+                <span style="font-size:10px;color:#94A3B8;">⇅</span>
+              </button>
+            </div>
+
+            <div class="v19-card" style="padding:10px 12px;margin-bottom:9px;">
+              <div class="v15-time-tabs" style="margin-bottom:8px;">
+                ${['今天', '昨天', '近7天', '近30天', '累计'].map(p => `<button class="v15-time-btn ${V20_STATE.period === p ? 'active' : ''}" onclick="V20_STATE.period='${p}';v20RenderMobile();">${p}</button>`).join('')}
+              </div>
+              <div style="position:relative;">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#94A3B8" stroke-width="2" style="position:absolute;left:10px;top:10px;"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17" stroke-linecap="round"/></svg>
+                <input class="v17-search-inp" id="v20SearchInp" value="${v14Esc(V20_STATE.query)}" placeholder="搜索达人昵称 / 飞书昵称" oninput="V20_STATE.query=this.value;v20RenderMobile();document.getElementById('v20SearchInp')?.focus();">
+              </div>
+            </div>
+
+            <div style="background:#FFF9F5;border:1px solid #FFE4D6;border-radius:10px;padding:7px 11px;margin-bottom:9px;font-size:11.5px;color:#475569;font-variant-numeric:tabular-nums;">
+              ${V20_STATE.period}合计有效流水 <strong style="color:#FF5A1F;">¥${sumFlow.toFixed(2)}</strong>（共 ${items.length} 位出单达人）
+            </div>
+
+            <!-- 2.1 用户列表：头像 + 昵称 + 飞书昵称 + 有效流水 + 进度条 -->
+            <div class="v19-card" style="padding:4px 13px;">
+              ${items.length ? items.map((u, idx) => {
+                const pct = Math.max(8, Math.round((u.flow / maxFlow) * 100));
+                const idxCls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
+                return `
+                  <div class="v20-user-row" onclick="showToast('进入达人「${v14Esc(u.name)}」详情（飞书：${v14Esc(u.fsName)}）')">
+                    <span class="v20-rank-idx ${idxCls}">${idx + 1}</span>
+                    <span style="width:36px;height:36px;border-radius:50%;background:${u.bg};color:${u.fg};font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${u.av}</span>
+                    <div style="flex:1;min-width:0;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+                          <span style="font-size:13.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(u.name)}</span>
+                          <span class="v15-status-pill">${u.status}</span>
+                        </div>
+                        <span style="font-size:13.5px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;flex-shrink:0;">+¥${u.flow.toFixed(2)}</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px;font-size:10.5px;color:#94A3B8;">
+                        <span>飞书昵称：${v14Esc(u.fsName)}</span>
+                        <span>有效流水</span>
+                      </div>
+                      <div class="v20-prog-track"><div class="v20-prog-fill" style="width:${pct}%;"></div></div>
+                    </div>
+                  </div>
+                `;
+              }).join('') : '<div style="text-align:center;padding:24px 0;font-size:12px;color:#94A3B8;">暂无匹配的承接用户</div>'}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${v20DockHtml('data')}
+    </div>
+  `;
+}
+
+// ==================== V2.0 标准 4-Sheet 需求文档 ====================
+const V20_EXCEL_RULES = [
+  {
+    mod: '导师端 · 「收益」页重构为「数据」页',
+    type: '优化',
+    front: '页面顶部导航与底部中间 Tab 均由「收益」更名为「数据」；移除原顶卡 5 行项目名称括号文字墙，参考商务绩效 3.0 顶部品牌橙渐变大卡展示：主指标「累计流水」+ 下方半透明 3 列「今日新增 / 昨日流水 / 本月流水」。',
+    back: '纯前端改版（0 后台改动）；复用现有导师承接用户流水汇总接口（累计 / 今日 / 昨日 / 本月）。',
+    fallback: '各维度暂无流水时显示 ¥0.00，金额全部启用 tabular-nums 等宽对齐。',
+    rule: '底部导航采用 iPhone 毛玻璃水滴悬浮胶囊样式；彻底消除旧版顶部文字墙与 ¥0.00 空白感。'
+  },
+  {
+    mod: '导师数据页 · 筛选与排序',
+    type: '优化',
+    front: '「主要贡献承接用户」标题右侧新增排序按钮（流水高→低 ⇅ / 流水低→高 ⇅）；复用商务 3.0 同款纯白筛选卡：5 档时间切换（今天 / 昨天 / 近7天 / 近30天 / 累计）+ 达人昵称/飞书昵称搜索框 + 周期合计有效流水条。',
+    back: '复用现有导师承接用户贡献排行接口，传入时间枚举、搜索词与排序方向。',
+    fallback: '所选时间段或搜索无结果时展示居中空态「暂无匹配的承接用户」。',
+    rule: '默认选中「今天」、默认按「流水高→低」排序；切换时间或搜索词实时刷新合计流水条与用户列表。'
+  },
+  {
+    mod: '导师数据页 · 承接用户行信息展示',
+    type: '优化',
+    front: '每行完整展示 5 要素：头像 + 昵称（含「出单中」状态标）+ 飞书昵称 + 右侧有效流水（品牌橙高亮）+ 底部贡献占比渐变进度条。',
+    back: '复用现有达人列表字段（avatar / nickname / feishu_name / valid_flow / status）。',
+    fallback: '飞书昵称为空时显示「-」；进度条按当前列表最高有效流水归一化计算，最小宽度 8% 保证视觉可辨。',
+    rule: '点击任意用户行跳转进入对应「达人详情」页，便于导师快速下钻复盘。'
+  },
+  {
+    mod: '导师「我的」页 · 瘦身重构',
+    type: '优化',
+    front: '彻底删除无实际意义的「导师常用工具」「账号与设置」与 3 整行「导师合规提醒」；保留顶部认证身份与导师服务绩效卡；核心功能区仅保留「服务记录」「导师介绍」（均直接跳转现有页面，本次不改动原页面）及合并后的「服务规则与合规」（单浮层完整展示）；底部保留 1 行淡灰合规声明。',
+    back: '纯前端改版（0 后台改动）；「服务记录」「导师介绍」直接沿用现有页面与路由。',
+    fallback: '「服务记录」「导师介绍」沿用原页面空状态与兜底逻辑。',
+    rule: '整页精简至一屏收齐；底部导航沿用 iPhone 毛玻璃水滴悬浮胶囊样式。'
+  },
+  {
+    mod: '导师长专属 · 「我的团队」',
+    type: '新增',
+    front: '仅对「导师长」身份在「我的」页展示「我的团队」概览入口卡（团队导师数/服务用户数/近30天流水）；点击进入独立「我的团队」二级页，支持按导师团、时间（今天/近7天/近30天/累计）、排序（按流水/按人数）及搜索查看每位导师成员：头像、昵称、身份（导师长/主导师/助教导师）、所属导师团、负责社群标签、服务用户数与用户有效流水。',
+    back: '复用/扩展导师团成员统计接口（后端校验当前用户 role === 导师长）。',
+    fallback: '非导师长（如普通导师、助教导师）严格隐藏「我的团队」入口，直接访问路由拦截提示无权限。',
+    rule: '权限双端强校验：仅「导师长」可见并可进入「我的团队」；服务用户数与用户流水启用 tabular-nums 等宽对齐。'
+  }
+];
+
+function v20SwitchDocSheet(n) {
+  V20_STATE.docSheet = n;
+  [1, 2, 3, 4].forEach(i => {
+    const p = document.getElementById('v20DocSheet' + i);
+    const b = document.getElementById('v20SheetBtn' + i);
+    if (p) p.style.display = i === n ? 'block' : 'none';
+    if (b) b.className = i === n ? 'btn btn-primary' : 'btn btn-default';
+  });
+}
+
+function renderV20Excel() {
+  const tb = document.getElementById('v20ExcelTbody');
+  if (tb) {
+    tb.innerHTML = V20_EXCEL_RULES.map((r, i) => `
+      <tr>
+        <td class="row-num">${i + 1}</td>
+        <td style="font-weight:700;color:var(--text-1);">${r.mod}</td>
+        <td><span class="iter-tag ${r.type === '新增' ? '' : 'mod'}">${r.type}</span></td>
+        <td>${r.front}</td>
+        <td>${r.back}</td>
+        <td>${r.fallback}</td>
+        <td>${r.rule}</td>
+      </tr>
+    `).join('');
+  }
+
+  const s2 = document.getElementById('v20DocSheet2');
+  if (s2) {
+    s2.innerHTML = `
+      <div style="background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;">
+        说明：V2.0 导师优化为 <strong>纯前端改版</strong>，复用现有导师流水汇总与承接用户排行接口，不涉及后台或数据库表新增。
+      </div>
+      <div class="v13-spec-card">
+        <h4 style="margin:0 0 8px;">核心字段映射清单</h4>
+        <table class="admin-tbl">
+          <thead><tr><th>页面区域</th><th>复用字段</th><th>展示说明</th></tr></thead>
+          <tbody>
+            <tr><td>顶部数据总览卡</td><td><code>total_flow / today_flow / yesterday_flow / month_flow</code></td><td>主显累计流水，下方 3 列展示今日新增、昨日流水、本月流水</td></tr>
+            <tr><td>承接用户列表行</td><td><code>avatar / nickname / feishu_name / valid_flow / status</code></td><td>新增飞书昵称展示，进度条按当期最大有效流水比例渲染</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  const s3 = document.getElementById('v20DocSheet3');
+  if (s3) {
+    s3.innerHTML = `
+      <div class="v13-spec-card" style="overflow-x:auto;">
+        <h4 style="margin:0 0 10px;">V2.0 导师「数据」页交互流程图</h4>
+        <svg viewBox="0 0 880 190" width="100%" style="min-width:720px;display:block;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0;" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="v20arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#FF5A1F"/></marker></defs>
+          <rect x="20" y="60" width="175" height="64" rx="10" fill="#FFFFFF" stroke="#FF5A1F"/>
+          <text x="107" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#FF5A1F">进入底部「数据」Tab</text>
+          <text x="107" y="106" text-anchor="middle" font-size="10.5" fill="#64748B">展示累计/今日/昨日/本月流水</text>
+
+          <rect x="240" y="60" width="185" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="332" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">5档时间 + 搜索 + 排序</text>
+          <text x="332" y="106" text-anchor="middle" font-size="10.5" fill="#64748B">默认今天 · 流水高→低</text>
+
+          <rect x="470" y="60" width="185" height="64" rx="10" fill="#FFF4ED" stroke="#FF5A1F"/>
+          <text x="562" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">渲染 5 要素用户列表</text>
+          <text x="562" y="106" text-anchor="middle" font-size="10.5" fill="#9A3412">头像/昵称/飞书/流水/进度条</text>
+
+          <rect x="700" y="60" width="160" height="64" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+          <text x="780" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">点击行进达人详情</text>
+          <text x="780" y="106" text-anchor="middle" font-size="10.5" fill="#059669">查看社群与项目分析</text>
+
+          <path d="M195 92 L240 92" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v20arr)"/>
+          <path d="M425 92 L470 92" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v20arr)"/>
+          <path d="M655 92 L700 92" fill="none" stroke="#FF5A1F" stroke-width="1.6" marker-end="url(#v20arr)"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  const s4 = document.getElementById('v20DocSheet4');
+  if (s4) {
+    const tokens = [
+      { name: '顶部数据卡渐变', hex: '#FF5722', sub: 'linear-gradient(135deg,#FF7E3E,#FF5722,#FF4838)' },
+      { name: '有效流水高亮橙', hex: '#FF5A1F', sub: 'tabular-nums 800 · 进度条渐变填充' },
+      { name: '进度条底槽', hex: '#F1F5F9', sub: '高 5px · 圆角 99px' },
+      { name: '毛玻璃水滴底栏', hex: '#FFFFFF', sub: 'rgba(255,255,255,0.78) + blur(22px)' }
+    ];
+    s4.innerHTML = `
+      <div class="v13-spec-card">
+        <h4 style="margin:0 0 10px;">V2.0 导师数据页视觉令牌（点击复制 HEX）</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;">
+          ${tokens.map(t => `
+            <div onclick="v14CopyToken('${t.hex}')" style="min-width:0;cursor:pointer;border:1px solid #E2E8F0;border-radius:10px;padding:10px;background:#FFFFFF;display:flex;align-items:center;gap:10px;">
+              <span style="width:36px;height:36px;border-radius:8px;background:${t.hex};border:1px solid rgba(15,23,42,0.12);flex-shrink:0;"></span>
+              <div style="min-width:0;">
+                <div style="font-size:12px;font-weight:700;color:#0F172A;">${t.name}</div>
+                <div style="font-size:11px;color:#FF5A1F;font-weight:700;">${t.hex}</div>
+                <div style="font-size:10px;color:#64748B;">${t.sub}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function exportV20Excel() {
+  const htmlTable = `<html><head><meta charset="UTF-8" /></head><body><table border="1"><thead><tr style="background:#F1F5F9;font-weight:bold;"><th>所属模块</th><th>迭代类型</th><th>前端功能与展示字段</th><th>对应后台位置与接口字段</th><th>老数据兜底</th><th>具体需求规则与验收口径</th></tr></thead><tbody>${
+    V20_EXCEL_RULES.map(r => `<tr><td>${v14Esc(r.mod)}</td><td>${v14Esc(r.type)}</td><td>${v14Esc(r.front)}</td><td>${v14Esc(r.back)}</td><td>${v14Esc(r.fallback)}</td><td>${v14Esc(r.rule)}</td></tr>`).join('')
+  }</tbody></table></body></html>`;
+  const blob = new Blob(['\uFEFF' + htmlTable], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '右豹V2.0_导师优化数据页_需求规则表.xls';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已导出 V2.0 需求规则表（UTF-8 BOM .xls）');
+}
+
+function renderV20All() {
+  v20SetTab(V20_STATE.tab);
+  renderV20Excel();
+}
+
+selectVersion('v2.0');
 </script>
 </body>
 </html>
