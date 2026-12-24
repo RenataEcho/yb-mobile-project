@@ -17499,13 +17499,20 @@ function renderV19All() {
   renderV19Excel();
 }
 
-// ==================== V2.0 · 导师优化（收益页重构为「数据」页） ====================
+// ==================== V2.0 · 导师优化（数据页团/社群联动 + 我的瘦身 + 导师长我的团队） ====================
+const V20_DATA_TEAMS = [
+  { id: 't1', name: '导师团-红果漫剧', groups: ['全部社群', '红果漫剧核心群', '番茄小说核心群', '漫剧拉新项目组'] },
+  { id: 't2', name: '导师团-御灵AI', groups: ['全部社群', '御灵AI短漫剧营', '爆款剪辑陪跑群'] }
+];
+
 const V20_USERS = [
-  { id: 'u1', name: '梦飞船6332', fsName: '不鸣-梦飞船', status: '出单中', flow7: 46200.80, av: '梦', bg: '#FEF3C7', fg: '#B45309' },
-  { id: 'u2', name: 'z百万', fsName: '不鸣-百万', status: '出单中', flow7: 24936.50, av: '百', bg: '#E2E8F0', fg: '#334155' },
-  { id: 'u3', name: '纯真的宝马', fsName: '不鸣-宝马', status: '出单中', flow7: 20699.70, av: '宝', bg: '#DBEAFE', fg: '#1D4ED8' },
-  { id: 'u4', name: '企鹅', fsName: '不鸣-小企鹅', status: '出单中', flow7: 17318.40, av: '企', bg: '#ECFDF5', fg: '#047857' },
-  { id: 'u5', name: '平', fsName: '不鸣-阿平', status: '出单中', flow7: 11005.60, av: '平', bg: '#FFF4ED', fg: '#EA580C' }
+  { id: 'u1', teamId: 't1', name: '梦飞船6332', fsName: '不鸣-梦飞船', status: '出单中', groups: [{ name: '红果漫剧核心群', flow7: 31800.50 }, { name: '番茄小说核心群', flow7: 14400.30 }], flow7: 46200.80, av: '梦', bg: '#FEF3C7', fg: '#B45309' },
+  { id: 'u2', teamId: 't1', name: 'z百万', fsName: '不鸣-百万', status: '出单中', groups: [{ name: '红果漫剧核心群', flow7: 24936.50 }], flow7: 24936.50, av: '百', bg: '#E2E8F0', fg: '#334155' },
+  { id: 'u3', teamId: 't1', name: '纯真的宝马', fsName: '不鸣-宝马', status: '出单中', groups: [{ name: '番茄小说核心群', flow7: 20699.70 }], flow7: 20699.70, av: '宝', bg: '#DBEAFE', fg: '#1D4ED8' },
+  { id: 'u4', teamId: 't1', name: '企鹅', fsName: '不鸣-小企鹅', status: '出单中', groups: [{ name: '漫剧拉新项目组', flow7: 17318.40 }], flow7: 17318.40, av: '企', bg: '#ECFDF5', fg: '#047857' },
+  { id: 'u5', teamId: 't1', name: '平', fsName: '不鸣-阿平', status: '出单中', groups: [{ name: '漫剧拉新项目组', flow7: 11005.60 }], flow7: 11005.60, av: '平', bg: '#FFF4ED', fg: '#EA580C' },
+  { id: 'u6', teamId: 't2', name: '星火剪辑手', fsName: '御灵-星火', status: '出单中', groups: [{ name: '御灵AI短漫剧营', flow7: 28410.00 }, { name: '爆款剪辑陪跑群', flow7: 9120.40 }], flow7: 37530.40, av: '星', bg: '#E0F2FE', fg: '#0369A1' },
+  { id: 'u7', teamId: 't2', name: '小橘AI漫剧', fsName: '御灵-小橘', status: '出单中', groups: [{ name: '爆款剪辑陪跑群', flow7: 19650.20 }], flow7: 19650.20, av: '橘', bg: '#FFF4ED', fg: '#EA580C' }
 ];
 const V20_PERIOD_MULT = { '今天': 0.16, '昨天': 0.21, '近7天': 1, '近30天': 3.4, '累计': 9.8 };
 
@@ -17542,9 +17549,11 @@ const V20_DOC_CONFIG = {
 const V20_STATE = {
   adminTab: 'config', // 'config' | 'overview'
   activeRuleTab: 'mc1',
-  tab: 'me',         // 'data' | 'me' | 'team'（默认展示刚新增的「我的」页方便直接看优化效果）
+  tab: 'data',       // 'data' | 'me' | 'team'
   role: 'leader',    // 'leader' | 'member'
   mode: 'new',       // 'new' | 'legacy'
+  dataTeamId: 't1',
+  dataGroup: '全部社群',
   period: '今天',
   sortDir: 'desc',
   query: '',
@@ -17963,18 +17972,87 @@ function v20RenderTeamPage() {
   `;
 }
 
+function v20OpenUserGroupsSheet(userId) {
+  const u = V20_USERS.find(x => x.id === userId);
+  if (!u) return;
+  const mult = V20_PERIOD_MULT[V20_STATE.period] || 1;
+  v20OpenSheet('达人社群', `${u.name}（飞书：${u.fsName}）共绑定 ${u.groups.length} 个社群`, `
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${u.groups.map(g => {
+        const gFlow = +(g.flow7 * mult).toFixed(2);
+        const isCur = V20_STATE.dataGroup === g.name;
+        return `
+          <div style="background:#FFFFFF;border:1px solid ${isCur ? '#FFD6C2' : '#EAEEF4'};border-radius:12px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:800;color:#0F172A;display:flex;align-items:center;gap:6px;">
+                <span>${v14Esc(g.name)}</span>
+                ${isCur ? '<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:#FFF4ED;color:#FF5A1F;">当前筛选</span>' : ''}
+              </div>
+              <div style="font-size:11px;color:#64748B;margin-top:3px;font-variant-numeric:tabular-nums;">${V20_STATE.period}该社群有效流水：<strong style="color:#FF5A1F;">¥${gFlow.toFixed(2)}</strong></div>
+            </div>
+            <button onclick="V20_STATE.dataTeamId='${u.teamId}';V20_STATE.dataGroup='${g.name}';v20CloseSheet();v20RenderMobile();showToast('已切换筛选至「${v14Esc(g.name)}」');" style="height:28px;padding:0 10px;border-radius:99px;border:1px solid #FFD6C2;background:#FFF4ED;color:#FF5A1F;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">看此群 ›</button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `);
+}
+
+function v20OpenTeamPickerSheet() {
+  if (V20_DATA_TEAMS.length <= 1) return;
+  v20OpenSheet('切换导师团', '切换后顶部流水大卡与下方社群及贡献用户同步更新', `
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${V20_DATA_TEAMS.map(t => {
+        const on = t.id === V20_STATE.dataTeamId;
+        return `
+          <div onclick="V20_STATE.dataTeamId='${t.id}';V20_STATE.dataGroup='全部社群';v20CloseSheet();v20RenderMobile();showToast('已切换至「${t.name}」');" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;cursor:pointer;${on ? 'background:#FFF4ED;border:1px solid #FF5A1F;' : 'background:#FFFFFF;border:1px solid #EAEEF4;'}">
+            <div>
+              <div style="font-size:13.5px;font-weight:800;color:${on ? '#FF5A1F' : '#0F172A'};">${t.name}</div>
+              <div style="font-size:11px;color:#64748B;margin-top:2px;">包含 ${t.groups.length - 1} 个社群：${t.groups.slice(1).join(' / ')}</div>
+            </div>
+            <span style="width:18px;height:18px;border-radius:50%;border:1.8px solid ${on ? '#FF5A1F' : '#CBD5E1'};background:${on ? '#FF5A1F' : '#FFFFFF'};color:#FFFFFF;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${on ? '✓' : ''}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `);
+}
+
 function v20RenderMobile() {
   const root = document.getElementById('v20MobileRoot');
   if (!root) return;
   if (V20_STATE.tab === 'me') { root.innerHTML = v20RenderMePage(); return; }
   if (V20_STATE.tab === 'team') { root.innerHTML = v20RenderTeamPage(); return; }
   const isLegacy = V20_STATE.mode === 'legacy';
+  const curTeam = V20_DATA_TEAMS.find(t => t.id === V20_STATE.dataTeamId) || V20_DATA_TEAMS[0];
+  const curGroup = curTeam.groups.includes(V20_STATE.dataGroup) ? V20_STATE.dataGroup : '全部社群';
+  const isAllGroup = curGroup === '全部社群';
   const mult = isLegacy ? 1 : (V20_PERIOD_MULT[V20_STATE.period] || 1);
   const q = V20_STATE.query.trim().toLowerCase();
 
-  const items = V20_USERS
-    .map(u => Object.assign({}, u, { flow: +(u.flow7 * mult).toFixed(2) }))
-    .filter(u => isLegacy || !q || (u.name + u.fsName).toLowerCase().includes(q))
+  // 按当前导师团 + 社群计算每个用户的基准 7 日有效流水（多社群绑定时按所选社群独立核算）
+  const scopedUsers = V20_USERS
+    .filter(u => isLegacy || u.teamId === curTeam.id)
+    .map(u => {
+      if (isLegacy || isAllGroup) {
+        return Object.assign({}, u, { scopedFlow7: u.flow7 });
+      }
+      const matchG = u.groups.find(g => g.name === curGroup);
+      if (!matchG) return null;
+      return Object.assign({}, u, { scopedFlow7: matchG.flow7 });
+    })
+    .filter(Boolean);
+
+  // 顶部四维总览卡随所选导师团 + 社群实时联动汇总
+  const base7Total = scopedUsers.reduce((s, u) => s + u.scopedFlow7, 0);
+  const heroTotal = base7Total * V20_PERIOD_MULT['累计'];
+  const heroToday = base7Total * V20_PERIOD_MULT['今天'];
+  const heroYest = base7Total * V20_PERIOD_MULT['昨天'];
+  const heroMonth = base7Total * V20_PERIOD_MULT['近30天'];
+
+  const items = scopedUsers
+    .map(u => Object.assign({}, u, { flow: +(u.scopedFlow7 * mult).toFixed(2) }))
+    .filter(u => isLegacy || !q || (u.name + u.fsName + u.groups.map(g => g.name).join('')).toLowerCase().includes(q))
     .sort((a, b) => V20_STATE.sortDir === 'asc' ? (a.flow - b.flow) : (b.flow - a.flow));
 
   const maxFlow = items.reduce((m, u) => Math.max(m, u.flow), 1);
@@ -18031,25 +18109,44 @@ function v20RenderMobile() {
         </div>
 
         <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:11px;">
-          <!-- 1. 顶部数据总览卡（参考商务绩效 3.0 顶部样式：累计流水 + 今日新增/昨日流水/本月流水） -->
-          <div class="v18-hero-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span style="font-size:12px;opacity:0.92;font-weight:600;">累计流水（元）</span>
-              <span style="font-size:10.5px;background:rgba(255,255,255,0.2);padding:2px 9px;border-radius:99px;font-weight:600;">承接用户有效流水</span>
+          <!-- 0. 复用 V1.7 同款「导师团切换栏 + 社群 Tag 横滑条」（全局联动下方大卡与列表） -->
+          <div class="v19-card" style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:#FFF4ED;color:#FF5A1F;flex-shrink:0;">导师团</span>
+                <span style="font-size:13px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(curTeam.name)}</span>
+              </div>
+              ${V20_DATA_TEAMS.length > 1 ? `
+                <button onclick="v20OpenTeamPickerSheet()" style="border:1px solid #EAEEF4;background:#F8FAFC;color:#475569;border-radius:99px;height:24px;padding:0 9px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">切换 ▾</button>
+              ` : ''}
             </div>
-            <div style="font-size:28px;font-weight:800;margin:6px 0 10px;font-variant-numeric:tabular-nums;letter-spacing:-0.6px;">¥1,284,650.45</div>
+            <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;">
+              ${curTeam.groups.map(g => {
+                const on = curGroup === g;
+                return `<button onclick="V20_STATE.dataGroup='${g}';v20RenderMobile();" style="height:26px;padding:0 10px;border-radius:99px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;${on ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#F8FAFC;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${v14Esc(g)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 1. 顶部数据总览卡（随所选导师团 + 社群实时联动重算） -->
+          <div class="v18-hero-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <span style="font-size:12px;opacity:0.92;font-weight:600;">累计流水（元）</span>
+              <span style="font-size:10.5px;background:rgba(255,255,255,0.2);padding:2px 9px;border-radius:99px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px;">${isAllGroup ? v14Esc(curTeam.name) + ' · 全部' : v14Esc(curGroup)}</span>
+            </div>
+            <div style="font-size:28px;font-weight:800;margin:6px 0 10px;font-variant-numeric:tabular-nums;letter-spacing:-0.6px;">¥${heroTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,0.16);border-radius:10px;padding:9px 6px;text-align:center;font-variant-numeric:tabular-nums;">
               <div>
                 <div style="font-size:10px;opacity:0.86;">今日新增</div>
-                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">+¥18,420.60</div>
+                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">+¥${heroToday.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
               </div>
               <div style="border-left:1px solid rgba(255,255,255,0.2);border-right:1px solid rgba(255,255,255,0.2);">
                 <div style="font-size:10px;opacity:0.86;">昨日流水</div>
-                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">¥24,890.30</div>
+                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">¥${heroYest.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
               </div>
               <div>
                 <div style="font-size:10px;opacity:0.86;">本月流水</div>
-                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">¥321,728.85</div>
+                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">¥${heroMonth.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
               </div>
             </div>
           </div>
@@ -18078,32 +18175,42 @@ function v20RenderMobile() {
               ${V20_STATE.period}合计有效流水 <strong style="color:#FF5A1F;">¥${sumFlow.toFixed(2)}</strong>（共 ${items.length} 位出单达人）
             </div>
 
-            <!-- 2.1 用户列表：头像 + 昵称 + 飞书昵称 + 有效流水 + 进度条 -->
-            <div class="v19-card" style="padding:4px 13px;">
+            <!-- 2.1 用户列表：头像 + 昵称 + 飞书昵称 + 有效流水 + 进度条 + 底部「达人社群」独立条 -->
+            <div style="display:flex;flex-direction:column;gap:9px;">
               ${items.length ? items.map((u, idx) => {
                 const pct = Math.max(8, Math.round((u.flow / maxFlow) * 100));
                 const idxCls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
+                const groupLabel = u.groups.length > 1
+                  ? `${v14Esc(u.groups[0].name)} 等${u.groups.length}个社群`
+                  : v14Esc(u.groups[0].name);
                 return `
-                  <div class="v20-user-row" onclick="showToast('进入达人「${v14Esc(u.name)}」详情（飞书：${v14Esc(u.fsName)}）')">
-                    <span class="v20-rank-idx ${idxCls}">${idx + 1}</span>
-                    <span style="width:36px;height:36px;border-radius:50%;background:${u.bg};color:${u.fg};font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${u.av}</span>
-                    <div style="flex:1;min-width:0;">
-                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                        <div style="display:flex;align-items:center;gap:5px;min-width:0;">
-                          <span style="font-size:13.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(u.name)}</span>
-                          <span class="v15-status-pill">${u.status}</span>
+                  <div class="v19-card" style="padding:12px 13px;cursor:pointer;" onclick="showToast('进入达人「${v14Esc(u.name)}」详情（飞书：${v14Esc(u.fsName)}）')">
+                    <div style="display:flex;align-items:center;gap:9px;">
+                      <span class="v20-rank-idx ${idxCls}">${idx + 1}</span>
+                      <span style="width:36px;height:36px;border-radius:50%;background:${u.bg};color:${u.fg};font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${u.av}</span>
+                      <div style="flex:1;min-width:0;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                          <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+                            <span style="font-size:13.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(u.name)}</span>
+                            <span class="v15-status-pill">${u.status}</span>
+                          </div>
+                          <span style="font-size:13.5px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;flex-shrink:0;">+¥${u.flow.toFixed(2)}</span>
                         </div>
-                        <span style="font-size:13.5px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;flex-shrink:0;">+¥${u.flow.toFixed(2)}</span>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:3px;font-size:10.5px;color:#94A3B8;">
+                          <span>飞书昵称：${v14Esc(u.fsName)}</span>
+                          <span>有效流水</span>
+                        </div>
                       </div>
-                      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px;font-size:10.5px;color:#94A3B8;">
-                        <span>飞书昵称：${v14Esc(u.fsName)}</span>
-                        <span>有效流水</span>
-                      </div>
-                      <div class="v20-prog-track"><div class="v20-prog-fill" style="width:${pct}%;"></div></div>
+                    </div>
+
+                    <!-- 独立「达人社群」归属条（点击拉起该达人全部绑定社群及各群流水） -->
+                    <div onclick="event.stopPropagation();v20OpenUserGroupsSheet('${u.id}');" style="margin-top:10px;background:#F8FAFC;border-radius:9px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;">
+                      <span style="font-size:11.5px;font-weight:700;color:#1E293B;flex-shrink:0;">达人社群</span>
+                      <span style="font-size:11.5px;font-weight:600;color:#1E293B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${groupLabel} <span style="color:#94A3B8;margin-left:2px;">›</span></span>
                     </div>
                   </div>
                 `;
-              }).join('') : '<div style="text-align:center;padding:24px 0;font-size:12px;color:#94A3B8;">暂无匹配的承接用户</div>'}
+              }).join('') : '<div class="v19-card" style="text-align:center;padding:24px 0;font-size:12px;color:#94A3B8;">暂无匹配的承接用户</div>'}
             </div>
           </div>
         </div>
@@ -18125,6 +18232,14 @@ const V20_EXCEL_RULES = [
     rule: '底部导航采用 iPhone 毛玻璃水滴悬浮胶囊样式；彻底消除旧版顶部文字墙与 ¥0.00 空白感。'
   },
   {
+    mod: '导师数据页 · 团与社群联动切换',
+    type: '优化',
+    front: '顶部四维流水大卡上方复用 V1.7 同款「导师团切换栏（单团无下拉、多团点击浮层切换）+ 社群 Tag 横滑条（默认「全部社群」+ 各社群）」；切换导师团或社群后，顶部累计/今日/昨日/本月流水大卡与下方贡献用户列表实时同步重算。',
+    back: '复用现有导师团与社群接口，流水汇总与达人排行接口增加 team_id、group_id 筛选入参。',
+    fallback: '单导师团时隐藏右侧「切换 ▾」按钮；某社群暂无出单达人时，顶卡显示 ¥0.00、列表展示空态。',
+    rule: '① 每张达人卡片底部设独立浅灰圆角「达人社群」归属条：左侧「达人社群」，右侧展示「社群名 ›」（绑定多个社群时展示「主社群名 等N个社群 ›」），点击弹出「达人社群」底部浮层查看全部绑定社群及各群有效流水，支持一键切换筛选；② 选中具体社群时，仅统计该达人在当前社群下的有效流水（与 V1.5 项目分析口径对齐）。'
+  },
+  {
     mod: '导师数据页 · 筛选与排序',
     type: '优化',
     front: '「主要贡献承接用户」标题右侧新增排序按钮（流水高→低 ⇅ / 流水低→高 ⇅）；复用商务 3.0 同款纯白筛选卡：5 档时间切换（今天 / 昨天 / 近7天 / 近30天 / 累计）+ 达人昵称/飞书昵称搜索框 + 周期合计有效流水条。',
@@ -18135,10 +18250,10 @@ const V20_EXCEL_RULES = [
   {
     mod: '导师数据页 · 承接用户行信息展示',
     type: '优化',
-    front: '每行完整展示 5 要素：头像 + 昵称（含「出单中」状态标）+ 飞书昵称 + 右侧有效流水（品牌橙高亮）+ 底部贡献占比渐变进度条。',
-    back: '复用现有达人列表字段（avatar / nickname / feishu_name / valid_flow / status）。',
-    fallback: '飞书昵称为空时显示「-」；进度条按当前列表最高有效流水归一化计算，最小宽度 8% 保证视觉可辨。',
-    rule: '点击任意用户行跳转进入对应「达人详情」页，便于导师快速下钻复盘。'
+    front: '每张用户卡片清爽展示：头像 + 昵称（含「出单中」状态标）+ 飞书昵称 + 右侧有效流水（品牌橙高亮），取消多余进度条；卡片底部设浅灰圆角「达人社群」归属条（左右均采用中性深灰字色避免视觉疲劳）。',
+    back: '复用现有达人列表字段（avatar / nickname / feishu_name / valid_flow / status / groups）。',
+    fallback: '飞书昵称为空时显示「-」；未绑定社群时隐藏底部「达人社群」条。',
+    rule: '点击卡片主体跳转进入对应「达人详情」页；点击底部「达人社群」条拉起该达人绑定社群及各群流水浮层。'
   },
   {
     mod: '导师「我的」页 · 瘦身重构',
