@@ -5762,21 +5762,88 @@
     <!-- ==================== V1.9 · 商务 3.0 全面重构（客户 / 绩效 / 我的）工作区 ==================== -->
     <main class="workspace mode-split" id="v19Workspace" style="display:none;">
       <div class="split-layout">
-        <!-- 左侧：纯前端改版说明与交互模拟台（0 后台改动） -->
+        <!-- 左侧：PC 后台配置（规则与手册 / 绩效来源说明）+ 三页直达总览 -->
         <section class="admin-pane">
           <div class="admin-nav-card">
             <div class="admin-mod-tabs">
-              <button class="admin-mod-btn active" type="button">
-                商务 3.0 全面重构 · 纯前端改版 <span class="iter-tag">仅前端 · 0 后台改动 · 本地评审版</span>
+              <button class="admin-mod-btn active" id="v19AdminTabConfig" type="button" onclick="v19SwitchAdminTab('config')">
+                后台配置 · 规则与绩效说明 <span class="iter-tag">新增 1 张表 · 双端联动</span>
+              </button>
+              <button class="admin-mod-btn" id="v19AdminTabOverview" type="button" onclick="v19SwitchAdminTab('overview')">
+                三页重构总览与直达
               </button>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="st-pill" style="background:#ECFDF5;color:#059669;font-weight:700;">三页协同减法 · 复用现有接口</span>
+              <span class="st-pill" style="background:#FFF4ED;color:#FF5A1F;font-weight:700;">表：biz_doc_config</span>
             </div>
           </div>
 
           <div class="kpi-grid" id="v19AdminKpis"></div>
 
+          <!-- Tab 1：PC 后台配置面板（规则与手册 + 绩效来源说明） -->
+          <div id="v19AdminConfigPanel">
+            <!-- 卡片 1：商务规则与手册配置 -->
+            <div class="admin-card" style="margin-bottom:14px;">
+              <div class="toolbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);">
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">商务规则与手册配置 <code style="font-size:11px;font-weight:600;color:#FF5A1F;background:#FFF4ED;padding:1px 6px;border-radius:4px;margin-left:4px;">biz_rule_manual</code></div>
+                  <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">对应 C 端「我的 → 规则与手册」底部 3-Tab 抽屉，保存后实时同步右侧真机</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn btn-default" onclick="v19SetTab('me');v19OpenRuleSheet('boundary');">真机预览 ›</button>
+                  <button class="btn btn-primary" onclick="v19OpenDocModal('rule', null)">＋ 新增规则 Tab</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-tbl">
+                  <thead>
+                    <tr>
+                      <th style="width:56px;">排序</th>
+                      <th style="width:105px;">Tab 名称</th>
+                      <th style="width:82px;">展示状态</th>
+                      <th>内容摘要（支持多段与加粗标题）</th>
+                      <th style="width:128px;">更新时间</th>
+                      <th style="width:126px;">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="v19RuleConfigTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 卡片 2：绩效来源说明配置 -->
+            <div class="admin-card">
+              <div class="toolbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);">
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">绩效来源说明配置 <code style="font-size:11px;font-weight:600;color:#FF5A1F;background:#FFF4ED;padding:1px 6px;border-radius:4px;margin-left:4px;">biz_perf_source_desc</code></div>
+                  <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">对应 C 端「我的 → 绩效来源说明」单浮层完整展示（无 Tab），支持启停与排序</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn btn-default" id="v19PerfMasterBtn" onclick="v19TogglePerfSourceMaster()"></button>
+                  <button class="btn btn-default" onclick="v19SetTab('me');v19OpenPerfSourceSheet();">真机预览 ›</button>
+                  <button class="btn btn-primary" onclick="v19OpenDocModal('perf', null)">＋ 新增说明项</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-tbl">
+                  <thead>
+                    <tr>
+                      <th style="width:56px;">排序</th>
+                      <th style="width:140px;">来源名称</th>
+                      <th style="width:82px;">展示状态</th>
+                      <th>说明文案</th>
+                      <th style="width:128px;">更新时间</th>
+                      <th style="width:126px;">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="v19PerfConfigTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2：三页重构总览与直达 -->
+          <div id="v19AdminOverviewPanel" style="display:none;">
           <!-- 三页直达与交互模拟器 -->
           <div class="admin-card" style="padding:14px 16px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
@@ -5797,6 +5864,7 @@
                 <button class="btn btn-default" onclick="v19SetTab('client');v19SetClientSub('new');">客户·新来源</button>
                 <button class="btn btn-default" onclick="v19SetTab('client');v19SetClientSub('silent');">客户·静默激活</button>
                 <button class="btn btn-default" onclick="v19SetTab('me');v19OpenRuleSheet('boundary');">我的·规则与手册(3合1浮层)</button>
+                <button class="btn btn-default" onclick="v19SetTab('me');v19OpenPerfSourceSheet();">我的·绩效来源说明</button>
               </div>
             </div>
           </div>
@@ -5810,15 +5878,16 @@
             <div class="table-wrap">
               <table class="admin-tbl">
                 <thead>
-                  <tr><th style="width:88px;">页面</th><th style="width:165px;">原版冗余/痛点</th><th>商务 3.0 优化方案（纯前端）</th></tr>
+                  <tr><th style="width:88px;">页面</th><th style="width:165px;">原版冗余/痛点</th><th>商务 3.0 优化方案</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>客户页</strong></td><td>6格「来源质量」占首屏；「今日待办」原地展开20条撑爆首页；默认今日显示 ¥0.00</td><td>移走6格来源质量至「我的」月度体检；保留「今日待办」精简入口条，点击进入独立的「今日待办」二级页按类型清任务；保留原版「新来源/静默激活」分段切换与干净客户卡片；默认选中 <code>近30天</code>。</td></tr>
-                  <tr><td><strong>绩效页</strong></td><td>「来源拆解(4行)」与「提升动作(4大卡)」占 500px 把排行挤出首屏</td><td>来源拆解收进顶部绩效卡底部轻折叠条；4项过程指标移入「我的」月度体检；首屏直接展示「顶部绩效卡(含日历+今日新增) + 绩效贡献客户排行(5档时间+搜索)」。</td></tr>
-                  <tr><td><strong>我的页</strong></td><td>80% 是纯说明浮层（合规3行+口径1行+支持4行），唯一真功能「联系方式」被埋没</td><td>顶部升级为「身份 + 4宫格月度过程体检」；新增「我的钱包」卡片（展示可提现余额、已提现余额，点击提现提示敬请期待）；精简保留「联系方式」与「规则与手册(3合1抽屉)」，彻底去掉商务社群/联系运营/问题反馈；底部 1 行极淡灰合规声明。</td></tr>
+                  <tr><td><strong>客户页</strong></td><td>6格「来源质量」占首屏；「今日待办」原地展开20条撑爆首页；默认今日显示 ¥0.00</td><td>移走6格来源质量至「我的」月度体检；保留「今日待办」精简入口条，点击进入独立的「今日待办」二级页按类型清任务（移交导师使用专属判断浮层）；保留原版「新来源/静默激活」分段切换与干净客户卡片；默认选中 <code>近30天</code>。</td></tr>
+                  <tr><td><strong>绩效页</strong></td><td>「来源拆解(4行)」与「提升动作(4大卡)」占 500px 把排行挤出首屏</td><td>来源拆解收进顶部绩效卡底部轻折叠条；4项过程指标移入「我的」月度体检；首屏直接展示「顶部绩效卡(含日历+今日新增) + 绩效贡献客户排行(5档时间+搜索+排序+汇总)」。</td></tr>
+                  <tr><td><strong>我的页</strong></td><td>80% 是纯说明浮层（合规3行+口径1行+支持4行），唯一真功能「联系方式」被埋没</td><td>顶部升级为「身份 + 4宫格月度过程体检」；新增「我的钱包」卡片；精简保留「联系方式」「规则与手册」「绩效来源说明」（后两项由后台 <code>biz_doc_config</code> 动态配置），彻底去掉商务社群/联系运营/问题反馈；底部 1 行极淡灰合规声明。</td></tr>
                 </tbody>
               </table>
             </div>
+          </div>
           </div>
         </section>
 
@@ -5862,7 +5931,7 @@
           <div class="v14-pain-card">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <div style="font-size:13px;font-weight:800;color:var(--text-1);">商务 3.0 · 全局瘦身与提效收益</div>
-              <span style="font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:99px;">0 后台改动</span>
+              <span style="font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:99px;">1 张配置表 · 双端联动</span>
             </div>
             <div class="v14-pain-row">
               <div><strong style="color:#E11D48;">原版痛点</strong><br>三页功能定位混乱：客户页堆指标与重复待办，绩效页被假动作挡住排行，我的页 80% 是纯说明文字。</div>
@@ -5870,6 +5939,55 @@
             </div>
           </div>
         </section>
+      </div>
+
+      <!-- V1.9 PC 后台配置编辑弹窗（规则与手册 / 绩效来源说明） -->
+      <div class="modal-mask" id="v19DocModal" onclick="if(event.target===this)v19CloseDocModal()">
+        <div class="modal-box" style="width:540px;" onclick="event.stopPropagation()">
+          <div class="modal-hd">
+            <h3 style="margin:0;font-size:15px;font-weight:700;color:var(--text-1);" id="v19DocModalTitle">编辑配置项</h3>
+            <button style="border:none;background:none;font-size:18px;cursor:pointer;color:var(--text-3);" onclick="v19CloseDocModal()">×</button>
+          </div>
+          <div class="modal-bd" style="display:flex;flex-direction:column;gap:12px;">
+            <input type="hidden" id="v19DocKind">
+            <input type="hidden" id="v19DocId">
+            <div style="display:grid;grid-template-columns:1fr 110px;gap:10px;">
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;" id="v19DocTitleLbl">标题 <span style="color:var(--danger);">*</span></label>
+                <input class="ctl-inp" id="v19DocTitleInp" maxlength="20" style="width:100%;" placeholder="请输入展示标题">
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">排序权重</label>
+                <input class="ctl-inp" id="v19DocSortInp" type="number" min="1" max="99" style="width:100%;" value="1">
+              </div>
+            </div>
+            <div id="v19DocColorRow" style="display:none;">
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">标识色点</label>
+              <select class="ctl-sel" id="v19DocColorSel" style="width:100%;">
+                <option value="#FF5A1F">品牌橙（#FF5A1F · 外部新来源）</option>
+                <option value="#2563EB">信息蓝（#2563EB · 静默激活）</option>
+                <option value="#059669">成功绿（#059669 · 留存/复购）</option>
+                <option value="#E11D48">警示红（#E11D48 · 异常扣减/复核）</option>
+                <option value="#7C3AED">尊享紫（#7C3AED · 其他专项）</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">正文内容（支持换行分段） <span style="color:var(--danger);">*</span></label>
+              <textarea class="ctl-inp" id="v19DocContentInp" rows="6" style="width:100%;height:auto;padding:9px 11px;line-height:1.6;resize:vertical;" placeholder="请输入展示给商务端的内容说明"></textarea>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">展示状态</label>
+              <select class="ctl-sel" id="v19DocStatusSel" style="width:100%;">
+                <option value="1">启用（C 端实时可见）</option>
+                <option value="0">停用（C 端立即隐藏）</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-ft">
+            <button class="btn btn-default" onclick="v19CloseDocModal()">取消</button>
+            <button class="btn btn-primary" onclick="v19SaveDocItem()">保存并同步 C 端</button>
+          </div>
+        </div>
       </div>
 
       <!-- 标准 4-Sheet 需求文档（100% 对齐全站 Excel A–F 规范） -->
@@ -5911,21 +6029,70 @@
     <!-- ==================== V2.0 · 导师优化（收益页重构为「数据」页）工作区 ==================== -->
     <main class="workspace mode-split" id="v20Workspace" style="display:none;">
       <div class="split-layout">
-        <!-- 左侧：纯前端改版说明与交互模拟台（0 后台改动 · 本地评审版） -->
+        <!-- 左侧：PC 后台配置（导师服务规则与合规）+ 页面权限模拟器 -->
         <section class="admin-pane">
           <div class="admin-nav-card">
             <div class="admin-mod-tabs">
-              <button class="admin-mod-btn active" type="button">
-                导师优化 · 收益页重构为「数据」页 <span class="iter-tag">仅前端 · 0 后台改动 · 本地评审版</span>
+              <button class="admin-mod-btn active" id="v20AdminTabConfig" type="button" onclick="v20SwitchAdminTab('config')">
+                后台配置 · 服务规则与合规 <span class="iter-tag">新增 1 张表 · 双端联动</span>
+              </button>
+              <button class="admin-mod-btn" id="v20AdminTabOverview" type="button" onclick="v20SwitchAdminTab('overview')">
+                页面模拟与改造总览
               </button>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="st-pill" style="background:#ECFDF5;color:#059669;font-weight:700;">对齐商务 3.0 视觉与筛选体系</span>
+              <span class="st-pill" style="background:#FFF4ED;color:#FF5A1F;font-weight:700;">表：mentor_doc_config</span>
             </div>
           </div>
 
           <div class="kpi-grid" id="v20AdminKpis"></div>
 
+          <!-- Tab 1：PC 后台配置面板（导师服务规则与合规） -->
+          <div id="v20AdminConfigPanel">
+            <div class="admin-card" style="margin-bottom:14px;">
+              <div class="toolbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);">
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">导师服务规则与合规配置 <code style="font-size:11px;font-weight:600;color:#FF5A1F;background:#FFF4ED;padding:1px 6px;border-radius:4px;margin-left:4px;">mentor_rule_manual</code></div>
+                  <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">对齐商务「规则与手册」样式：对应 C 端导师「我的 → 服务规则与合规」底部 Tab 抽屉，保存后实时同步右侧真机</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn btn-default" id="v20CompMasterBtn" onclick="v20ToggleComplianceMaster()"></button>
+                  <button class="btn btn-default" onclick="v20SetTab('me');v20OpenComplianceSheet();">真机预览 ›</button>
+                  <button class="btn btn-primary" onclick="v20OpenDocModal(null)">＋ 新增规则 Tab</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-tbl">
+                  <thead>
+                    <tr>
+                      <th style="width:56px;">排序</th>
+                      <th style="width:118px;">Tab 名称</th>
+                      <th style="width:82px;">展示状态</th>
+                      <th>内容摘要（支持多段换行）</th>
+                      <th style="width:128px;">更新时间</th>
+                      <th style="width:126px;">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="v20CompConfigTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 底部一句话合规声明配置 -->
+            <div class="admin-card" style="padding:14px 16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <div>
+                  <div style="font-size:13px;font-weight:800;color:var(--text-1);">底部一句话合规声明 <code style="font-size:11px;font-weight:600;color:#64748B;background:#F1F5F9;padding:1px 6px;border-radius:4px;margin-left:4px;">footer_notice</code></div>
+                  <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">展示在导师「我的」页最底部，建议控制在 40 字以内</div>
+                </div>
+                <button class="btn btn-primary" onclick="v20SaveFooterNotice()">保存声明并同步</button>
+              </div>
+              <input class="ctl-inp" id="v20FooterNoticeInp" style="width:100%;" maxlength="60" placeholder="如：严禁向承接用户收费 · 禁止代运营用户账号 · 禁止夸大收益承诺">
+            </div>
+          </div>
+
+          <!-- Tab 2：页面模拟与改造总览 -->
+          <div id="v20AdminOverviewPanel" style="display:none;">
           <!-- 方案对比与身份权限模拟器 -->
           <div class="admin-card" style="padding:14px 16px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
@@ -5961,11 +6128,12 @@
                 </thead>
                 <tbody>
                   <tr><td><strong>收益页 → 数据页</strong></td><td>顶部与底部 Tab 更名为 <strong>「数据」</strong>；顶卡展示 <strong>累计流水 + 今日新增 / 昨日流水 / 本月流水</strong>；列表对齐商务 3.0 的 5 档时间、搜索与流水排序，每行完整展示头像/昵称/飞书昵称/有效流水/进度条。</td></tr>
-                  <tr><td><strong>我的页大幅瘦身</strong></td><td>移除无意义的「导师常用工具」「账号与设置」与 3 行「合规提醒」；保留现有入口 <strong>服务记录 / 导师介绍</strong>（直接复用原页面，不新增页面），原承接规则与合规红线收拢为 <strong>服务规则与合规</strong> 单浮层 + 底部 1 行极淡灰声明。</td></tr>
+                  <tr><td><strong>我的页大幅瘦身</strong></td><td>移除无意义的「导师常用工具」「账号与设置」与 3 行「合规提醒」；保留现有入口 <strong>服务记录 / 导师介绍</strong>（直接复用原页面，不新增页面），原承接规则与合规红线收拢为 <strong>服务规则与合规</strong> 单浮层 + 底部 1 行极淡灰声明（均由后台 <code>mentor_doc_config</code> 动态配置）。</td></tr>
                   <tr><td><strong>我的团队（导师长）</strong></td><td>仅对 <strong>导师长</strong> 开放（普通导师自动隐藏）；「我的」页展示团队概览入口卡，点击进入独立页按导师团/时间/排序查看团队导师成员、所属团与负责社群、服务用户数与用户有效流水。</td></tr>
                 </tbody>
               </table>
             </div>
+          </div>
           </div>
         </section>
 
@@ -6008,7 +6176,7 @@
           <div class="v14-pain-card">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <div style="font-size:13px;font-weight:800;color:var(--text-1);">V2.0 导师优化 · 解决痛点与收益</div>
-              <span style="font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:99px;">0 后台改动</span>
+              <span style="font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:99px;">1 张配置表 · 双端联动</span>
             </div>
             <div class="v14-pain-row">
               <div><strong style="color:#E11D48;">痛点 1 · 顶卡文字墙与 ¥0.00 挫败感</strong><br>旧版「收益」页顶卡堆砌 5 行项目名且常显示 ¥0.00，无法一眼看清累计、今日、昨日与本月流水。</div>
@@ -6020,6 +6188,44 @@
             </div>
           </div>
         </section>
+      </div>
+
+      <!-- V2.0 PC 后台配置编辑弹窗（导师服务规则与合规 · 对齐商务规则手册） -->
+      <div class="modal-mask" id="v20DocModal" onclick="if(event.target===this)v20CloseDocModal()">
+        <div class="modal-box" style="width:540px;" onclick="event.stopPropagation()">
+          <div class="modal-hd">
+            <h3 style="margin:0;font-size:15px;font-weight:700;color:var(--text-1);" id="v20DocModalTitle">编辑规则 Tab</h3>
+            <button style="border:none;background:none;font-size:18px;cursor:pointer;color:var(--text-3);" onclick="v20CloseDocModal()">×</button>
+          </div>
+          <div class="modal-bd" style="display:flex;flex-direction:column;gap:12px;">
+            <input type="hidden" id="v20DocId">
+            <div style="display:grid;grid-template-columns:1fr 110px;gap:10px;">
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">Tab 名称 <span style="color:var(--danger);">*</span></label>
+                <input class="ctl-inp" id="v20DocTitleInp" maxlength="20" style="width:100%;" placeholder="如：服务承接规则 / 导师合规红线">
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">排序权重</label>
+                <input class="ctl-inp" id="v20DocSortInp" type="number" min="1" max="99" style="width:100%;" value="1">
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">正文内容（支持换行分段） <span style="color:var(--danger);">*</span></label>
+              <textarea class="ctl-inp" id="v20DocContentInp" rows="6" style="width:100%;height:auto;padding:9px 11px;line-height:1.6;resize:vertical;" placeholder="请输入展示给导师端的规则与合规内容"></textarea>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;">展示状态</label>
+              <select class="ctl-sel" id="v20DocStatusSel" style="width:100%;">
+                <option value="1">启用（C 端实时可见）</option>
+                <option value="0">停用（C 端立即隐藏）</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-ft">
+            <button class="btn btn-default" onclick="v20CloseDocModal()">取消</button>
+            <button class="btn btn-primary" onclick="v20SaveDocItem()">保存并同步 C 端</button>
+          </div>
+        </div>
       </div>
 
       <!-- 标准 4-Sheet 需求文档（100% 对齐全站 Excel A–F 规范） -->
@@ -6908,7 +7114,7 @@ const VERSIONS_REGISTRY = [
 ];
 
 // ==================== 需求目录台账（跨版本需求记录，支持在线修改状态并本地持久化） ====================
-const CATALOG_STORAGE_KEY = 'youbao_mobile_req_catalog_status_v2';
+const CATALOG_STORAGE_KEY = 'youbao_mobile_req_catalog_status_v3';
 const CATALOG_STATUS_META = {
   '待开发': { cls: 's-review', badgeType: 'live' },
   '开发中':   { cls: 's-dev', badgeType: 'live' },
@@ -6922,16 +7128,16 @@ const REQUIREMENTS_CATALOG_SEED = [
   { id: 'REQ-01', ver: 'v1.0', verLabel: 'V1.0', mod: 'OPC工具市场', scope: '仅前端', status: '已上线', date: '2026-12-07', summary: '纯净纯白画布、去框化常用区+管理浮层、列表/2列宫格切换、卡片点主体打开+「详情 ›」设常用浮层', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-02', ver: 'v1.0', verLabel: 'V1.0', mod: '工具共创许愿池', scope: '双端新增', status: '已上线', date: '2026-12-07', summary: '去工单化许愿广场、冷启动灵感胶囊、对标参考字段、无审核直发+自动违禁/引流风控、系统自动查重一键确认合并、转交现有开发者、软删除', targetMode: 'split', targetMpage: 'demands' },
   { id: 'REQ-03', ver: 'v1.0', verLabel: 'V1.0', mod: '机构详情', scope: '仅前端', status: '已上线', date: '2026-12-07', summary: '保留线上弥散浅光高级材质与72px大Logo、去掉冗余双卡与导师团、双Tab（机构介绍|社群列表）、赛道筛选、服务承诺、底部联系机构二维码浮层', targetMode: 'mobile', targetMpage: 'org' },
-  { id: 'REQ-04', ver: 'v1.1', verLabel: 'V1.1', mod: '合伙人总览与团队奖励', scope: 'C端+列表增量', status: '待开发', date: '2026-12-07', summary: '保留顶部团长荣誉区 + 7项收益折叠 + 吸顶双Tab（奖励排行/成员明细）与右侧直达现有「项目数据」独立页 + 成员卡片TOP5项目与等级标 + 3列流水项目分析浮层', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-04', ver: 'v1.1', verLabel: 'V1.1', mod: '合伙人总览与团队奖励', scope: 'C端+列表增量', status: '开发中', date: '2026-12-07', summary: '保留顶部团长荣誉区 + 7项收益折叠 + 吸顶双Tab（奖励排行/成员明细）与右侧直达现有「项目数据」独立页 + 成员卡片TOP5项目与等级标 + 3列流水项目分析浮层', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-05', ver: 'v1.2', verLabel: 'V1.2', mod: 'xx-番茄项目', scope: '双端新增', status: '已上线', date: '2026-12-08', summary: '变现AI短漫剧入口（抖音×番茄Logo）+ 3列海报/单列列表Feed流（今日/累计预估）+ 紧凑详情页（剧/IP/累计预估柱状图与更新中态）+ 数据页端原生多版权预估更新条 + 订单页（项目收益/预估数据与日明细浮层，收益页隐藏漫剧ID）+ 后台3表（漫剧表含右豹ID导表/IP表/日收益表含漫剧ID）', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-06', ver: 'v1.3', verLabel: 'V1.3', mod: '身份权益体系优化', scope: '双端联动(1张表)', status: '待开发', date: '2026-12-08', summary: '三档官方琉璃皮肤 + 菱形晶钻成长轨 + 滴滴V6风全屏晋升礼与双质感荣誉名片 + PC后台「身份专属权益配置(opc_identity_perk)」同源联动主页与晋升礼 + 搜项目查比例 + 完整10项全等级对比 + 私行收益测算 + X级真实态 + 24款真实Logo收拢2行与推广闭环', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-06', ver: 'v1.3', verLabel: 'V1.3', mod: '身份权益体系优化', scope: '双端联动(1张表)', status: '开发中', date: '2026-12-08', summary: '三档官方琉璃皮肤 + 菱形晶钻成长轨 + 滴滴V6风全屏晋升礼与双质感荣誉名片 + PC后台「身份专属权益配置(opc_identity_perk)」同源联动主页与晋升礼 + 搜项目查比例 + 完整10项全等级对比 + 私行收益测算 + X级真实态 + 24款真实Logo收拢2行与推广闭环', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-07', ver: 'v1.4', verLabel: 'V1.4', mod: '首页改版（效率与视觉升级）', scope: '仅前端', status: '规划中', date: '2026-12-09', summary: '纯前端改版（线上通顶BN已实现，本次复用现有接口、0后台改动）：独立活动/公告1:1交替混排轮播(3.8s垂直滚动/0条隐藏/1条静止/按住暂停) + 商学院/活动中心环境光双卡5s错峰轮播 + 「常用」3态自适应工作台 + 探头双榜搜索实时过滤 + 找项目2列赛道收拢展开 + 右豹动态与OPC机构精简列表', targetMode: 'split', targetMpage: 'tools' },
   { id: 'REQ-08', ver: 'v1.5', verLabel: 'V1.5', mod: '导师-人员详情（社群与项目分析）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有达人详情接口，0后台改动）：移除达人昵称下方冗长文字墙，新增「达人社群」与「项目分析」双浮层入口；达人社群分卡展示社群与项目标签流；项目分析采用克制减色汇总卡+3列明细，并提示仅统计达人绑定在社群下所出单的项目且从绑定时间起计算。', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '待开发', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-10', ver: 'v1.7', verLabel: 'V1.7', mod: '导师首页优化（团与社群切换）', scope: '仅前端', status: '待开发', date: '2026-12-21', summary: '纯前端改版（复用现有导师团与社群接口，0后台改动）：移除顶部隐藏小字与⇆图标，显性展示导师所属「导师团」切换栏，选中后二级展示该团对应的「社群」Tag 横滑切换条，切换团或社群时下方承接人数、产出大卡、状态计数、达人列表与招募码实时同步切换。', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-11', ver: 'v1.8', verLabel: 'V1.8', mod: '商务绩效优化（商务绩效日历）', scope: 'C端+聚合接口', status: '待开发', date: '2026-12-21', summary: '商务「绩效」首页顶部绩效统计卡片右上角新增「商务绩效日历 ›」入口；参考团队奖励日历，独立日历页支持「日 / 月 / 年」三维度查看与下钻、左右翻月翻年，点击任意日期展示当日已结算/待结算明细。', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-12', ver: 'v1.9', verLabel: 'V1.9', mod: '商务3.0（客户/绩效/我的重构）', scope: '仅前端', status: '待开发', date: '2026-12-22', summary: '纯前端三页协同减法（0后台改动）：客户页移走6格来源质量、新增今日待办独立页(支持同类型批量记录跟进)与静默激活批量发站内信；绩效页来源拆解收为折叠条、首屏直出贡献客户排行(同款时间筛选+排序+汇总)；我的页新增钱包入口、保留联系方式/规则手册/绩效来源说明。', targetMode: 'split', targetMpage: 'tools' },
-  { id: 'REQ-13', ver: 'v2.0', verLabel: 'V2.0', mod: '导师优化（数据页 & 我的/团队）', scope: '仅前端', status: '待开发', date: '2026-12-23', summary: '纯前端改版（0后台改动）：① 导师「收益」页与底部Tab更名为「数据」，顶部展示累计流水+今日/昨日/本月流水，列表支持5档时间、搜索与流水排序并展示飞书昵称与进度条；② 导师「我的」页去冗余（下线常用工具/账号设置/3行合规卡片，合并为「服务规则与合规」浮层），新增「我的团队」入口（仅对导师长开放，查看团队导师成员、身份、导师团下负责社群、服务用户数与用户流水）。', targetMode: 'split', targetMpage: 'tools' }
+  { id: 'REQ-09', ver: 'v1.6', verLabel: 'V1.6', mod: '推荐人交流社群（仅V3）', scope: '双端新增(1张表)', status: '开发中', date: '2026-12-21', summary: '仅当直属推荐人为 V3 生态合伙人且后台配置启用了有效二维码时，在「我的」页推荐人下方展示交流社群入口，点击弹窗查看群名与二维码；PC 后台新增 v3_referrer_group 配置表，前后端强制校验仅允许对 V3 配置。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-10', ver: 'v1.7', verLabel: 'V1.7', mod: '导师首页优化（团与社群切换）', scope: '仅前端', status: '开发中', date: '2026-12-21', summary: '纯前端改版（复用现有导师团与社群接口，0后台改动）：移除顶部隐藏小字与⇆图标，显性展示导师所属「导师团」切换栏，选中后二级展示该团对应的「社群」Tag 横滑切换条，切换团或社群时下方承接人数、产出大卡、状态计数、达人列表与招募码实时同步切换。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-11', ver: 'v1.8', verLabel: 'V1.8', mod: '商务绩效优化（商务绩效日历）', scope: 'C端+聚合接口', status: '开发中', date: '2026-12-21', summary: '商务「绩效」首页顶部绩效统计卡片右上角新增「商务绩效日历 ›」入口；参考团队奖励日历，独立日历页支持「日 / 月 / 年」三维度查看与下钻、左右翻月翻年，点击任意日期展示当日已结算/待结算明细。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-12', ver: 'v1.9', verLabel: 'V1.9', mod: '商务3.0（客户/绩效/我的重构）', scope: '双端配置(1张表)', status: '待开发', date: '2026-12-22', summary: '三页协同重构 + 1 张后台文案配置表（biz_doc_config）：客户页移走6格来源质量、新增今日待办独立页(移交导师独立判断浮层+批量警示)与静默激活批量发站内信；绩效页来源拆解收为折叠条、首屏直出贡献客户排行；我的页新增钱包入口，且「规则与手册」「绩效来源说明」支持 PC 后台动态配置与启停并实时同步 C 端。', targetMode: 'split', targetMpage: 'tools' },
+  { id: 'REQ-13', ver: 'v2.0', verLabel: 'V2.0', mod: '导师优化（数据页 & 我的/团队）', scope: '双端配置(1张表)', status: '待开发', date: '2026-12-23', summary: '双端联调改版 + 1 张后台规则配置表（mentor_doc_config）：① 导师「收益」页与底部Tab更名为「数据」，顶部展示累计流水+今日/昨日/本月流水，列表支持5档时间、搜索与流水排序并展示飞书昵称与进度条；② 导师「我的」页去冗余，合并为「服务规则与合规」单浮层与底部声明（均支持 PC 后台动态配置与启停）；③ 新增「我的团队」入口（仅对导师长开放）。', targetMode: 'split', targetMpage: 'tools' }
 ];
 
 let REQUIREMENTS_CATALOG = JSON.parse(JSON.stringify(REQUIREMENTS_CATALOG_SEED));
@@ -15887,7 +16093,46 @@ const V19_TRANSFER_MENTORS = [
   { id: 'mt3', team: '导师团-AI实战营', group: 'AI短漫爆款实战群', leader: '阿哲', desc: '擅长工具提效与批量起号' }
 ];
 
+const V19_DOC_CONFIG = {
+  perfSourceEnabled: true,
+  rules: [
+    {
+      id: 'boundary',
+      sort: 1,
+      title: '合规边界',
+      enabled: true,
+      updatedAt: '2026-12-24 10:30',
+      content: '1. 来源只记录，不改团队关系\n拓新与激活仅记录商务来源归属，不改变用户原有 OPC 团队层级。\n\n2. 移交导师后，不负责服务交付\n客户完成移交后由对应导师团承接日常教学与复盘。\n\n3. 绩效平台另付，不参与团队分润\n商务服务绩效由平台单独核算发放，不扣除达人或团长任何收益。'
+    },
+    {
+      id: 'caliber',
+      sort: 2,
+      title: '数据口径',
+      enabled: true,
+      updatedAt: '2026-12-24 10:30',
+      content: '1. 来源有效流水\n统计归属名下客户在所选周期内的有效核销/结算产出。\n\n2. 预计绩效与已结算\n预计绩效按实时有效单预估，T+结算周期自动转入已结算并可提现。'
+    },
+    {
+      id: 'manual',
+      sort: 3,
+      title: '经理手册',
+      enabled: true,
+      updatedAt: '2026-12-24 10:30',
+      content: '标准作业链路：\n分享拓新码拉新 → 24 小时内联系确认意向 → 推进完成首单 → 稳定出单后移交导师团长期承接。'
+    }
+  ],
+  perfSources: [
+    { id: 'ps1', sort: 1, dot: '#FF5A1F', title: '1. 外部新来源贡献', enabled: true, updatedAt: '2026-12-24 10:35', text: '通过商务专属拓新码或新来源邀请链路首次入驻并归属名下的达人，按有效推广产出乘以商务档位比例核算绩效（平台另付，不扣达人/团长收益）；出单先计入「待结算」，核销无异常后自动转入「已结算 / 可提现余额」。' },
+    { id: 'ps2', sort: 2, dot: '#2563EB', title: '2. 静默激活贡献', enabled: true, updatedAt: '2026-12-24 10:35', text: '系统分配至「静默激活」池中长期未首单或沉睡的客户，经商务联系（含站内信唤醒）后重新完成首单并产生有效流水，按静默激活激励规则计入绩效；仅记录增长归属，不改变用户原有团队关系。' },
+    { id: 'ps3', sort: 3, dot: '#059669', title: '3. 留存 / 复购贡献', enabled: true, updatedAt: '2026-12-24 10:35', text: '客户完成首单后在次月及后续有效跟进保护期内持续活跃出单，其持续产生的有效推广产出按留存/复购阶梯系数计入当月商务绩效。' },
+    { id: 'ps4', sort: 4, dot: '#E11D48', title: '4. 异常扣减 / 复核中', enabled: true, updatedAt: '2026-12-24 10:35', text: '存在作弊刷单、退款/核销失败或归属冲突进入平台复核的订单，复核期间对应绩效暂冻结于「复核中」；确认异常将从当月预计绩效中扣减，复核通过后自动解冻恢复。' }
+  ]
+};
+
 const V19_STATE = {
+  adminTab: 'config',     // 'config' | 'overview'
+  activeSheetType: null,  // 'rule' | 'perf' | null
+  activeRuleTab: 'boundary',
   tab: 'client',          // 'client' | 'todo' | 'perf' | 'calendar' | 'me'
   todoFilter: '全部',
   todoManageMode: false,
@@ -16219,22 +16464,28 @@ function v19ConfirmTodoTransfer() {
   showToast(cnt === 1 ? `已移交至「${mentor.team}」` : `已批量移交 ${cnt} 位客户至「${mentor.team}」`);
 }
 
+function v19FormatDocHtml(raw) {
+  return v14Esc(raw || '').split(/\n\n+/).map(p => `<p style="margin:0 0 8px;">${p.replace(/\n/g, '<br>')}</p>`).join('');
+}
+
 function v19OpenPerfSourceSheet() {
-  const blocks = [
-    { dot: '#FF5A1F', title: '1. 外部新来源贡献', text: '通过商务专属拓新码或新来源邀请链路首次入驻并归属名下的达人，按有效推广产出乘以商务档位比例核算绩效（平台另付，不扣达人/团长收益）；出单先计入「待结算」，核销无异常后自动转入「已结算 / 可提现余额」。' },
-    { dot: '#2563EB', title: '2. 静默激活贡献', text: '系统分配至「静默激活」池中长期未首单或沉睡的客户，经商务联系（含站内信唤醒）后重新完成首单并产生有效流水，按静默激活激励规则计入绩效；仅记录增长归属，不改变用户原有团队关系。' },
-    { dot: '#059669', title: '3. 留存 / 复购贡献', text: '客户完成首单后在次月及后续有效跟进保护期内持续活跃出单，其持续产生的有效推广产出按留存/复购阶梯系数计入当月商务绩效。' },
-    { dot: '#E11D48', title: '4. 异常扣减 / 复核中', text: '存在作弊刷单、退款/核销失败或归属冲突进入平台复核的订单，复核期间对应绩效暂冻结于「复核中」；确认异常将从当月预计绩效中扣减，复核通过后自动解冻恢复。' }
-  ];
-  v19OpenSheet('绩效来源说明', '商务四大绩效来源判定口径与结算规则', `
+  const blocks = V19_DOC_CONFIG.perfSources
+    .filter(b => b.enabled)
+    .sort((a, b) => a.sort - b.sort);
+  if (!V19_DOC_CONFIG.perfSourceEnabled || !blocks.length) {
+    showToast('后台暂未启用绩效来源说明');
+    return;
+  }
+  V19_STATE.activeSheetType = 'perf';
+  v19OpenSheet('绩效来源说明', '商务四大绩效来源判定口径与结算规则（后台可配置）', `
     <div style="display:flex;flex-direction:column;gap:9px;">
       ${blocks.map(b => `
         <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:11px 13px;">
           <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#0F172A;margin-bottom:5px;">
             <span style="width:7px;height:7px;border-radius:50%;background:${b.dot};flex-shrink:0;"></span>
-            <span>${b.title}</span>
+            <span>${v14Esc(b.title)}</span>
           </div>
-          <div style="font-size:12px;color:#475569;line-height:1.6;">${b.text}</div>
+          <div style="font-size:12px;color:#475569;line-height:1.6;">${v14Esc(b.text).replace(/\n/g, '<br>')}</div>
         </div>
       `).join('')}
     </div>
@@ -16242,18 +16493,115 @@ function v19OpenPerfSourceSheet() {
 }
 
 function v19OpenRuleSheet(activeTab) {
-  const tabs = [
-    { id: 'boundary', label: '合规边界', content: '<p><strong>1. 来源只记录，不改团队关系</strong><br>拓新与激活仅记录商务来源归属，不改变用户原有 OPC 团队层级。</p><p><strong>2. 移交导师后，不负责服务交付</strong><br>客户完成移交后由对应导师团承接日常教学与复盘。</p><p><strong>3. 绩效平台另付，不参与团队分润</strong><br>商务服务绩效由平台单独核算发放，不扣除达人或团长任何收益。</p>' },
-    { id: 'caliber', label: '数据口径', content: '<p><strong>来源有效流水</strong>：统计归属名下客户在所选周期内的有效核销/结算产出。</p><p><strong>预计绩效与已结算</strong>：预计绩效按实时有效单预估，T+结算周期自动转入已结算。</p>' },
-    { id: 'manual', label: '经理手册', content: '<p><strong>标准作业链路</strong>：分享拓新码拉新 → 24小时内联系确认意向 → 推进完成首单 → 稳定出单后移交导师团长期承接。</p>' }
-  ];
+  const tabs = V19_DOC_CONFIG.rules
+    .filter(r => r.enabled)
+    .sort((a, b) => a.sort - b.sort);
+  if (!tabs.length) {
+    showToast('后台暂未启用规则与手册配置');
+    return;
+  }
   const cur = tabs.find(t => t.id === activeTab) || tabs[0];
-  v19OpenSheet('商务规则与手册', '原分散在 3 处的合规、口径与手册统一收拢至此', `
-    <div style="display:flex;gap:6px;margin-bottom:12px;">
-      ${tabs.map(t => `<button onclick="v19OpenRuleSheet('${t.id}')" style="flex:1;height:30px;border-radius:9px;font-size:12px;cursor:pointer;${t.id === cur.id ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${t.label}</button>`).join('')}
+  V19_STATE.activeSheetType = 'rule';
+  V19_STATE.activeRuleTab = cur.id;
+  v19OpenSheet('商务规则与手册', '由 PC 后台 biz_rule_manual 实时配置下发', `
+    <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;">
+      ${tabs.map(t => `<button onclick="v19OpenRuleSheet('${t.id}')" style="flex:1;min-width:74px;height:30px;padding:0 10px;border-radius:9px;font-size:12px;cursor:pointer;white-space:nowrap;${t.id === cur.id ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${v14Esc(t.title)}</button>`).join('')}
     </div>
-    <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#334155;line-height:1.65;">${cur.content}</div>
+    <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#334155;line-height:1.65;">${v19FormatDocHtml(cur.content)}</div>
   `);
+}
+
+function v19SwitchAdminTab(tab) {
+  V19_STATE.adminTab = tab;
+  document.getElementById('v19AdminTabConfig')?.classList.toggle('active', tab === 'config');
+  document.getElementById('v19AdminTabOverview')?.classList.toggle('active', tab === 'overview');
+  const cfg = document.getElementById('v19AdminConfigPanel');
+  const ov = document.getElementById('v19AdminOverviewPanel');
+  if (cfg) cfg.style.display = tab === 'config' ? 'block' : 'none';
+  if (ov) ov.style.display = tab === 'overview' ? 'block' : 'none';
+}
+
+function v19OpenDocModal(kind, id) {
+  const modal = document.getElementById('v19DocModal');
+  if (!modal) return;
+  document.getElementById('v19DocKind').value = kind;
+  document.getElementById('v19DocId').value = id || '';
+  const isRule = kind === 'rule';
+  const list = isRule ? V19_DOC_CONFIG.rules : V19_DOC_CONFIG.perfSources;
+  const item = id ? list.find(x => x.id === id) : null;
+  document.getElementById('v19DocModalTitle').textContent = item
+    ? (isRule ? `编辑规则 Tab：${item.title}` : `编辑绩效来源说明：${item.title}`)
+    : (isRule ? '新增商务规则与手册 Tab' : '新增绩效来源说明项');
+  document.getElementById('v19DocTitleLbl').innerHTML = (isRule ? 'Tab 名称' : '来源名称') + ' <span style="color:var(--danger);">*</span>';
+  document.getElementById('v19DocColorRow').style.display = isRule ? 'none' : 'block';
+  document.getElementById('v19DocTitleInp').value = item ? item.title : '';
+  document.getElementById('v19DocSortInp').value = item ? item.sort : (list.length + 1);
+  document.getElementById('v19DocColorSel').value = item && item.dot ? item.dot : '#FF5A1F';
+  document.getElementById('v19DocContentInp').value = item ? (isRule ? item.content : item.text) : '';
+  document.getElementById('v19DocStatusSel').value = item ? (item.enabled ? '1' : '0') : '1';
+  modal.classList.add('open');
+}
+
+function v19CloseDocModal() {
+  document.getElementById('v19DocModal')?.classList.remove('open');
+}
+
+function v19SyncActiveSheetIfOpen() {
+  const mask = document.getElementById('v19SheetMask');
+  if (!mask || !mask.classList.contains('open')) return;
+  if (V19_STATE.activeSheetType === 'rule') v19OpenRuleSheet(V19_STATE.activeRuleTab);
+  else if (V19_STATE.activeSheetType === 'perf') v19OpenPerfSourceSheet();
+}
+
+function v19SaveDocItem() {
+  const kind = document.getElementById('v19DocKind').value;
+  const id = document.getElementById('v19DocId').value;
+  const title = document.getElementById('v19DocTitleInp').value.trim();
+  const sort = Math.max(1, parseInt(document.getElementById('v19DocSortInp').value, 10) || 1);
+  const content = document.getElementById('v19DocContentInp').value.trim();
+  const enabled = document.getElementById('v19DocStatusSel').value === '1';
+  const dot = document.getElementById('v19DocColorSel').value || '#FF5A1F';
+  if (!title || !content) { showToast('请填写标题与正文内容'); return; }
+  const nowStr = '2026-12-24 13:40';
+  if (kind === 'rule') {
+    if (id) {
+      const item = V19_DOC_CONFIG.rules.find(x => x.id === id);
+      if (item) { item.title = title; item.sort = sort; item.content = content; item.enabled = enabled; item.updatedAt = nowStr; }
+    } else {
+      V19_DOC_CONFIG.rules.push({ id: 'r_' + Date.now(), sort, title, content, enabled, updatedAt: nowStr });
+    }
+  } else {
+    if (id) {
+      const item = V19_DOC_CONFIG.perfSources.find(x => x.id === id);
+      if (item) { item.title = title; item.sort = sort; item.text = content; item.dot = dot; item.enabled = enabled; item.updatedAt = nowStr; }
+    } else {
+      V19_DOC_CONFIG.perfSources.push({ id: 'ps_' + Date.now(), sort, dot, title, text: content, enabled, updatedAt: nowStr });
+    }
+  }
+  v19CloseDocModal();
+  v19RenderAdmin();
+  v19RenderMobile();
+  v19SyncActiveSheetIfOpen();
+  showToast('已保存配置并实时同步至 C 端真机');
+}
+
+function v19ToggleDocItem(kind, id) {
+  const list = kind === 'rule' ? V19_DOC_CONFIG.rules : V19_DOC_CONFIG.perfSources;
+  const item = list.find(x => x.id === id);
+  if (!item) return;
+  item.enabled = !item.enabled;
+  item.updatedAt = '2026-12-24 13:40';
+  v19RenderAdmin();
+  v19RenderMobile();
+  v19SyncActiveSheetIfOpen();
+  showToast(`${item.title} 已${item.enabled ? '启用并同步 C 端' : '停用并从 C 端隐藏'}`);
+}
+
+function v19TogglePerfSourceMaster() {
+  V19_DOC_CONFIG.perfSourceEnabled = !V19_DOC_CONFIG.perfSourceEnabled;
+  v19RenderAdmin();
+  v19RenderMobile();
+  showToast(`C 端「绩效来源说明」入口已${V19_DOC_CONFIG.perfSourceEnabled ? '开启显示' : '关闭隐藏'}`);
 }
 
 function v19OpenContactSheet() {
@@ -16269,14 +16617,62 @@ function v19OpenContactSheet() {
 }
 
 function v19RenderAdmin() {
+  const ruleOn = V19_DOC_CONFIG.rules.filter(r => r.enabled).length;
+  const perfOn = V19_DOC_CONFIG.perfSources.filter(p => p.enabled).length;
   const kpiEl = document.getElementById('v19AdminKpis');
   if (kpiEl) {
     kpiEl.innerHTML = `
-      <div class="kpi-card"><div class="kpi-lbl">需求改动范围</div><div class="kpi-val" style="color:var(--brand);font-size:17px;">仅前端 (3页)</div></div>
-      <div class="kpi-card"><div class="kpi-lbl">后端 / 后台改动</div><div class="kpi-val" style="color:#059669;font-size:17px;">0 改动</div></div>
-      <div class="kpi-card"><div class="kpi-lbl">我的页高度压缩</div><div class="kpi-val" style="color:#FF5A1F;font-size:17px;">-55% 一屏收齐</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">规则与手册 Tab</div><div class="kpi-val" style="color:var(--brand);font-size:17px;">${ruleOn} / ${V19_DOC_CONFIG.rules.length} 启用</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">绩效来源说明项</div><div class="kpi-val" style="color:#059669;font-size:17px;">${perfOn} / ${V19_DOC_CONFIG.perfSources.length} 启用</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">后端配置表</div><div class="kpi-val" style="font-size:15px;">biz_doc_config</div></div>
       <div class="kpi-card"><div class="kpi-lbl">当前真机页面</div><div class="kpi-val" style="font-size:15px;">${V19_STATE.tab === 'client' ? '客户页' : V19_STATE.tab === 'todo' ? '今日待办(独立页)' : V19_STATE.tab === 'perf' ? '绩效页' : V19_STATE.tab === 'calendar' ? '商务绩效日历' : '我的页'}</div></div>
     `;
+  }
+  const masterBtn = document.getElementById('v19PerfMasterBtn');
+  if (masterBtn) {
+    masterBtn.textContent = V19_DOC_CONFIG.perfSourceEnabled ? 'C端入口：已开启' : 'C端入口：已隐藏';
+    masterBtn.style.color = V19_DOC_CONFIG.perfSourceEnabled ? '#059669' : '#64748B';
+    masterBtn.style.borderColor = V19_DOC_CONFIG.perfSourceEnabled ? '#A7F3D0' : '#E2E8F0';
+    masterBtn.style.background = V19_DOC_CONFIG.perfSourceEnabled ? '#ECFDF5' : '#F8FAFC';
+  }
+  const pill = on => on
+    ? `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#ECFDF5;color:#059669;">已启用</span>`
+    : `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#F1F5F9;color:#64748B;">已停用</span>`;
+
+  const rTb = document.getElementById('v19RuleConfigTbody');
+  if (rTb) {
+    const sortedRules = [...V19_DOC_CONFIG.rules].sort((a, b) => a.sort - b.sort);
+    rTb.innerHTML = sortedRules.map(r => `
+      <tr>
+        <td style="font-variant-numeric:tabular-nums;font-weight:700;">${r.sort}</td>
+        <td><strong>${v14Esc(r.title)}</strong></td>
+        <td>${pill(r.enabled)}</td>
+        <td style="color:#475569;font-size:12px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(r.content.replace(/\n+/g, ' '))}</td>
+        <td style="font-size:11.5px;color:#94A3B8;font-variant-numeric:tabular-nums;">${r.updatedAt}</td>
+        <td>
+          <button class="btn btn-default" style="padding:3px 9px;font-size:11.5px;" onclick="v19OpenDocModal('rule','${r.id}')">编辑</button>
+          <button class="btn btn-default" style="padding:3px 9px;font-size:11.5px;margin-left:4px;color:${r.enabled ? '#64748B' : '#059669'};" onclick="v19ToggleDocItem('rule','${r.id}')">${r.enabled ? '停用' : '启用'}</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  const pTb = document.getElementById('v19PerfConfigTbody');
+  if (pTb) {
+    const sortedPerf = [...V19_DOC_CONFIG.perfSources].sort((a, b) => a.sort - b.sort);
+    pTb.innerHTML = sortedPerf.map(p => `
+      <tr>
+        <td style="font-variant-numeric:tabular-nums;font-weight:700;">${p.sort}</td>
+        <td><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:${p.dot};flex-shrink:0;"></span><strong>${v14Esc(p.title)}</strong></span></td>
+        <td>${pill(p.enabled)}</td>
+        <td style="color:#475569;font-size:12px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(p.text.replace(/\n+/g, ' '))}</td>
+        <td style="font-size:11.5px;color:#94A3B8;font-variant-numeric:tabular-nums;">${p.updatedAt}</td>
+        <td>
+          <button class="btn btn-default" style="padding:3px 9px;font-size:11.5px;" onclick="v19OpenDocModal('perf','${p.id}')">编辑</button>
+          <button class="btn btn-default" style="padding:3px 9px;font-size:11.5px;margin-left:4px;color:${p.enabled ? '#64748B' : '#059669'};" onclick="v19ToggleDocItem('perf','${p.id}')">${p.enabled ? '停用' : '启用'}</button>
+        </td>
+      </tr>
+    `).join('');
   }
 }
 
@@ -16677,27 +17073,36 @@ function v19RenderMePage() {
             <span style="font-size:11.5px;font-weight:700;color:#FF5A1F;background:#FFF4ED;padding:3px 9px;border-radius:99px;">已设置 ›</span>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F4F6F9;cursor:pointer;" onclick="v19OpenRuleSheet('boundary')">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span style="width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#475569;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">▤</span>
-              <div>
-                <div style="font-size:13.5px;font-weight:800;color:#0F172A;">规则与手册</div>
-                <div style="font-size:11px;color:#64748B;margin-top:2px;">合规边界 · 数据口径 · 商务经理手册</div>
-              </div>
-            </div>
-            <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
-          </div>
-
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;cursor:pointer;" onclick="v19OpenPerfSourceSheet('new_src')">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span style="width:34px;height:34px;border-radius:10px;background:#EFF6FF;color:#2563EB;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">¥</span>
-              <div>
-                <div style="font-size:13.5px;font-weight:800;color:#0F172A;">绩效来源说明</div>
-                <div style="font-size:11px;color:#64748B;margin-top:2px;">外部新来源 · 静默激活 · 留存复购 · 异常扣减</div>
-              </div>
-            </div>
-            <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
-          </div>
+          ${(() => {
+            const enabledRules = V19_DOC_CONFIG.rules.filter(r => r.enabled).sort((a, b) => a.sort - b.sort);
+            const showPerfDesc = V19_DOC_CONFIG.perfSourceEnabled && V19_DOC_CONFIG.perfSources.some(p => p.enabled);
+            return `
+              ${enabledRules.length ? `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;${showPerfDesc ? 'border-bottom:1px solid #F4F6F9;' : ''}cursor:pointer;" onclick="v19OpenRuleSheet('${enabledRules[0].id}')">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#475569;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">▤</span>
+                    <div>
+                      <div style="font-size:13.5px;font-weight:800;color:#0F172A;">规则与手册</div>
+                      <div style="font-size:11px;color:#64748B;margin-top:2px;">${enabledRules.map(r => v14Esc(r.title)).join(' · ')}</div>
+                    </div>
+                  </div>
+                  <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
+                </div>
+              ` : ''}
+              ${showPerfDesc ? `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;cursor:pointer;" onclick="v19OpenPerfSourceSheet()">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="width:34px;height:34px;border-radius:10px;background:#EFF6FF;color:#2563EB;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">¥</span>
+                    <div>
+                      <div style="font-size:13.5px;font-weight:800;color:#0F172A;">绩效来源说明</div>
+                      <div style="font-size:11px;color:#64748B;margin-top:2px;">外部新来源 · 静默激活 · 留存复购 · 异常扣减</div>
+                    </div>
+                  </div>
+                  <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
+                </div>
+              ` : ''}
+            `;
+          })()}
         </div>
 
         <!-- 4. 底部极淡灰一句话合规声明（替代原 3 行合规大列表） -->
@@ -16956,10 +17361,18 @@ const V19_EXCEL_RULES = [
   {
     mod: '商务 3.0 · 我的页瘦身重构',
     type: '优化',
-    front: '顶部升级为「商务身份 + 4 宫格月度过程体检」及可展开来源质量明细；新增「我的钱包」卡片（展示可提现余额、已提现余额与「去提现 ›」按钮）；精简保留「联系方式」「规则与手册(3合1抽屉)」与「绩效来源说明(单浮层完整展示)」，彻底去掉商务社群/联系运营/问题反馈；底部保留 1 行淡灰合规声明。',
-    back: '纯前端改版（0 后台改动）；复用现有商务钱包余额、联系方式设置与月度过程指标接口。',
-    fallback: '余额为空时展示 0.00；联系方式未设置时右侧胶囊提示「去设置 ›」品牌橙高亮。',
-    rule: '① 点击「我的钱包 → 去提现 ›」当前版本统一轻提示「提现功能即将上线，敬请期待」；② 点击「规则与手册」拉起底部 3-Tab 抽屉（合规边界 | 数据口径 | 经理手册）；③ 金额统一启用 tabular-nums，整页一屏清爽收齐。'
+    front: '顶部升级为「商务身份 + 4 宫格月度过程体检」及可展开来源质量明细；新增「我的钱包」卡片（展示可提现余额、已提现余额与「去提现 ›」按钮）；精简保留「联系方式」「规则与手册(后台配置 3-Tab 抽屉)」与「绩效来源说明(后台配置单浮层完整展示)」，彻底去掉商务社群/联系运营/问题反馈；底部保留 1 行淡灰合规声明。',
+    back: '新增配置表 biz_doc_config（支持 biz_rule_manual 与 biz_perf_source_desc 两类文案动态配置与启停）；钱包余额与联系方式复用现有接口。',
+    fallback: '余额为空时展示 0.00；联系方式未设置时右侧胶囊提示「去设置 ›」品牌橙高亮；后台将某类文案全部停用时 C 端自动隐藏对应入口。',
+    rule: '① 点击「我的钱包 → 去提现 ›」当前版本统一轻提示「提现功能即将上线，敬请期待」；② 「规则与手册」与「绩效来源说明」文案均由后台实时下发，不写死前端；③ 金额统一启用 tabular-nums，整页一屏清爽收齐。'
+  },
+  {
+    mod: 'PC 后台 · 规则手册与绩效说明配置',
+    type: '新增',
+    front: 'PC 运营后台新增「商务 3.0 规则与绩效说明配置」模块，包含「商务规则与手册配置（biz_rule_manual）」与「绩效来源说明配置（biz_perf_source_desc）」两张配置表，支持新增、编辑标题/排序/标识色/正文内容、单条启停及「绩效来源说明」C 端总开关。',
+    back: '新增配置表 biz_doc_config（id, doc_type[rule_manual|perf_source], title, content, dot_color, sort, status, updated_at）及 C 端只读拉取接口 GET /api/biz/doc-config。',
+    fallback: '初始化内置 3 个默认规则 Tab（合规边界/数据口径/经理手册）与 4 条默认绩效来源说明；接口异常时前端降级展示本地默认文案。',
+    rule: '① 后台修改保存或切换启停状态后，C 端「我的」页入口副标题与浮层内容实时更新；② 绩效来源说明按 sort 升序在单浮层内完整展示（不做 Tab 切换）；③ 停用全部规则 Tab 或关闭总开关时，C 端自动隐藏对应行。'
   }
 ];
 
@@ -17103,7 +17516,32 @@ const V20_TEAM_MEMBERS = [
   { id: 'tm4', name: '阿哲', role: '助教导师', roleCls: 'background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;', team: '导师团-御灵AI', groups: ['新手起号答疑群'], users: 1597, flow30: 28663.36, av: '哲', bg: '#ECFDF5', fg: '#047857' }
 ];
 
+const V20_DOC_CONFIG = {
+  complianceEnabled: true,
+  footerNotice: '严禁向承接用户收费 · 禁止代运营用户账号 · 禁止夸大收益承诺',
+  items: [
+    {
+      id: 'mc1',
+      sort: 1,
+      title: '服务承接规则',
+      enabled: true,
+      updatedAt: '2026-12-24 14:00',
+      content: '1. 扫码承接不改原有关系\n用户扫码进入导师服务仅建立服务承接关系，不改变用户原有的 OPC 邀请与团队归属关系。\n\n2. 平台另付不扣用户收益\n导师服务绩效由平台单独核算发放，不扣除达人或团长任何推广收益。'
+    },
+    {
+      id: 'mc2',
+      sort: 2,
+      title: '导师合规红线',
+      enabled: true,
+      updatedAt: '2026-12-24 14:00',
+      content: '1. 严禁向承接用户收费\n禁止以培训费、资料费、陪跑费等任何名义向承接用户收取费用。\n\n2. 禁止代运营用户账号\n禁止索要、登录或代运营用户个人平台账号。\n\n3. 禁止夸大收益承诺\n禁止虚构收益截图或承诺保底收入。'
+    }
+  ]
+};
+
 const V20_STATE = {
+  adminTab: 'config', // 'config' | 'overview'
+  activeRuleTab: 'mc1',
   tab: 'me',         // 'data' | 'me' | 'team'（默认展示刚新增的「我的」页方便直接看优化效果）
   role: 'leader',    // 'leader' | 'member'
   mode: 'new',       // 'new' | 'legacy'
@@ -17137,23 +17575,99 @@ function v20OpenSheet(title, sub, bodyHtml) {
   document.getElementById('v20SheetMask')?.classList.add('open');
 }
 
-function v20OpenComplianceSheet() {
-  v20OpenSheet('服务规则与合规', '服务承接口径与导师行为红线', `
-    <div style="display:flex;flex-direction:column;gap:9px;">
-      <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:11px 13px;">
-        <div style="font-size:13px;font-weight:800;color:#0F172A;margin-bottom:4px;">服务承接规则</div>
-        <div style="font-size:12px;color:#475569;line-height:1.6;">用户扫码进入导师服务仅建立服务承接关系，不改变用户原有的 OPC 邀请与团队归属关系；导师服务绩效由平台另付，不扣除用户收益。</div>
-      </div>
-      <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:11px 13px;">
-        <div style="font-size:13px;font-weight:800;color:#92400E;margin-bottom:5px;">导师合规红线</div>
-        <div style="font-size:12px;color:#78350F;line-height:1.7;">
-          1. 严禁以任何名义向承接用户收取费用<br>
-          2. 严禁代运营、索要或登录用户个人账号<br>
-          3. 严禁夸大或承诺保底收益
-        </div>
-      </div>
+function v20OpenComplianceSheet(activeTab) {
+  const tabs = V20_DOC_CONFIG.items.filter(x => x.enabled).sort((a, b) => a.sort - b.sort);
+  if (!V20_DOC_CONFIG.complianceEnabled || !tabs.length) {
+    showToast('后台暂未启用服务规则与合规说明');
+    return;
+  }
+  const cur = tabs.find(t => t.id === (activeTab || V20_STATE.activeRuleTab)) || tabs[0];
+  V20_STATE.activeRuleTab = cur.id;
+  v20OpenSheet('服务规则与合规', '由 PC 后台 mentor_rule_manual 实时配置下发', `
+    <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;">
+      ${tabs.map(t => `<button onclick="v20OpenComplianceSheet('${t.id}')" style="flex:1;min-width:86px;height:30px;padding:0 10px;border-radius:9px;font-size:12px;cursor:pointer;white-space:nowrap;${t.id === cur.id ? 'background:#FFF4ED;border:1px solid #FFD6C2;color:#FF5A1F;font-weight:700;' : 'background:#FFFFFF;border:1px solid #EAEEF4;color:#64748B;font-weight:600;'}">${v14Esc(t.title)}</button>`).join('')}
     </div>
+    <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#334155;line-height:1.65;">${v19FormatDocHtml(cur.content)}</div>
   `);
+}
+
+function v20SwitchAdminTab(tab) {
+  V20_STATE.adminTab = tab;
+  document.getElementById('v20AdminTabConfig')?.classList.toggle('active', tab === 'config');
+  document.getElementById('v20AdminTabOverview')?.classList.toggle('active', tab === 'overview');
+  const cfg = document.getElementById('v20AdminConfigPanel');
+  const ov = document.getElementById('v20AdminOverviewPanel');
+  if (cfg) cfg.style.display = tab === 'config' ? 'block' : 'none';
+  if (ov) ov.style.display = tab === 'overview' ? 'block' : 'none';
+}
+
+function v20OpenDocModal(id) {
+  const modal = document.getElementById('v20DocModal');
+  if (!modal) return;
+  const item = id ? V20_DOC_CONFIG.items.find(x => x.id === id) : null;
+  document.getElementById('v20DocId').value = id || '';
+  document.getElementById('v20DocModalTitle').textContent = item ? `编辑规则 Tab：${item.title}` : '新增导师规则 Tab';
+  document.getElementById('v20DocTitleInp').value = item ? item.title : '';
+  document.getElementById('v20DocSortInp').value = item ? item.sort : (V20_DOC_CONFIG.items.length + 1);
+  document.getElementById('v20DocStatusSel').value = item ? (item.enabled ? '1' : '0') : '1';
+  document.getElementById('v20DocContentInp').value = item ? item.content : '';
+  modal.classList.add('open');
+}
+
+function v20CloseDocModal() {
+  document.getElementById('v20DocModal')?.classList.remove('open');
+}
+
+function v20SyncComplianceSheetIfOpen() {
+  const mask = document.getElementById('v20SheetMask');
+  if (mask && mask.classList.contains('open')) v20OpenComplianceSheet(V20_STATE.activeRuleTab);
+}
+
+function v20SaveDocItem() {
+  const id = document.getElementById('v20DocId').value;
+  const title = document.getElementById('v20DocTitleInp').value.trim();
+  const sort = Math.max(1, parseInt(document.getElementById('v20DocSortInp').value, 10) || 1);
+  const enabled = document.getElementById('v20DocStatusSel').value === '1';
+  const content = document.getElementById('v20DocContentInp').value.trim();
+  if (!title || !content) { showToast('请填写 Tab 名称与正文内容'); return; }
+  const nowStr = '2026-12-24 14:00';
+  if (id) {
+    const item = V20_DOC_CONFIG.items.find(x => x.id === id);
+    if (item) { item.title = title; item.sort = sort; item.enabled = enabled; item.content = content; item.updatedAt = nowStr; }
+  } else {
+    V20_DOC_CONFIG.items.push({ id: 'mc_' + Date.now(), sort, title, enabled, content, updatedAt: nowStr });
+  }
+  v20CloseDocModal();
+  v20RenderAdmin();
+  v20RenderMobile();
+  v20SyncComplianceSheetIfOpen();
+  showToast('已保存导师规则配置并实时同步至 C 端');
+}
+
+function v20ToggleDocItem(id) {
+  const item = V20_DOC_CONFIG.items.find(x => x.id === id);
+  if (!item) return;
+  item.enabled = !item.enabled;
+  item.updatedAt = '2026-12-24 13:46';
+  v20RenderAdmin();
+  v20RenderMobile();
+  v20SyncComplianceSheetIfOpen();
+  showToast(`${item.title} 已${item.enabled ? '启用并同步 C 端' : '停用并从 C 端隐藏'}`);
+}
+
+function v20ToggleComplianceMaster() {
+  V20_DOC_CONFIG.complianceEnabled = !V20_DOC_CONFIG.complianceEnabled;
+  v20RenderAdmin();
+  v20RenderMobile();
+  showToast(`C 端「服务规则与合规」入口已${V20_DOC_CONFIG.complianceEnabled ? '开启显示' : '关闭隐藏'}`);
+}
+
+function v20SaveFooterNotice() {
+  const inp = document.getElementById('v20FooterNoticeInp');
+  if (!inp) return;
+  V20_DOC_CONFIG.footerNotice = inp.value.trim();
+  v20RenderMobile();
+  showToast('已更新底部一句话合规声明并同步 C 端');
 }
 
 function v20SetTab(tab) {
@@ -17201,14 +17715,44 @@ function v20SetMode(mode) {
 }
 
 function v20RenderAdmin() {
+  const onCnt = V20_DOC_CONFIG.items.filter(x => x.enabled).length;
   const kpiEl = document.getElementById('v20AdminKpis');
   if (kpiEl) {
     kpiEl.innerHTML = `
-      <div class="kpi-card"><div class="kpi-lbl">需求改动范围</div><div class="kpi-val" style="color:var(--brand);font-size:17px;">仅前端 (数据+我的)</div></div>
-      <div class="kpi-card"><div class="kpi-lbl">我的团队权限</div><div class="kpi-val" style="font-size:15px;color:#059669;">仅导师长可见</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">规则与合规模块</div><div class="kpi-val" style="color:var(--brand);font-size:17px;">${onCnt} / ${V20_DOC_CONFIG.items.length} 启用</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">后端配置表</div><div class="kpi-val" style="font-size:14.5px;">mentor_doc_config</div></div>
       <div class="kpi-card"><div class="kpi-lbl">当前模拟身份</div><div class="kpi-val" style="font-size:15px;color:${V20_STATE.role === 'leader' ? '#FF5A1F' : '#64748B'};">${V20_STATE.role === 'leader' ? '导师长（文西）' : '普通导师（阿哲）'}</div></div>
       <div class="kpi-card"><div class="kpi-lbl">当前真机页面</div><div class="kpi-val" style="font-size:15px;">${V20_STATE.tab === 'data' ? '数据页' : V20_STATE.tab === 'me' ? '我的页' : '我的团队'}</div></div>
     `;
+  }
+  const masterBtn = document.getElementById('v20CompMasterBtn');
+  if (masterBtn) {
+    masterBtn.textContent = V20_DOC_CONFIG.complianceEnabled ? 'C端入口：已开启' : 'C端入口：已隐藏';
+    masterBtn.style.color = V20_DOC_CONFIG.complianceEnabled ? '#059669' : '#64748B';
+    masterBtn.style.borderColor = V20_DOC_CONFIG.complianceEnabled ? '#A7F3D0' : '#E2E8F0';
+    masterBtn.style.background = V20_DOC_CONFIG.complianceEnabled ? '#ECFDF5' : '#F8FAFC';
+  }
+  const fInp = document.getElementById('v20FooterNoticeInp');
+  if (fInp && document.activeElement !== fInp) fInp.value = V20_DOC_CONFIG.footerNotice;
+
+  const tb = document.getElementById('v20CompConfigTbody');
+  if (tb) {
+    const sorted = [...V20_DOC_CONFIG.items].sort((a, b) => a.sort - b.sort);
+    tb.innerHTML = sorted.map(m => `
+      <tr>
+        <td style="font-variant-numeric:tabular-nums;font-weight:700;">${m.sort}</td>
+        <td><strong>${v14Esc(m.title)}</strong></td>
+        <td>${m.enabled
+          ? '<span style="display:inline-flex;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#ECFDF5;color:#059669;">已启用</span>'
+          : '<span style="display:inline-flex;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#F1F5F9;color:#64748B;">已停用</span>'}</td>
+        <td style="color:#475569;font-size:12px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v14Esc(m.content.replace(/\n+/g, ' '))}</td>
+        <td style="font-size:11.5px;color:#94A3B8;font-variant-numeric:tabular-nums;">${m.updatedAt}</td>
+        <td>
+          <button class="btn btn-default" style="padding:3px 9px;font-size:11.5px;" onclick="v20OpenDocModal('${m.id}')">编辑</button>
+          <button class="btn btn-default" style="padding:3px 9px;font-size:11.5px;margin-left:4px;color:${m.enabled ? '#64748B' : '#059669'};" onclick="v20ToggleDocItem('${m.id}')">${m.enabled ? '停用' : '启用'}</button>
+        </td>
+      </tr>
+    `).join('');
   }
 }
 
@@ -17303,21 +17847,25 @@ function v20RenderMePage() {
               <span style="font-size:14px;color:#CBD5E1;">›</span>
             </div>
 
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;cursor:pointer;" onclick="v20OpenComplianceSheet()">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span style="width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#475569;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">▤</span>
-                <div>
-                  <div style="font-size:13.5px;font-weight:800;color:#0F172A;">服务规则与合规</div>
-                  <div style="font-size:11px;color:#64748B;margin-top:2px;">服务承接口径与导师行为红线</div>
+            ${V20_DOC_CONFIG.complianceEnabled && V20_DOC_CONFIG.items.some(x => x.enabled) ? `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;cursor:pointer;" onclick="v20OpenComplianceSheet()">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#475569;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">▤</span>
+                  <div>
+                    <div style="font-size:13.5px;font-weight:800;color:#0F172A;">服务规则与合规</div>
+                    <div style="font-size:11px;color:#64748B;margin-top:2px;">${V20_DOC_CONFIG.items.filter(x => x.enabled).sort((a,b) => a.sort - b.sort).map(x => v14Esc(x.title)).join(' · ')}</div>
+                  </div>
                 </div>
+                <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
               </div>
-              <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
-            </div>
+            ` : ''}
           </div>
 
-          <div style="text-align:center;font-size:10px;color:#94A3B8;line-height:1.6;padding:6px 8px;">
-            严禁向承接用户收费 · 禁止代运营用户账号 · 禁止夸大收益承诺
-          </div>
+          ${V20_DOC_CONFIG.footerNotice ? `
+            <div style="text-align:center;font-size:10px;color:#94A3B8;line-height:1.6;padding:6px 8px;">
+              ${v14Esc(V20_DOC_CONFIG.footerNotice)}
+            </div>
+          ` : ''}
         </div>
       </div>
 
@@ -17595,10 +18143,18 @@ const V20_EXCEL_RULES = [
   {
     mod: '导师「我的」页 · 瘦身重构',
     type: '优化',
-    front: '彻底删除无实际意义的「导师常用工具」「账号与设置」与 3 整行「导师合规提醒」；保留顶部认证身份与导师服务绩效卡；核心功能区仅保留「服务记录」「导师介绍」（均直接跳转现有页面，本次不改动原页面）及合并后的「服务规则与合规」（单浮层完整展示）；底部保留 1 行淡灰合规声明。',
-    back: '纯前端改版（0 后台改动）；「服务记录」「导师介绍」直接沿用现有页面与路由。',
-    fallback: '「服务记录」「导师介绍」沿用原页面空状态与兜底逻辑。',
+    front: '彻底删除无实际意义的「导师常用工具」「账号与设置」与 3 整行「导师合规提醒」；保留顶部认证身份与导师服务绩效卡；核心功能区仅保留「服务记录」「导师介绍」（均直接跳转现有页面，本次不改动原页面）及合并后的「服务规则与合规」（单浮层完整展示，后台动态下发）；底部保留 1 行后台可配置的淡灰合规声明。',
+    back: '新增配置表 mentor_doc_config（管理服务规则与合规模块及底部一句话声明）；「服务记录」「导师介绍」直接沿用现有页面与路由。',
+    fallback: '「服务记录」「导师介绍」沿用原页面空状态与兜底逻辑；后台关闭总开关或停用全部模块时 C 端自动隐藏入口。',
     rule: '整页精简至一屏收齐；底部导航沿用 iPhone 毛玻璃水滴悬浮胶囊样式。'
+  },
+  {
+    mod: 'PC 后台 · 导师服务规则与合规配置',
+    type: '新增',
+    front: '前后端样式 100% 复用商务 3.0「规则与手册」配置规范：PC 后台支持新增/编辑规则 Tab（Tab 名称、排序权重、多段正文、展示状态）、C 端入口总开关与「底部一句话合规声明」；C 端底部抽屉采用顶部 Tab 切换胶囊 + 下方纯白正文卡片统一呈现。',
+    back: '新增配置表 mentor_doc_config（与 biz_doc_config 同构：id, title, content, sort, status, footer_notice, updated_at）及 C 端只读拉取接口 GET /api/mentor/doc-config。',
+    fallback: '初始化内置「服务承接规则」与「导师合规红线」两个默认 Tab 及底部声明；接口异常时前端降级展示本地默认文案。',
+    rule: '① 后台修改保存或切换启停状态后，C 端导师「我的」页入口副标题、底部声明及 Tab 抽屉内容实时更新；② 前后端组件结构与商务「规则与手册」完全复用，降低双端研发维护成本。'
   },
   {
     mod: '导师长专属 · 「我的团队」',
