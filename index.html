@@ -5966,8 +5966,8 @@
               <select class="ctl-sel" id="v19DocColorSel" style="width:100%;">
                 <option value="#FF5A1F">品牌橙（#FF5A1F · 外部新来源）</option>
                 <option value="#2563EB">信息蓝（#2563EB · 静默激活）</option>
-                <option value="#059669">成功绿（#059669 · 留存/复购）</option>
-                <option value="#E11D48">警示红（#E11D48 · 异常扣减/复核）</option>
+                <option value="#059669">成功绿（#059669 · 留存贡献）</option>
+                <option value="#E11D48">警示红（#E11D48 · 重点提示）</option>
                 <option value="#7C3AED">尊享紫（#7C3AED · 其他专项）</option>
               </select>
             </div>
@@ -16124,8 +16124,7 @@ const V19_DOC_CONFIG = {
   perfSources: [
     { id: 'ps1', sort: 1, dot: '#FF5A1F', title: '1. 外部新来源贡献', enabled: true, updatedAt: '2026-12-24 10:35', text: '通过商务专属拓新码或新来源邀请链路首次入驻并归属名下的达人，按有效推广产出乘以商务档位比例核算绩效（平台另付，不扣达人/团长收益）；出单先计入「待结算」，核销无异常后自动转入「已结算 / 可提现余额」。' },
     { id: 'ps2', sort: 2, dot: '#2563EB', title: '2. 静默激活贡献', enabled: true, updatedAt: '2026-12-24 10:35', text: '系统分配至「静默激活」池中长期未首单或沉睡的客户，经商务联系（含站内信唤醒）后重新完成首单并产生有效流水，按静默激活激励规则计入绩效；仅记录增长归属，不改变用户原有团队关系。' },
-    { id: 'ps3', sort: 3, dot: '#059669', title: '3. 留存 / 复购贡献', enabled: true, updatedAt: '2026-12-24 10:35', text: '客户完成首单后在次月及后续有效跟进保护期内持续活跃出单，其持续产生的有效推广产出按留存/复购阶梯系数计入当月商务绩效。' },
-    { id: 'ps4', sort: 4, dot: '#E11D48', title: '4. 异常扣减 / 复核中', enabled: true, updatedAt: '2026-12-24 10:35', text: '存在作弊刷单、退款/核销失败或归属冲突进入平台复核的订单，复核期间对应绩效暂冻结于「复核中」；确认异常将从当月预计绩效中扣减，复核通过后自动解冻恢复。' }
+    { id: 'ps3', sort: 3, dot: '#059669', title: '3. 留存贡献', enabled: true, updatedAt: '2026-12-24 10:35', text: '客户完成首单后在次月及后续有效跟进保护期内持续活跃出单，其持续产生的有效推广产出按留存阶梯系数计入当月商务绩效。' }
   ]
 };
 
@@ -16477,7 +16476,7 @@ function v19OpenPerfSourceSheet() {
     return;
   }
   V19_STATE.activeSheetType = 'perf';
-  v19OpenSheet('绩效来源说明', '商务四大绩效来源判定口径与结算规则（后台可配置）', `
+  v19OpenSheet('绩效来源说明', '商务三大绩效来源判定口径与结算规则（后台可配置）', `
     <div style="display:flex;flex-direction:column;gap:9px;">
       ${blocks.map(b => `
         <div style="background:#FFFFFF;border:1px solid #EAEEF4;border-radius:12px;padding:11px 13px;">
@@ -16920,15 +16919,14 @@ function v19RenderPerfPage() {
           </div>
 
           <div class="v19-perf-fold-btn" onclick="V19_STATE.perfFoldOpen=!V19_STATE.perfFoldOpen;v19RenderMobile();">
-            <span>绩效来源构成（外部新来源 / 激活 / 复购 / 复核）</span>
+            <span>绩效来源构成（外部新来源 / 静默激活 / 留存贡献）</span>
             <span style="font-weight:700;">${V19_STATE.perfFoldOpen ? '收起 ▲' : '展开 ▾'}</span>
           </div>
           ${V19_STATE.perfFoldOpen ? `
-            <div class="v19-perf-fold-grid">
+            <div class="v19-perf-fold-grid" style="grid-template-columns:repeat(3,1fr);">
               <div><div style="font-size:10px;color:#64748B;">外部新来源贡献</div><div style="font-size:13px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">+¥15759.65</div></div>
               <div><div style="font-size:10px;color:#94A3B8;">静默激活贡献</div><div style="font-size:13px;font-weight:700;color:#94A3B8;font-variant-numeric:tabular-nums;">+¥0.00</div></div>
-              <div><div style="font-size:10px;color:#94A3B8;">留存/复购贡献</div><div style="font-size:13px;font-weight:700;color:#94A3B8;font-variant-numeric:tabular-nums;">+¥0.00</div></div>
-              <div><div style="font-size:10px;color:#94A3B8;">异常扣减/复核中</div><div style="font-size:13px;font-weight:700;color:#94A3B8;font-variant-numeric:tabular-nums;">+¥0.00</div></div>
+              <div><div style="font-size:10px;color:#94A3B8;">留存贡献</div><div style="font-size:13px;font-weight:700;color:#94A3B8;font-variant-numeric:tabular-nums;">+¥0.00</div></div>
             </div>
           ` : ''}
         </div>
@@ -17017,15 +17015,14 @@ function v19RenderMePage() {
             </div>
           </div>
 
-          <div class="v19-me-health-grid">
+          <div class="v19-me-health-grid" style="grid-template-columns:repeat(3,1fr);">
             <div><div style="font-size:15px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;">605</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">本月跟进</div></div>
             <div><div style="font-size:15px;font-weight:800;color:#FF5A1F;font-variant-numeric:tabular-nums;">3位</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">新增有效</div></div>
             <div><div style="font-size:15px;font-weight:800;color:#059669;font-variant-numeric:tabular-nums;">67%</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">首单推进率</div></div>
-            <div><div style="font-size:15px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;">0%</div><div style="font-size:10px;color:#94A3B8;margin-top:2px;">复核异常</div></div>
           </div>
 
           <div style="margin-top:9px;padding-top:8px;border-top:1px dashed #EEF2F6;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748B;cursor:pointer;" onclick="V19_STATE.meMoreQuality=!V19_STATE.meMoreQuality;v19RenderMobile();">
-            <span>来源质量明细（持续跟进 100% · 留存率 0% · 投诉 0）</span>
+            <span>来源质量明细（持续跟进 100% · 有效率 0.17% · 留存率 0%）</span>
             <span style="color:#FF5A1F;font-weight:600;">${V19_STATE.meMoreQuality ? '收起 ▲' : '展开 ▾'}</span>
           </div>
           ${V19_STATE.meMoreQuality ? `
@@ -17095,7 +17092,7 @@ function v19RenderMePage() {
                     <span style="width:34px;height:34px;border-radius:10px;background:#EFF6FF;color:#2563EB;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">¥</span>
                     <div>
                       <div style="font-size:13.5px;font-weight:800;color:#0F172A;">绩效来源说明</div>
-                      <div style="font-size:11px;color:#64748B;margin-top:2px;">外部新来源 · 静默激活 · 留存复购 · 异常扣减</div>
+                      <div style="font-size:11px;color:#64748B;margin-top:2px;">外部新来源 · 静默激活 · 留存贡献</div>
                     </div>
                   </div>
                   <span style="font-size:12px;color:#94A3B8;font-weight:600;">查看 ›</span>
@@ -17371,7 +17368,7 @@ const V19_EXCEL_RULES = [
     type: '新增',
     front: 'PC 运营后台新增「商务 3.0 规则与绩效说明配置」模块，包含「商务规则与手册配置（biz_rule_manual）」与「绩效来源说明配置（biz_perf_source_desc）」两张配置表，支持新增、编辑标题/排序/标识色/正文内容、单条启停及「绩效来源说明」C 端总开关。',
     back: '新增配置表 biz_doc_config（id, doc_type[rule_manual|perf_source], title, content, dot_color, sort, status, updated_at）及 C 端只读拉取接口 GET /api/biz/doc-config。',
-    fallback: '初始化内置 3 个默认规则 Tab（合规边界/数据口径/经理手册）与 4 条默认绩效来源说明；接口异常时前端降级展示本地默认文案。',
+    fallback: '初始化内置 3 个默认规则 Tab（合规边界/数据口径/经理手册）与 3 条默认绩效来源说明（外部新来源/静默激活/留存贡献）；接口异常时前端降级展示本地默认文案。',
     rule: '① 后台修改保存或切换启停状态后，C 端「我的」页入口副标题与浮层内容实时更新；② 绩效来源说明按 sort 升序在单浮层内完整展示（不做 Tab 切换）；③ 停用全部规则 Tab 或关闭总开关时，C 端自动隐藏对应行。'
   }
 ];
